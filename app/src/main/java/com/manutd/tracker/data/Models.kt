@@ -1,0 +1,219 @@
+package com.manutd.tracker.data
+
+data class BarcelonaFeed(
+    val version: String,
+    val season: String,
+    val coach: String,
+    val streakText: String,
+    val leaguePos: Int,
+    val leaguePts: Int,
+    val leagueGap: String,
+    val leagueForm: List<String>,
+    val uclPos: Int,
+    val uclPts: Int,
+    val uclPhase: String = "LEAGUE", // LEAGUE, PLAYOFF, R16, QF, SF, FINAL, CHAMPIONS, OUT
+    val uclStatusText: String = "",
+    val cup1Status: String = "Round of 16",
+    val cup1Note: String = "Away at Stamford Bridge",
+    val cup2Status: String = "Out (R3)",
+    val cup2Note: String = "Lost 2–3 vs Brighton",
+    val newsTicker: List<NewsTickerItem> = emptyList(),
+    val broadcastIndia: Map<String, String>,
+    val availability: List<AvailabilityNote>,
+    val matches: Map<String, MatchDetail>,
+    val fixtures: List<FixtureItem>,
+    val leagueTable: List<StandingRow>,
+    val uclTable: List<StandingRow>,
+    val squad: List<SquadPlayer>,
+    val leaders: List<LeaderItem>,
+    val yearStats: List<YearStat>
+) {
+    /**
+     * Automatically displays league-table position during LEAGUE phase,
+     * and switches cleanly to the knockout round label once the table phase ends.
+     */
+    val uclWidgetText: String
+        get() = if (uclPhase.equals("LEAGUE", ignoreCase = true)) {
+            "#$uclPos · ${uclPts} pts"
+        } else {
+            uclStatusText.ifBlank { uclPhase.uppercase() }
+        }
+}
+
+data class NewsTickerItem(
+    val tag: String,      // NEWS, TRANSFER, CLUB, UCL, CUP
+    val headline: String,
+    val source: String,
+    val url: String
+)
+
+data class AvailabilityNote(
+    val name: String,
+    val status: String,
+    val note: String
+)
+
+data class FixtureItem(
+    val id: String,
+    val month: String,
+    val status: String, // NS, 1H, HT, 2H, ET, PEN, FT, AET, POSTP, CANC
+    val comp: String,
+    val round: String,
+    val dateIST: String,
+    val timeIST: String,
+    val timeTbc: Boolean,
+    val home: String,
+    val away: String,
+    val hs: Int?,
+    val `as`: Int?,
+    val res: String?,
+    val venue: String,
+    val scorers: String?,
+    val kickoffMillis: Long,
+    val finishedAtMillis: Long?,
+    val detailId: String?
+) {
+    val clubOutcome: String?
+        get() {
+            val h = hs ?: return null
+            val a = `as` ?: return null
+            val clubHome = home.contains("Manchester United", ignoreCase = true)
+            val bs = if (clubHome) h else a
+            val os = if (clubHome) a else h
+            return when {
+                bs > os -> "WIN"
+                bs == os -> "DRAW"
+                else -> "LOSS"
+            }
+        }
+
+    val scoreText: String
+        get() = if (hs != null && `as` != null) "$hs – ${`as`}" else "–"
+}
+
+data class MatchDetail(
+    val id: String,
+    val status: String,
+    val comp: String,
+    val round: String,
+    val dateIST: String,
+    val timeIST: String,
+    val localTime: String,
+    val venue: String,
+    val attendance: String,
+    val referee: String,
+    val kit: String,
+    val home: String,
+    val away: String,
+    val scoreH: Int?,
+    val scoreA: Int?,
+    val ht: String?,
+    val summary: String,
+    val homeFormation: String,
+    val awayFormation: String,
+    val homeCoach: String,
+    val awayCoach: String,
+    val potm: PotmInfo?,
+    val events: List<MatchEvent>,
+    val commentary: List<CommentaryLine>,
+    val momentum: List<Int>,
+    val stats: List<StatGroup>,
+    val homeXI: List<LineupPlayer>,
+    val awayXI: List<LineupPlayer>,
+    val homeSubs: List<BenchPlayer>,
+    val awaySubs: List<BenchPlayer>,
+    val h2h: H2HInfo,
+    val shots: List<ShotPoint>
+)
+
+data class PotmInfo(val num: Int, val name: String, val team: String, val rating: Double, val note: String)
+data class MatchEvent(val min: Int, val type: String, val team: String, val player: String, val detail: String, val score: String?)
+data class CommentaryLine(val min: Int, val cat: String, val text: String)
+data class StatGroup(val group: String, val items: List<StatRow>)
+data class StatRow(val label: String, val h: Double, val a: Double, val fmt: String, val inv: Boolean)
+
+data class LineupPlayer(
+    val num: Int,
+    val name: String,
+    val pos: String,
+    val rating: Double?,
+    val x: Float,
+    val y: Float,
+    val tags: List<String>,
+    val potm: Boolean,
+    val stats: Map<String, String>
+)
+
+data class BenchPlayer(val num: Int, val name: String, val pos: String, val rating: Double?, val inMin: String?, val note: String)
+data class H2HInfo(val title: String, val w: Int, val d: Int, val l: Int, val recent: List<H2HMatch>)
+data class H2HMatch(val comp: String, val home: String, val hs: Int, val `as`: Int, val away: String, val res: String)
+data class ShotPoint(val x: Float, val y: Float, val xg: Float, val outcome: String, val player: String)
+
+data class StandingRow(
+    val pos: Int,
+    val team: String,
+    val p: Int,
+    val w: Int,
+    val d: Int,
+    val l: Int,
+    val gf: Int?,
+    val ga: Int?,
+    val gd: String,
+    val pts: Int,
+    val form: List<String>,
+    val zone: String?,
+    val note: String?
+)
+
+data class SquadPlayer(
+    val num: Int,
+    val name: String,
+    val pos: String,
+    val nat: String,
+    val age: Int,
+    val apps: Int,
+    val goals: Int,
+    val ends: Int,
+    val note: String
+)
+
+data class LeaderItem(val title: String, val name: String, val value: String, val sub: String)
+data class YearStat(val label: String, val value: String)
+
+enum class WidgetMode { COUNTDOWN, LIVE, RESULT_HOLD }
+
+enum class WidgetTint(val label: String) {
+    MINIMAL("Minimal Glass"),
+    RED_DEVILS("Red Devils"),
+    MIDNIGHT("Midnight"),
+    LIGHT_FROST("Light Frost")
+}
+
+enum class DemoPhase(val label: String) {
+    REAL("Real Clock"),
+    PRE("Pre-Match"),
+    LIVE("LIVE 78'"),
+    HOLD("24h Result"),
+    AFTER("After 24h")
+}
+
+data class WidgetSettings(
+    val opacityPercent: Int = 46, // 20..85
+    val tint: WidgetTint = WidgetTint.MINIMAL,
+    val spoilerBlur: Boolean = false,
+    val showVenue: Boolean = true,
+    val showScorers: Boolean = true,
+    val compactCountdown: Boolean = false,
+    val showStadiumBg: Boolean = true,
+    val showNewsTicker: Boolean = true,
+    val demoPhase: DemoPhase = DemoPhase.REAL
+)
+
+data class WidgetDisplayState(
+    val mode: WidgetMode,
+    val fixture: FixtureItem,
+    val nextTransitionMillis: Long,
+    val liveMinute: Int? = null,
+    val statusText: String = "NEXT",
+    val isDemo: Boolean = false
+)

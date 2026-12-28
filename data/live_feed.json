@@ -1,0 +1,2839 @@
+{
+  "version": "2026-12-28",
+  "season": "2026–27",
+  "coach": "Mauricio Pochettino",
+  "streakText": "3W 5D 9L",
+  "leaguePos": 17,
+  "leaguePts": 14,
+  "leagueGap": "+1 vs 18th",
+  "leagueForm": [
+    "L",
+    "W",
+    "L",
+    "L",
+    "W"
+  ],
+  "uclPos": 20,
+  "uclPts": 8,
+  "uclPhase": "LEAGUE",
+  "uclStatusText": "",
+  "cup1Status": "R3 @ Chelsea · 10 Jan",
+  "cup1Note": "FA Cup away at Stamford Bridge",
+  "cup2Status": "Out R3 · 2–3 vs BHA",
+  "cup2Note": "Lost at home after 2–0 lead",
+  "newsTicker": [
+    {
+      "tag": "NEWS",
+      "headline": "Tielemans & Rashford lift Man Utd off bottom (2–0 Forest)",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/football/2026/dec/27/manchester-united-nottingham-forest-premier-league-match-report"
+    },
+    {
+      "tag": "TRANSFER",
+      "headline": "Pochettino wants Rashford to stay amid winter interest",
+      "source": "The Guardian",
+      "url": "https://www.theguardian.com/football/2026/dec/27/mauricio-pochettino-marcus-rashford-manchester-united-nottingham-forest-premier-league-bayern-munich"
+    },
+    {
+      "tag": "TRANSFER",
+      "headline": "Pochettino on Jan window: 'The right profile is key'",
+      "source": "ManUtd.com",
+      "url": "https://www.manutd.com/en/news/pochettino-transfer-update-for-january-2027-window"
+    },
+    {
+      "tag": "CLUB",
+      "headline": "Six stars sidelined incl. De Ligt, Martínez & Baleba",
+      "source": "LiveScore",
+      "url": "https://www.livescore.com/en/news/football/premier-league/mauricio-pochettino-confirms-double-man-utd-injury-blow-as-six-stars-sidelined-for-nottingham-forest-clash-goal/"
+    }
+  ],
+  "broadcastIndia": {
+    "Premier League": "Star Sports Select · JioHotstar",
+    "Champions League": "Sony Sports Ten · Sony LIV",
+    "FA Cup": "Sony LIV / FanCode (check listings)",
+    "EFL Cup": "FanCode (India)"
+  },
+  "availability": [
+    {
+      "name": "M. de Ligt",
+      "status": "OUT",
+      "note": "Knock — late Dec return"
+    },
+    {
+      "name": "L. Martínez",
+      "status": "OUT",
+      "note": "Knock — monitored daily"
+    },
+    {
+      "name": "L. Yoro",
+      "status": "DOUBT",
+      "note": "Hamstring — late Dec"
+    },
+    {
+      "name": "C. Baleba",
+      "status": "OUT",
+      "note": "Hamstring — mid Jan 2027"
+    },
+    {
+      "name": "B. Šeško",
+      "status": "OUT",
+      "note": "Leg injury — early Jan 2027"
+    }
+  ],
+  "matches": {
+    "mun-sun": {
+      "id": "mun-sun",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW18",
+      "dateIST": "Thu, 31 Dec 2026",
+      "timeIST": "01:00 AM IST",
+      "localTime": "Wed 30 Dec · 19:30 GMT",
+      "venue": "Old Trafford, Manchester",
+      "attendance": "74,100 (exp.)",
+      "referee": "TBC",
+      "kit": "Home Red / White / Black",
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "scoreH": null,
+      "scoreA": null,
+      "ht": null,
+      "summary": "Huge survival six-pointer at Old Trafford to close out 2026! Fresh off beating Nottingham Forest 2–0 to climb out of the bottom three, Mauricio Pochettino's side can pull level with 15th-placed Sunderland (17 pts) with a victory.",
+      "homeFormation": "4-2-3-1 (proj.)",
+      "awayFormation": "4-2-3-1 (proj.)",
+      "homeCoach": "Mauricio Pochettino",
+      "awayCoach": "Régis Le Bris",
+      "potm": null,
+      "events": [],
+      "commentary": [
+        {
+          "min": 0,
+          "cat": "all",
+          "text": "Match preview: Manchester United host Sunderland on Wednesday night (01:00 AM IST Thu) in MW18."
+        },
+        {
+          "min": 0,
+          "cat": "key",
+          "text": "A win moves United to 17 points — level with Sunderland in 15th place heading into 2027."
+        }
+      ],
+      "momentum": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stats": [
+        {
+          "group": "Pre-Match Form (PL)",
+          "items": [
+            {
+              "label": "Points",
+              "h": 14,
+              "a": 17,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Goals Scored",
+              "h": 23,
+              "a": 16,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Goals Conceded",
+              "h": 35,
+              "a": 25,
+              "fmt": "int",
+              "inv": true
+            }
+          ]
+        }
+      ],
+      "homeXI": [
+        {
+          "num": 1,
+          "name": "Lammens",
+          "pos": "GK",
+          "rating": null,
+          "x": 50,
+          "y": 90,
+          "tags": [
+            "CS"
+          ],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 2,
+          "name": "Dalot",
+          "pos": "RB",
+          "rating": null,
+          "x": 84,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 5,
+          "name": "Maguire",
+          "pos": "CB",
+          "rating": null,
+          "x": 62,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 26,
+          "name": "Heaven",
+          "pos": "CB",
+          "rating": null,
+          "x": 38,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 23,
+          "name": "Shaw",
+          "pos": "LB",
+          "rating": null,
+          "x": 16,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 18,
+          "name": "Tielemans",
+          "pos": "CM",
+          "rating": null,
+          "x": 62,
+          "y": 54,
+          "tags": [
+            "G"
+          ],
+          "potm": true,
+          "stats": {}
+        },
+        {
+          "num": 37,
+          "name": "Mainoo",
+          "pos": "CM",
+          "rating": null,
+          "x": 38,
+          "y": 54,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 19,
+          "name": "Mbeumo",
+          "pos": "RW",
+          "rating": null,
+          "x": 82,
+          "y": 33,
+          "tags": [
+            "A"
+          ],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 8,
+          "name": "Fernandes",
+          "pos": "AM",
+          "rating": null,
+          "x": 50,
+          "y": 34,
+          "tags": [
+            "C"
+          ],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 9,
+          "name": "Rashford",
+          "pos": "LW",
+          "rating": null,
+          "x": 18,
+          "y": 33,
+          "tags": [
+            "G"
+          ],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 11,
+          "name": "Zirkzee",
+          "pos": "ST",
+          "rating": null,
+          "x": 50,
+          "y": 16,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        }
+      ],
+      "awayXI": [
+        {
+          "num": 1,
+          "name": "Patterson",
+          "pos": "GK",
+          "rating": null,
+          "x": 50,
+          "y": 90,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 32,
+          "name": "Hume",
+          "pos": "RB",
+          "rating": null,
+          "x": 84,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 5,
+          "name": "Ballard",
+          "pos": "CB",
+          "rating": null,
+          "x": 62,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 13,
+          "name": "O'Nien",
+          "pos": "CB",
+          "rating": null,
+          "x": 38,
+          "y": 75,
+          "tags": [
+            "C"
+          ],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 3,
+          "name": "Cirkin",
+          "pos": "LB",
+          "rating": null,
+          "x": 16,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 4,
+          "name": "Neil",
+          "pos": "CM",
+          "rating": null,
+          "x": 62,
+          "y": 54,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 11,
+          "name": "Rigg",
+          "pos": "CM",
+          "rating": null,
+          "x": 38,
+          "y": 54,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 10,
+          "name": "Roberts",
+          "pos": "RW",
+          "rating": null,
+          "x": 82,
+          "y": 33,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 7,
+          "name": "Bellingham",
+          "pos": "AM",
+          "rating": null,
+          "x": 50,
+          "y": 34,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 14,
+          "name": "Mundle",
+          "pos": "LW",
+          "rating": null,
+          "x": 18,
+          "y": 33,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 18,
+          "name": "Isidor",
+          "pos": "ST",
+          "rating": null,
+          "x": 50,
+          "y": 16,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        }
+      ],
+      "homeSubs": [
+        {
+          "num": 12,
+          "name": "Darlow",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Backup GK"
+        },
+        {
+          "num": 3,
+          "name": "Mazraoui",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Fullback cover"
+        },
+        {
+          "num": 17,
+          "name": "Andrey Santos",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Midfield rotation"
+        },
+        {
+          "num": 7,
+          "name": "Mount",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Attacking option"
+        },
+        {
+          "num": 16,
+          "name": "Amad",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Pace off bench"
+        }
+      ],
+      "awaySubs": [],
+      "h2h": {
+        "title": "Recent League Meetings vs Sunderland",
+        "w": 4,
+        "d": 1,
+        "l": 1,
+        "recent": [
+          {
+            "comp": "PL",
+            "home": "Sunderland",
+            "hs": 0,
+            "as": 3,
+            "away": "Manchester United",
+            "res": "W"
+          },
+          {
+            "comp": "PL",
+            "home": "Manchester United",
+            "hs": 3,
+            "as": 1,
+            "away": "Sunderland",
+            "res": "W"
+          },
+          {
+            "comp": "PL",
+            "home": "Sunderland",
+            "hs": 2,
+            "as": 1,
+            "away": "Manchester United",
+            "res": "L"
+          }
+        ]
+      },
+      "shots": []
+    },
+    "mun-nfo": {
+      "id": "mun-nfo",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW17",
+      "dateIST": "Sun, 27 Dec 2026",
+      "timeIST": "10:00 PM IST",
+      "localTime": "Sun 27 Dec · 16:30 GMT",
+      "venue": "Old Trafford, Manchester",
+      "attendance": "74,118",
+      "referee": "Premier League Official",
+      "kit": "Home Red / White / Black",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "scoreH": 2,
+      "scoreA": 0,
+      "ht": "0–0",
+      "summary": "Quick-fire second-half strikes from Youri Tielemans (47') and Marcus Rashford (51') sealed a vital 2–0 victory and Senne Lammens' first Premier League clean sheet of the season — lifting United off the bottom and out of the relegation zone.",
+      "homeFormation": "4-2-3-1",
+      "awayFormation": "4-2-3-1",
+      "homeCoach": "Mauricio Pochettino",
+      "awayCoach": "Oliver Glasner",
+      "potm": {
+        "num": 18,
+        "name": "Youri Tielemans",
+        "team": "Manchester United",
+        "rating": 8.4,
+        "note": "Opener (47') & midfield control"
+      },
+      "events": [
+        {
+          "min": 47,
+          "type": "goal",
+          "team": "home",
+          "player": "Youri Tielemans",
+          "detail": "Crisp low finish after halftime restart",
+          "score": "1–0"
+        },
+        {
+          "min": 51,
+          "type": "goal",
+          "team": "home",
+          "player": "Marcus Rashford",
+          "detail": "Quick-fire second (assist: Mbeumo)",
+          "score": "2–0"
+        },
+        {
+          "min": 67,
+          "type": "yellow",
+          "team": "away",
+          "player": "Ryan Yates",
+          "detail": "Tactical foul on Mainoo",
+          "score": null
+        }
+      ],
+      "commentary": [
+        {
+          "min": 90,
+          "cat": "key",
+          "text": "FULL TIME! Manchester United 2–0 Nottingham Forest. Relief around Old Trafford as United climb to 17th and out of the drop zone!"
+        },
+        {
+          "min": 78,
+          "cat": "chance",
+          "text": "Lammens claims a dangerous cross confidently to preserve his first Premier League clean sheet."
+        },
+        {
+          "min": 51,
+          "cat": "goal",
+          "text": "GOAL! Man Utd 2–0 Nottingham Forest — MARCUS RASHFORD! Two goals in four minutes after the break stun Forest!"
+        },
+        {
+          "min": 47,
+          "cat": "goal",
+          "text": "GOAL! Man Utd 1–0 Nottingham Forest — YOURI TIELEMANS! Instant second-half breakthrough at the Stretford End!"
+        },
+        {
+          "min": 45,
+          "cat": "key",
+          "text": "HALF TIME: 0–0. Tense, gritty first 45 with few clear openings; Pochettino calls for quicker ball speed."
+        },
+        {
+          "min": 18,
+          "cat": "chance",
+          "text": "Bruno Fernandes tests Sels from range after a smart cutback from Bryan Mbeumo."
+        }
+      ],
+      "momentum": [
+        10,
+        15,
+        5,
+        -5,
+        18,
+        22,
+        10,
+        -8,
+        12,
+        4,
+        48,
+        55,
+        25,
+        15,
+        20,
+        -10,
+        14,
+        18,
+        22,
+        16
+      ],
+      "stats": [
+        {
+          "group": "Match Overview (illustrative detail)",
+          "items": [
+            {
+              "label": "Possession %",
+              "h": 54,
+              "a": 46,
+              "fmt": "pct",
+              "inv": false
+            },
+            {
+              "label": "Expected Goals (xG)",
+              "h": 1.62,
+              "a": 0.74,
+              "fmt": "f2",
+              "inv": false
+            },
+            {
+              "label": "Total Shots",
+              "h": 14,
+              "a": 8,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Shots on Target",
+              "h": 5,
+              "a": 3,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Big Chances",
+              "h": 3,
+              "a": 1,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Corners",
+              "h": 6,
+              "a": 4,
+              "fmt": "int",
+              "inv": false
+            }
+          ]
+        }
+      ],
+      "homeXI": [
+        {
+          "num": 1,
+          "name": "Lammens",
+          "pos": "GK",
+          "rating": 7.6,
+          "x": 50,
+          "y": 90,
+          "tags": [
+            "CS"
+          ],
+          "potm": false,
+          "stats": {
+            "Saves": "3",
+            "Pass %": "79%"
+          }
+        },
+        {
+          "num": 2,
+          "name": "Dalot",
+          "pos": "RB",
+          "rating": 7.3,
+          "x": 84,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Tackles": "3",
+            "Key Passes": "1"
+          }
+        },
+        {
+          "num": 5,
+          "name": "Maguire",
+          "pos": "CB",
+          "rating": 7.8,
+          "x": 62,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Clearances": "7",
+            "Aerials": "6/7"
+          }
+        },
+        {
+          "num": 26,
+          "name": "Heaven",
+          "pos": "CB",
+          "rating": 7.4,
+          "x": 38,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Clearances": "5",
+            "Pass %": "89%"
+          }
+        },
+        {
+          "num": 23,
+          "name": "Shaw",
+          "pos": "LB",
+          "rating": 7.2,
+          "x": 16,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Crosses": "3",
+            "Duels": "5/8"
+          }
+        },
+        {
+          "num": 18,
+          "name": "Tielemans",
+          "pos": "CM",
+          "rating": 8.4,
+          "x": 62,
+          "y": 54,
+          "tags": [
+            "G"
+          ],
+          "potm": true,
+          "stats": {
+            "Goals": "1",
+            "Key Passes": "3",
+            "Pass %": "91%"
+          }
+        },
+        {
+          "num": 37,
+          "name": "Mainoo",
+          "pos": "CM",
+          "rating": 7.5,
+          "x": 38,
+          "y": 54,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Pass %": "90%",
+            "Recoveries": "8"
+          }
+        },
+        {
+          "num": 19,
+          "name": "Mbeumo",
+          "pos": "RW",
+          "rating": 7.4,
+          "x": 82,
+          "y": 33,
+          "tags": [
+            "A"
+          ],
+          "potm": false,
+          "stats": {
+            "Assists": "1",
+            "Shots": "2"
+          }
+        },
+        {
+          "num": 8,
+          "name": "Fernandes",
+          "pos": "AM",
+          "rating": 7.9,
+          "x": 50,
+          "y": 34,
+          "tags": [
+            "C"
+          ],
+          "potm": false,
+          "stats": {
+            "Key Passes": "4",
+            "Chances": "2"
+          }
+        },
+        {
+          "num": 9,
+          "name": "Rashford",
+          "pos": "LW",
+          "rating": 8.1,
+          "x": 18,
+          "y": 33,
+          "tags": [
+            "G"
+          ],
+          "potm": false,
+          "stats": {
+            "Goals": "1",
+            "Shots OT": "2"
+          }
+        },
+        {
+          "num": 11,
+          "name": "Zirkzee",
+          "pos": "ST",
+          "rating": 6.9,
+          "x": 50,
+          "y": 16,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Hold-up": "4",
+            "Shots": "1"
+          }
+        }
+      ],
+      "awayXI": [
+        {
+          "num": 26,
+          "name": "Sels",
+          "pos": "GK",
+          "rating": 6.4,
+          "x": 50,
+          "y": 90,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Saves": "3"
+          }
+        },
+        {
+          "num": 34,
+          "name": "Aina",
+          "pos": "RB",
+          "rating": 6.2,
+          "x": 84,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Tackles": "2"
+          }
+        },
+        {
+          "num": 31,
+          "name": "Milenković",
+          "pos": "CB",
+          "rating": 6.3,
+          "x": 62,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Clearances": "5"
+          }
+        },
+        {
+          "num": 5,
+          "name": "Murillo",
+          "pos": "CB",
+          "rating": 6.5,
+          "x": 38,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Clearances": "4"
+          }
+        },
+        {
+          "num": 7,
+          "name": "Williams",
+          "pos": "LB",
+          "rating": 6.1,
+          "x": 16,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Crosses": "2"
+          }
+        },
+        {
+          "num": 8,
+          "name": "Anderson",
+          "pos": "CM",
+          "rating": 6.6,
+          "x": 62,
+          "y": 54,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Pass %": "85%"
+          }
+        },
+        {
+          "num": 22,
+          "name": "Yates",
+          "pos": "CM",
+          "rating": 6.2,
+          "x": 38,
+          "y": 54,
+          "tags": [
+            "Y"
+          ],
+          "potm": false,
+          "stats": {
+            "Duels": "5/9"
+          }
+        },
+        {
+          "num": 21,
+          "name": "Elanga",
+          "pos": "RW",
+          "rating": 6.4,
+          "x": 82,
+          "y": 33,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Shots": "1"
+          }
+        },
+        {
+          "num": 10,
+          "name": "Gibbs-White",
+          "pos": "AM",
+          "rating": 6.7,
+          "x": 50,
+          "y": 34,
+          "tags": [
+            "C"
+          ],
+          "potm": false,
+          "stats": {
+            "Key Passes": "2"
+          }
+        },
+        {
+          "num": 14,
+          "name": "Hudson-Odoi",
+          "pos": "LW",
+          "rating": 6.3,
+          "x": 18,
+          "y": 33,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Dribbles": "2"
+          }
+        },
+        {
+          "num": 11,
+          "name": "Wood",
+          "pos": "ST",
+          "rating": 6.0,
+          "x": 50,
+          "y": 16,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Shots": "2"
+          }
+        }
+      ],
+      "homeSubs": [
+        {
+          "num": 7,
+          "name": "Mount",
+          "pos": "MF",
+          "rating": 6.8,
+          "inMin": "71'",
+          "note": "On for Zirkzee"
+        },
+        {
+          "num": 17,
+          "name": "Andrey Santos",
+          "pos": "MF",
+          "rating": 6.7,
+          "inMin": "79'",
+          "note": "Closed midfield"
+        }
+      ],
+      "awaySubs": [],
+      "h2h": {
+        "title": "Recent Meetings vs Nottingham Forest",
+        "w": 4,
+        "d": 0,
+        "l": 2,
+        "recent": [
+          {
+            "comp": "PL",
+            "home": "Manchester United",
+            "hs": 2,
+            "as": 0,
+            "away": "Nottingham Forest",
+            "res": "W"
+          },
+          {
+            "comp": "PL",
+            "home": "Nottingham Forest",
+            "hs": 1,
+            "as": 0,
+            "away": "Manchester United",
+            "res": "L"
+          },
+          {
+            "comp": "PL",
+            "home": "Manchester United",
+            "hs": 3,
+            "as": 2,
+            "away": "Nottingham Forest",
+            "res": "W"
+          }
+        ]
+      },
+      "shots": [
+        {
+          "x": 86,
+          "y": 46,
+          "xg": 0.24,
+          "outcome": "goal",
+          "player": "Tielemans"
+        },
+        {
+          "x": 88,
+          "y": 38,
+          "xg": 0.34,
+          "outcome": "goal",
+          "player": "Rashford"
+        },
+        {
+          "x": 76,
+          "y": 54,
+          "xg": 0.08,
+          "outcome": "saved",
+          "player": "Fernandes"
+        },
+        {
+          "x": 82,
+          "y": 62,
+          "xg": 0.19,
+          "outcome": "saved",
+          "player": "Mbeumo"
+        },
+        {
+          "x": 91,
+          "y": 49,
+          "xg": 0.28,
+          "outcome": "miss",
+          "player": "Zirkzee"
+        }
+      ]
+    },
+    "mun-rbl": {
+      "id": "mun-rbl",
+      "status": "FT",
+      "comp": "Champions League",
+      "round": "MD6",
+      "dateIST": "Wed, 09 Dec 2026",
+      "timeIST": "01:30 AM IST",
+      "localTime": "Tue 08 Dec · 20:00 GMT",
+      "venue": "Old Trafford, Manchester",
+      "attendance": "73,357",
+      "referee": "UEFA Official",
+      "kit": "Home Red / White / Black",
+      "home": "Manchester United",
+      "away": "RB Leipzig",
+      "scoreH": 1,
+      "scoreA": 1,
+      "ht": "1–0",
+      "summary": "Mason Mount put United ahead on 33 minutes before RB Leipzig equalised after the break, leaving United 20th on 8 points inside the UCL knockout play-off spots with Bayern (H) and Villarreal (A) to play.",
+      "homeFormation": "4-2-3-1",
+      "awayFormation": "4-4-2",
+      "homeCoach": "Mauricio Pochettino",
+      "awayCoach": "Marco Rose",
+      "potm": {
+        "num": 7,
+        "name": "Mason Mount",
+        "team": "Manchester United",
+        "rating": 7.9,
+        "note": "33' opener & pressing"
+      },
+      "events": [
+        {
+          "min": 33,
+          "type": "goal",
+          "team": "home",
+          "player": "Mason Mount",
+          "detail": "Composed finish inside the box",
+          "score": "1–0"
+        },
+        {
+          "min": 64,
+          "type": "goal",
+          "team": "away",
+          "player": "RB Leipzig",
+          "detail": "Second-half equaliser",
+          "score": "1–1"
+        }
+      ],
+      "commentary": [
+        {
+          "min": 90,
+          "cat": "key",
+          "text": "FULL TIME: Manchester United 1–1 RB Leipzig. Hard-fought point keeps United 20th in the league phase table."
+        },
+        {
+          "min": 33,
+          "cat": "goal",
+          "text": "GOAL! Man Utd 1–0 RB Leipzig — MASON MOUNT opens the scoring at Old Trafford!"
+        }
+      ],
+      "momentum": [
+        12,
+        20,
+        28,
+        35,
+        18,
+        10,
+        -14,
+        -22,
+        -10,
+        15
+      ],
+      "stats": [
+        {
+          "group": "Match Overview (illustrative detail)",
+          "items": [
+            {
+              "label": "Possession %",
+              "h": 49,
+              "a": 51,
+              "fmt": "pct",
+              "inv": false
+            },
+            {
+              "label": "Expected Goals (xG)",
+              "h": 1.38,
+              "a": 1.29,
+              "fmt": "f2",
+              "inv": false
+            },
+            {
+              "label": "Total Shots",
+              "h": 13,
+              "a": 12,
+              "fmt": "int",
+              "inv": false
+            }
+          ]
+        }
+      ],
+      "homeXI": [
+        {
+          "num": 1,
+          "name": "Lammens",
+          "pos": "GK",
+          "rating": 7.6,
+          "x": 50,
+          "y": 90,
+          "tags": [
+            "CS"
+          ],
+          "potm": false,
+          "stats": {
+            "Saves": "3",
+            "Pass %": "79%"
+          }
+        },
+        {
+          "num": 2,
+          "name": "Dalot",
+          "pos": "RB",
+          "rating": 7.3,
+          "x": 84,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Tackles": "3",
+            "Key Passes": "1"
+          }
+        },
+        {
+          "num": 5,
+          "name": "Maguire",
+          "pos": "CB",
+          "rating": 7.8,
+          "x": 62,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Clearances": "7",
+            "Aerials": "6/7"
+          }
+        },
+        {
+          "num": 26,
+          "name": "Heaven",
+          "pos": "CB",
+          "rating": 7.4,
+          "x": 38,
+          "y": 75,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Clearances": "5",
+            "Pass %": "89%"
+          }
+        },
+        {
+          "num": 23,
+          "name": "Shaw",
+          "pos": "LB",
+          "rating": 7.2,
+          "x": 16,
+          "y": 72,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Crosses": "3",
+            "Duels": "5/8"
+          }
+        },
+        {
+          "num": 18,
+          "name": "Tielemans",
+          "pos": "CM",
+          "rating": 8.4,
+          "x": 62,
+          "y": 54,
+          "tags": [
+            "G"
+          ],
+          "potm": true,
+          "stats": {
+            "Goals": "1",
+            "Key Passes": "3",
+            "Pass %": "91%"
+          }
+        },
+        {
+          "num": 37,
+          "name": "Mainoo",
+          "pos": "CM",
+          "rating": 7.5,
+          "x": 38,
+          "y": 54,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Pass %": "90%",
+            "Recoveries": "8"
+          }
+        },
+        {
+          "num": 19,
+          "name": "Mbeumo",
+          "pos": "RW",
+          "rating": 7.4,
+          "x": 82,
+          "y": 33,
+          "tags": [
+            "A"
+          ],
+          "potm": false,
+          "stats": {
+            "Assists": "1",
+            "Shots": "2"
+          }
+        },
+        {
+          "num": 8,
+          "name": "Fernandes",
+          "pos": "AM",
+          "rating": 7.9,
+          "x": 50,
+          "y": 34,
+          "tags": [
+            "C"
+          ],
+          "potm": false,
+          "stats": {
+            "Key Passes": "4",
+            "Chances": "2"
+          }
+        },
+        {
+          "num": 9,
+          "name": "Rashford",
+          "pos": "LW",
+          "rating": 8.1,
+          "x": 18,
+          "y": 33,
+          "tags": [
+            "G"
+          ],
+          "potm": false,
+          "stats": {
+            "Goals": "1",
+            "Shots OT": "2"
+          }
+        },
+        {
+          "num": 11,
+          "name": "Zirkzee",
+          "pos": "ST",
+          "rating": 6.9,
+          "x": 50,
+          "y": 16,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Hold-up": "4",
+            "Shots": "1"
+          }
+        }
+      ],
+      "awayXI": [],
+      "homeSubs": [],
+      "awaySubs": [],
+      "h2h": {
+        "title": "UCL Meetings vs RB Leipzig",
+        "w": 1,
+        "d": 1,
+        "l": 1,
+        "recent": [
+          {
+            "comp": "UCL",
+            "home": "Manchester United",
+            "hs": 1,
+            "as": 1,
+            "away": "RB Leipzig",
+            "res": "D"
+          },
+          {
+            "comp": "UCL",
+            "home": "Manchester United",
+            "hs": 5,
+            "as": 0,
+            "away": "RB Leipzig",
+            "res": "W"
+          }
+        ]
+      },
+      "shots": [
+        {
+          "x": 85,
+          "y": 48,
+          "xg": 0.27,
+          "outcome": "goal",
+          "player": "Mount"
+        },
+        {
+          "x": 79,
+          "y": 39,
+          "xg": 0.14,
+          "outcome": "saved",
+          "player": "Fernandes"
+        }
+      ]
+    }
+  },
+  "fixtures": [
+    {
+      "id": "hul-mun",
+      "month": "August 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW1",
+      "dateIST": "Sat, 22 Aug 2026",
+      "timeIST": "07:30 PM IST",
+      "timeTbc": false,
+      "home": "Hull City",
+      "away": "Manchester United",
+      "hs": 2,
+      "as": 0,
+      "res": "L",
+      "venue": "MKM Stadium",
+      "scorers": null,
+      "kickoffUtc": "2026-08-22T14:00:00Z",
+      "finishedAtUtc": "2026-08-22T15:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-ips",
+      "month": "August 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW2",
+      "dateIST": "Sun, 30 Aug 2026",
+      "timeIST": "09:00 PM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Ipswich Town",
+      "hs": 5,
+      "as": 2,
+      "res": "W",
+      "venue": "Old Trafford",
+      "scorers": "Fernandes (3), Greaves (OG), Mbeumo",
+      "kickoffUtc": "2026-08-30T15:30:00Z",
+      "finishedAtUtc": "2026-08-30T17:25:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "eve-mun",
+      "month": "September 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW3",
+      "dateIST": "Sun, 06 Sep 2026",
+      "timeIST": "06:30 PM IST",
+      "timeTbc": false,
+      "home": "Everton",
+      "away": "Manchester United",
+      "hs": 2,
+      "as": 2,
+      "res": "D",
+      "venue": "Goodison Park",
+      "scorers": "Mbeumo, Šeško",
+      "kickoffUtc": "2026-09-06T13:00:00Z",
+      "finishedAtUtc": "2026-09-06T14:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-sab",
+      "month": "September 2026",
+      "status": "FT",
+      "comp": "Champions League",
+      "round": "MD1",
+      "dateIST": "Fri, 11 Sep 2026",
+      "timeIST": "12:30 AM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Sabah",
+      "hs": 4,
+      "as": 0,
+      "res": "W",
+      "venue": "Old Trafford",
+      "scorers": "Cunha, Fernandes, Šeško, Martínez",
+      "kickoffUtc": "2026-09-10T19:00:00Z",
+      "finishedAtUtc": "2026-09-10T20:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-mci",
+      "month": "September 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW4",
+      "dateIST": "Sun, 13 Sep 2026",
+      "timeIST": "09:00 PM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Manchester City",
+      "hs": 0,
+      "as": 1,
+      "res": "L",
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2026-09-13T15:30:00Z",
+      "finishedAtUtc": "2026-09-13T17:25:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-bha-efl",
+      "month": "September 2026",
+      "status": "FT",
+      "comp": "EFL Cup",
+      "round": "R3",
+      "dateIST": "Thu, 17 Sep 2026",
+      "timeIST": "12:30 AM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Brighton",
+      "hs": 2,
+      "as": 3,
+      "res": "L",
+      "venue": "Old Trafford",
+      "scorers": "Lacey, Mount",
+      "kickoffUtc": "2026-09-16T19:00:00Z",
+      "finishedAtUtc": "2026-09-16T20:58:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "ful-mun",
+      "month": "September 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW5",
+      "dateIST": "Sun, 20 Sep 2026",
+      "timeIST": "07:30 PM IST",
+      "timeTbc": false,
+      "home": "Fulham",
+      "away": "Manchester United",
+      "hs": 1,
+      "as": 1,
+      "res": "D",
+      "venue": "Craven Cottage",
+      "scorers": "Cunha 89'",
+      "kickoffUtc": "2026-09-20T14:00:00Z",
+      "finishedAtUtc": "2026-09-20T15:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-tot",
+      "month": "October 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW6",
+      "dateIST": "Sat, 10 Oct 2026",
+      "timeIST": "10:00 PM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Tottenham Hotspur",
+      "hs": 1,
+      "as": 1,
+      "res": "D",
+      "venue": "Old Trafford",
+      "scorers": "Mbeumo 73'",
+      "kickoffUtc": "2026-10-10T16:30:00Z",
+      "finishedAtUtc": "2026-10-10T18:25:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "atm-mun",
+      "month": "October 2026",
+      "status": "FT",
+      "comp": "Champions League",
+      "round": "MD2",
+      "dateIST": "Wed, 14 Oct 2026",
+      "timeIST": "12:30 AM IST",
+      "timeTbc": false,
+      "home": "Atlético Madrid",
+      "away": "Manchester United",
+      "hs": 2,
+      "as": 0,
+      "res": "L",
+      "venue": "Metropolitano",
+      "scorers": null,
+      "kickoffUtc": "2026-10-13T19:00:00Z",
+      "finishedAtUtc": "2026-10-13T20:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "lee-mun",
+      "month": "October 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW7",
+      "dateIST": "Sun, 18 Oct 2026",
+      "timeIST": "06:30 PM IST",
+      "timeTbc": false,
+      "home": "Leeds United",
+      "away": "Manchester United",
+      "hs": 1,
+      "as": 1,
+      "res": "D",
+      "venue": "Elland Road",
+      "scorers": "Mbeumo 35'",
+      "kickoffUtc": "2026-10-18T13:00:00Z",
+      "finishedAtUtc": "2026-10-18T14:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "com-mun",
+      "month": "October 2026",
+      "status": "FT",
+      "comp": "Champions League",
+      "round": "MD3",
+      "dateIST": "Thu, 22 Oct 2026",
+      "timeIST": "12:30 AM IST",
+      "timeTbc": false,
+      "home": "Como",
+      "away": "Manchester United",
+      "hs": 4,
+      "as": 1,
+      "res": "L",
+      "venue": "Stadio Sinigaglia",
+      "scorers": "Zirkzee 90+1'",
+      "kickoffUtc": "2026-10-21T19:00:00Z",
+      "finishedAtUtc": "2026-10-21T20:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-bou",
+      "month": "October 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW8",
+      "dateIST": "Sun, 25 Oct 2026",
+      "timeIST": "08:30 PM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Bournemouth",
+      "hs": 0,
+      "as": 3,
+      "res": "L",
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2026-10-25T15:00:00Z",
+      "finishedAtUtc": "2026-10-25T16:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "che-mun",
+      "month": "October 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW9",
+      "dateIST": "Sat, 31 Oct 2026",
+      "timeIST": "11:00 PM IST",
+      "timeTbc": false,
+      "home": "Chelsea",
+      "away": "Manchester United",
+      "hs": 2,
+      "as": 0,
+      "res": "L",
+      "venue": "Stamford Bridge",
+      "scorers": null,
+      "kickoffUtc": "2026-10-31T17:30:00Z",
+      "finishedAtUtc": "2026-10-31T19:25:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-rom",
+      "month": "November 2026",
+      "status": "FT",
+      "comp": "Champions League",
+      "round": "MD4",
+      "dateIST": "Wed, 04 Nov 2026",
+      "timeIST": "01:30 AM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Roma",
+      "hs": 3,
+      "as": 2,
+      "res": "W",
+      "venue": "Old Trafford",
+      "scorers": "Fernandes 58', Cunha 83' 86'",
+      "kickoffUtc": "2026-11-03T20:00:00Z",
+      "finishedAtUtc": "2026-11-03T21:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-avl",
+      "month": "November 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW10",
+      "dateIST": "Sun, 08 Nov 2026",
+      "timeIST": "10:00 PM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Aston Villa",
+      "hs": 4,
+      "as": 4,
+      "res": "D",
+      "venue": "Old Trafford",
+      "scorers": "Fernandes, Tielemans, Zirkzee, Dorgu 90+6'",
+      "kickoffUtc": "2026-11-08T16:30:00Z",
+      "finishedAtUtc": "2026-11-08T18:25:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "liv-mun",
+      "month": "November 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW11",
+      "dateIST": "Sun, 22 Nov 2026",
+      "timeIST": "10:00 PM IST",
+      "timeTbc": false,
+      "home": "Liverpool",
+      "away": "Manchester United",
+      "hs": 4,
+      "as": 0,
+      "res": "L",
+      "venue": "Anfield",
+      "scorers": null,
+      "kickoffUtc": "2026-11-22T16:30:00Z",
+      "finishedAtUtc": "2026-11-22T18:25:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "scp-mun",
+      "month": "November 2026",
+      "status": "FT",
+      "comp": "Champions League",
+      "round": "MD5",
+      "dateIST": "Thu, 26 Nov 2026",
+      "timeIST": "01:30 AM IST",
+      "timeTbc": false,
+      "home": "Sporting CP",
+      "away": "Manchester United",
+      "hs": 2,
+      "as": 2,
+      "res": "D",
+      "venue": "Estádio José Alvalade",
+      "scorers": "Fernandes 48' 50'",
+      "kickoffUtc": "2026-11-25T20:00:00Z",
+      "finishedAtUtc": "2026-11-25T21:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-bre",
+      "month": "November 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW12",
+      "dateIST": "Sat, 28 Nov 2026",
+      "timeIST": "08:30 PM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Brentford",
+      "hs": 0,
+      "as": 4,
+      "res": "L",
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2026-11-28T15:00:00Z",
+      "finishedAtUtc": "2026-11-28T16:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "new-mun",
+      "month": "December 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW13",
+      "dateIST": "Thu, 03 Dec 2026",
+      "timeIST": "01:30 AM IST",
+      "timeTbc": false,
+      "home": "Newcastle United",
+      "away": "Manchester United",
+      "hs": 2,
+      "as": 1,
+      "res": "L",
+      "venue": "St James' Park",
+      "scorers": "Shaw 88'",
+      "kickoffUtc": "2026-12-02T20:00:00Z",
+      "finishedAtUtc": "2026-12-02T21:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-cov",
+      "month": "December 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW14",
+      "dateIST": "Sat, 05 Dec 2026",
+      "timeIST": "08:30 PM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Coventry City",
+      "hs": 3,
+      "as": 1,
+      "res": "W",
+      "venue": "Old Trafford",
+      "scorers": "Cunha 8' 10', Fernandes 30'",
+      "kickoffUtc": "2026-12-05T15:00:00Z",
+      "finishedAtUtc": "2026-12-05T16:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-rbl",
+      "month": "December 2026",
+      "status": "FT",
+      "comp": "Champions League",
+      "round": "MD6",
+      "dateIST": "Wed, 09 Dec 2026",
+      "timeIST": "01:30 AM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "RB Leipzig",
+      "hs": 1,
+      "as": 1,
+      "res": "D",
+      "venue": "Old Trafford",
+      "scorers": "Mount 33'",
+      "kickoffUtc": "2026-12-08T20:00:00Z",
+      "finishedAtUtc": "2026-12-08T21:55:00Z",
+      "detailId": "mun-rbl"
+    },
+    {
+      "id": "cry-mun",
+      "month": "December 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW15",
+      "dateIST": "Sun, 13 Dec 2026",
+      "timeIST": "07:30 PM IST",
+      "timeTbc": false,
+      "home": "Crystal Palace",
+      "away": "Manchester United",
+      "hs": 2,
+      "as": 1,
+      "res": "L",
+      "venue": "Selhurst Park",
+      "scorers": "Mbeumo 81'",
+      "kickoffUtc": "2026-12-13T14:00:00Z",
+      "finishedAtUtc": "2026-12-13T15:55:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "ars-mun",
+      "month": "December 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW16",
+      "dateIST": "Sun, 20 Dec 2026",
+      "timeIST": "10:00 PM IST",
+      "timeTbc": false,
+      "home": "Arsenal",
+      "away": "Manchester United",
+      "hs": 3,
+      "as": 2,
+      "res": "L",
+      "venue": "Emirates Stadium",
+      "scorers": "Fernandes 45+4' 53'",
+      "kickoffUtc": "2026-12-20T16:30:00Z",
+      "finishedAtUtc": "2026-12-20T18:25:00Z",
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-nfo",
+      "month": "December 2026",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW17",
+      "dateIST": "Sun, 27 Dec 2026",
+      "timeIST": "10:00 PM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "hs": 2,
+      "as": 0,
+      "res": "W",
+      "venue": "Old Trafford",
+      "scorers": "Tielemans 47', Rashford 51'",
+      "kickoffUtc": "2026-12-27T16:30:00Z",
+      "finishedAtUtc": "2026-12-27T18:25:00Z",
+      "detailId": "mun-nfo"
+    },
+    {
+      "id": "mun-sun",
+      "month": "December 2026",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW18",
+      "dateIST": "Thu, 31 Dec 2026",
+      "timeIST": "01:00 AM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2026-12-30T19:30:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "bha-mun",
+      "month": "January 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW19",
+      "dateIST": "Sat, 02 Jan 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Brighton",
+      "away": "Manchester United",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Amex Stadium",
+      "scorers": null,
+      "kickoffUtc": "2027-01-02T15:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-new",
+      "month": "January 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW20",
+      "dateIST": "Fri, 08 Jan 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Manchester United",
+      "away": "Newcastle United",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2027-01-07T20:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "che-mun-fa",
+      "month": "January 2027",
+      "status": "NS",
+      "comp": "FA Cup",
+      "round": "Round 3",
+      "dateIST": "Sun, 10 Jan 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Chelsea",
+      "away": "Manchester United",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Stamford Bridge",
+      "scorers": null,
+      "kickoffUtc": "2027-01-10T15:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "avl-mun",
+      "month": "January 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW21",
+      "dateIST": "Sat, 16 Jan 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Aston Villa",
+      "away": "Manchester United",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Villa Park",
+      "scorers": null,
+      "kickoffUtc": "2027-01-16T15:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-bay",
+      "month": "January 2027",
+      "status": "NS",
+      "comp": "Champions League",
+      "round": "MD7",
+      "dateIST": "Thu, 21 Jan 2027",
+      "timeIST": "01:30 AM IST",
+      "timeTbc": false,
+      "home": "Manchester United",
+      "away": "Bayern Munich",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2027-01-20T20:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-liv",
+      "month": "January 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW22",
+      "dateIST": "Sun, 24 Jan 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Manchester United",
+      "away": "Liverpool",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2027-01-24T16:30:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "vil-mun",
+      "month": "January 2027",
+      "status": "NS",
+      "comp": "Champions League",
+      "round": "MD8",
+      "dateIST": "Thu, 28 Jan 2027",
+      "timeIST": "01:30 AM IST",
+      "timeTbc": false,
+      "home": "Villarreal",
+      "away": "Manchester United",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Estadio de la Cerámica",
+      "scorers": null,
+      "kickoffUtc": "2027-01-27T20:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "bre-mun",
+      "month": "February 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW23",
+      "dateIST": "Tue, 02 Feb 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Brentford",
+      "away": "Manchester United",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Gtech Community Stadium",
+      "scorers": null,
+      "kickoffUtc": "2027-02-01T20:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-che",
+      "month": "February 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW24",
+      "dateIST": "Sat, 06 Feb 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Manchester United",
+      "away": "Chelsea",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2027-02-06T15:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-bha",
+      "month": "February 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW25",
+      "dateIST": "Wed, 10 Feb 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Manchester United",
+      "away": "Brighton",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2027-02-09T19:45:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "nfo-mun",
+      "month": "February 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW26",
+      "dateIST": "Sun, 21 Feb 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Nottingham Forest",
+      "away": "Manchester United",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "City Ground",
+      "scorers": null,
+      "kickoffUtc": "2027-02-21T14:00:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    },
+    {
+      "id": "mun-ars",
+      "month": "February 2027",
+      "status": "NS",
+      "comp": "Premier League",
+      "round": "MW27",
+      "dateIST": "Sun, 28 Feb 2027",
+      "timeIST": "Time TBC",
+      "timeTbc": true,
+      "home": "Manchester United",
+      "away": "Arsenal",
+      "hs": null,
+      "as": null,
+      "res": null,
+      "venue": "Old Trafford",
+      "scorers": null,
+      "kickoffUtc": "2027-02-28T16:30:00Z",
+      "finishedAtUtc": null,
+      "detailId": "mun-sun"
+    }
+  ],
+  "leagueTable": [
+    {
+      "pos": 1,
+      "team": "Arsenal",
+      "p": 17,
+      "w": 11,
+      "d": 5,
+      "l": 1,
+      "gf": null,
+      "ga": null,
+      "gd": "+14",
+      "pts": 38,
+      "form": [],
+      "zone": "ucl",
+      "note": null
+    },
+    {
+      "pos": 2,
+      "team": "Manchester City",
+      "p": 17,
+      "w": 10,
+      "d": 4,
+      "l": 3,
+      "gf": null,
+      "ga": null,
+      "gd": "+12",
+      "pts": 34,
+      "form": [],
+      "zone": "ucl",
+      "note": null
+    },
+    {
+      "pos": 3,
+      "team": "Brighton",
+      "p": 17,
+      "w": 10,
+      "d": 3,
+      "l": 4,
+      "gf": null,
+      "ga": null,
+      "gd": "+25",
+      "pts": 33,
+      "form": [],
+      "zone": "ucl",
+      "note": null
+    },
+    {
+      "pos": 4,
+      "team": "Liverpool",
+      "p": 17,
+      "w": 8,
+      "d": 6,
+      "l": 3,
+      "gf": null,
+      "ga": null,
+      "gd": "+7",
+      "pts": 30,
+      "form": [],
+      "zone": "ucl",
+      "note": null
+    },
+    {
+      "pos": 5,
+      "team": "Aston Villa",
+      "p": 17,
+      "w": 7,
+      "d": 7,
+      "l": 3,
+      "gf": null,
+      "ga": null,
+      "gd": "+8",
+      "pts": 28,
+      "form": [],
+      "zone": "uel",
+      "note": null
+    },
+    {
+      "pos": 6,
+      "team": "Leeds United",
+      "p": 17,
+      "w": 7,
+      "d": 6,
+      "l": 4,
+      "gf": null,
+      "ga": null,
+      "gd": "+8",
+      "pts": 27,
+      "form": [],
+      "zone": "uecl",
+      "note": null
+    },
+    {
+      "pos": 7,
+      "team": "Brentford",
+      "p": 17,
+      "w": 6,
+      "d": 8,
+      "l": 3,
+      "gf": null,
+      "ga": null,
+      "gd": "+12",
+      "pts": 26,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 8,
+      "team": "Chelsea",
+      "p": 17,
+      "w": 8,
+      "d": 2,
+      "l": 7,
+      "gf": null,
+      "ga": null,
+      "gd": "+3",
+      "pts": 26,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 9,
+      "team": "Hull City",
+      "p": 17,
+      "w": 6,
+      "d": 7,
+      "l": 4,
+      "gf": null,
+      "ga": null,
+      "gd": "+6",
+      "pts": 25,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 10,
+      "team": "Newcastle United",
+      "p": 17,
+      "w": 7,
+      "d": 4,
+      "l": 6,
+      "gf": null,
+      "ga": null,
+      "gd": "+3",
+      "pts": 25,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 11,
+      "team": "Tottenham Hotspur",
+      "p": 17,
+      "w": 6,
+      "d": 5,
+      "l": 6,
+      "gf": null,
+      "ga": null,
+      "gd": "+1",
+      "pts": 23,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 12,
+      "team": "Bournemouth",
+      "p": 17,
+      "w": 6,
+      "d": 5,
+      "l": 6,
+      "gf": null,
+      "ga": null,
+      "gd": "-1",
+      "pts": 23,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 13,
+      "team": "Nottingham Forest",
+      "p": 17,
+      "w": 4,
+      "d": 6,
+      "l": 7,
+      "gf": null,
+      "ga": null,
+      "gd": "-6",
+      "pts": 18,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 14,
+      "team": "Everton",
+      "p": 17,
+      "w": 4,
+      "d": 6,
+      "l": 7,
+      "gf": null,
+      "ga": null,
+      "gd": "-7",
+      "pts": 18,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 15,
+      "team": "Sunderland",
+      "p": 17,
+      "w": 4,
+      "d": 5,
+      "l": 8,
+      "gf": null,
+      "ga": null,
+      "gd": "-9",
+      "pts": 17,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 16,
+      "team": "Coventry City",
+      "p": 17,
+      "w": 5,
+      "d": 1,
+      "l": 11,
+      "gf": null,
+      "ga": null,
+      "gd": "-19",
+      "pts": 16,
+      "form": [],
+      "zone": null,
+      "note": null
+    },
+    {
+      "pos": 17,
+      "team": "Manchester United",
+      "p": 17,
+      "w": 3,
+      "d": 5,
+      "l": 9,
+      "gf": null,
+      "ga": null,
+      "gd": "-12",
+      "pts": 14,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "L",
+        "W"
+      ],
+      "zone": null,
+      "note": "Out of drop zone (27 Dec)"
+    },
+    {
+      "pos": 18,
+      "team": "Fulham",
+      "p": 17,
+      "w": 2,
+      "d": 7,
+      "l": 8,
+      "gf": null,
+      "ga": null,
+      "gd": "-12",
+      "pts": 13,
+      "form": [],
+      "zone": "rel",
+      "note": null
+    },
+    {
+      "pos": 19,
+      "team": "Crystal Palace",
+      "p": 17,
+      "w": 3,
+      "d": 4,
+      "l": 10,
+      "gf": null,
+      "ga": null,
+      "gd": "-16",
+      "pts": 13,
+      "form": [],
+      "zone": "rel",
+      "note": null
+    },
+    {
+      "pos": 20,
+      "team": "Ipswich Town",
+      "p": 17,
+      "w": 3,
+      "d": 4,
+      "l": 10,
+      "gf": null,
+      "ga": null,
+      "gd": "-17",
+      "pts": 13,
+      "form": [],
+      "zone": "rel",
+      "note": null
+    }
+  ],
+  "uclTable": [
+    {
+      "pos": 2,
+      "team": "FC Barcelona",
+      "p": 6,
+      "w": 5,
+      "d": 0,
+      "l": 1,
+      "gd": "+11",
+      "pts": 15,
+      "zone": "r16",
+      "note": "Direct R16 pace"
+    },
+    {
+      "pos": 10,
+      "team": "Manchester City",
+      "p": 6,
+      "w": 3,
+      "d": 2,
+      "l": 1,
+      "gd": "+5",
+      "pts": 11,
+      "zone": "playoff",
+      "note": "Play-off seeded"
+    },
+    {
+      "pos": 12,
+      "team": "Sporting CP",
+      "p": 6,
+      "w": 3,
+      "d": 2,
+      "l": 1,
+      "gd": "+3",
+      "pts": 11,
+      "zone": "playoff",
+      "note": "Play-off seeded"
+    },
+    {
+      "pos": 18,
+      "team": "Bayern Munich",
+      "p": 6,
+      "w": 2,
+      "d": 2,
+      "l": 2,
+      "gd": "+4",
+      "pts": 8,
+      "zone": "playoff",
+      "note": "Play-off (MD7 @ Old Trafford)"
+    },
+    {
+      "pos": 19,
+      "team": "Atlético Madrid",
+      "p": 6,
+      "w": 2,
+      "d": 2,
+      "l": 2,
+      "gd": "+1",
+      "pts": 8,
+      "zone": "playoff",
+      "note": "Play-off unseeded"
+    },
+    {
+      "pos": 20,
+      "team": "Manchester United",
+      "p": 6,
+      "w": 2,
+      "d": 2,
+      "l": 2,
+      "gd": "0",
+      "pts": 8,
+      "zone": "playoff",
+      "note": "Play-off zone · MD7 BAY (H)"
+    },
+    {
+      "pos": 21,
+      "team": "Shakhtar Donetsk",
+      "p": 6,
+      "w": 2,
+      "d": 1,
+      "l": 3,
+      "gd": "+2",
+      "pts": 7,
+      "zone": "playoff",
+      "note": "Play-off unseeded"
+    },
+    {
+      "pos": 22,
+      "team": "Villarreal",
+      "p": 6,
+      "w": 2,
+      "d": 1,
+      "l": 3,
+      "gd": "-1",
+      "pts": 7,
+      "zone": "playoff",
+      "note": "MD8 opponent (A)"
+    },
+    {
+      "pos": 25,
+      "team": "Sabah",
+      "p": 6,
+      "w": 0,
+      "d": 1,
+      "l": 5,
+      "gd": "-14",
+      "pts": 1,
+      "zone": "elim",
+      "note": "Elimination zone"
+    }
+  ],
+  "squad": [
+    {
+      "num": 1,
+      "name": "Senne Lammens",
+      "pos": "GK",
+      "nat": "Belgium",
+      "age": 24,
+      "apps": 23,
+      "goals": 0,
+      "ends": 2029,
+      "note": "First PL clean sheet vs Forest"
+    },
+    {
+      "num": 12,
+      "name": "Karl Darlow",
+      "pos": "GK",
+      "nat": "Wales",
+      "age": 36,
+      "apps": 1,
+      "goals": 0,
+      "ends": 2027,
+      "note": "Free signing from Leeds"
+    },
+    {
+      "num": 2,
+      "name": "Diogo Dalot",
+      "pos": "RB / DF",
+      "nat": "Portugal",
+      "age": 27,
+      "apps": 23,
+      "goals": 0,
+      "ends": 2028,
+      "note": "Regular fullback"
+    },
+    {
+      "num": 3,
+      "name": "Noussair Mazraoui",
+      "pos": "RB / DF",
+      "nat": "Morocco",
+      "age": 29,
+      "apps": 14,
+      "goals": 0,
+      "ends": 2028,
+      "note": "Versatile wide defender"
+    },
+    {
+      "num": 4,
+      "name": "Matthijs de Ligt",
+      "pos": "CB / DF",
+      "nat": "Netherlands",
+      "age": 27,
+      "apps": 6,
+      "goals": 0,
+      "ends": 2029,
+      "note": "Knock — late Dec return"
+    },
+    {
+      "num": 5,
+      "name": "Harry Maguire",
+      "pos": "CB / DF",
+      "nat": "England",
+      "age": 33,
+      "apps": 21,
+      "goals": 0,
+      "ends": 2027,
+      "note": "7 yellows · defensive leader"
+    },
+    {
+      "num": 6,
+      "name": "Lisandro Martínez",
+      "pos": "CB / DF",
+      "nat": "Argentina",
+      "age": 28,
+      "apps": 15,
+      "goals": 1,
+      "ends": 2028,
+      "note": "Knock — monitored"
+    },
+    {
+      "num": 13,
+      "name": "Patrick Dorgu",
+      "pos": "LB / DF",
+      "nat": "Denmark",
+      "age": 22,
+      "apps": 16,
+      "goals": 1,
+      "ends": 2030,
+      "note": "90+6' vs Villa"
+    },
+    {
+      "num": 15,
+      "name": "Leny Yoro",
+      "pos": "CB / DF",
+      "nat": "France",
+      "age": 21,
+      "apps": 16,
+      "goals": 0,
+      "ends": 2029,
+      "note": "Hamstring — late Dec"
+    },
+    {
+      "num": 23,
+      "name": "Luke Shaw",
+      "pos": "LB / DF",
+      "nat": "England",
+      "age": 31,
+      "apps": 12,
+      "goals": 1,
+      "ends": 2027,
+      "note": "Scored @ Newcastle"
+    },
+    {
+      "num": 26,
+      "name": "Ayden Heaven",
+      "pos": "CB / DF",
+      "nat": "England",
+      "age": 20,
+      "apps": 13,
+      "goals": 0,
+      "ends": 2029,
+      "note": "Stepped up in injury crisis"
+    },
+    {
+      "num": 7,
+      "name": "Mason Mount",
+      "pos": "AM / MF",
+      "nat": "England",
+      "age": 27,
+      "apps": 17,
+      "goals": 2,
+      "ends": 2028,
+      "note": "Scored vs Leipzig & BHA"
+    },
+    {
+      "num": 8,
+      "name": "Bruno Fernandes",
+      "pos": "AM / MF",
+      "nat": "Portugal",
+      "age": 32,
+      "apps": 23,
+      "goals": 11,
+      "ends": 2027,
+      "note": "Captain · top scorer (11)"
+    },
+    {
+      "num": 17,
+      "name": "Andrey Santos",
+      "pos": "CM / MF",
+      "nat": "Brazil",
+      "age": 22,
+      "apps": 18,
+      "goals": 0,
+      "ends": 2031,
+      "note": "Summer signing from Chelsea"
+    },
+    {
+      "num": 18,
+      "name": "Youri Tielemans",
+      "pos": "CM / MF",
+      "nat": "Belgium",
+      "age": 29,
+      "apps": 22,
+      "goals": 2,
+      "ends": 2030,
+      "note": "Winner opener vs Forest"
+    },
+    {
+      "num": 20,
+      "name": "Carlos Baleba",
+      "pos": "DM / MF",
+      "nat": "Cameroon",
+      "age": 22,
+      "apps": 7,
+      "goals": 0,
+      "ends": 2031,
+      "note": "Hamstring — mid Jan return"
+    },
+    {
+      "num": 37,
+      "name": "Kobbie Mainoo",
+      "pos": "CM / MF",
+      "nat": "England",
+      "age": 21,
+      "apps": 18,
+      "goals": 0,
+      "ends": 2029,
+      "note": "Academy engine room"
+    },
+    {
+      "num": 9,
+      "name": "Marcus Rashford",
+      "pos": "LW / FW",
+      "nat": "England",
+      "age": 29,
+      "apps": 11,
+      "goals": 1,
+      "ends": 2028,
+      "note": "Scored 2nd vs Forest"
+    },
+    {
+      "num": 10,
+      "name": "Matheus Cunha",
+      "pos": "ST / FW",
+      "nat": "Brazil",
+      "age": 27,
+      "apps": 21,
+      "goals": 6,
+      "ends": 2030,
+      "note": "3 UCL goals · missed Forest"
+    },
+    {
+      "num": 11,
+      "name": "Joshua Zirkzee",
+      "pos": "ST / FW",
+      "nat": "Netherlands",
+      "age": 25,
+      "apps": 19,
+      "goals": 2,
+      "ends": 2029,
+      "note": "Impact sub"
+    },
+    {
+      "num": 16,
+      "name": "Amad Diallo",
+      "pos": "RW / FW",
+      "nat": "Ivory Coast",
+      "age": 24,
+      "apps": 12,
+      "goals": 0,
+      "ends": 2030,
+      "note": "Wide creator"
+    },
+    {
+      "num": 19,
+      "name": "Bryan Mbeumo",
+      "pos": "RW / FW",
+      "nat": "Cameroon",
+      "age": 27,
+      "apps": 24,
+      "goals": 5,
+      "ends": 2030,
+      "note": "5 PL goals · Sep GOTM nom"
+    },
+    {
+      "num": 30,
+      "name": "Benjamin Šeško",
+      "pos": "ST / FW",
+      "nat": "Slovenia",
+      "age": 23,
+      "apps": 6,
+      "goals": 2,
+      "ends": 2030,
+      "note": "Leg injury — early Jan"
+    },
+    {
+      "num": 31,
+      "name": "Shea Lacey",
+      "pos": "RW / FW",
+      "nat": "England",
+      "age": 19,
+      "apps": 13,
+      "goals": 1,
+      "ends": 2029,
+      "note": "Scored on full EFL debut"
+    }
+  ],
+  "leaders": [
+    {
+      "title": "Top Scorer (All Comps)",
+      "name": "Bruno Fernandes",
+      "value": "11",
+      "sub": "7 PL · 4 UCL"
+    },
+    {
+      "title": "Top Scorer (PL)",
+      "name": "Bruno Fernandes",
+      "value": "7",
+      "sub": "Mbeumo second (5)"
+    },
+    {
+      "title": "UCL Goals",
+      "name": "Bruno Fernandes",
+      "value": "4",
+      "sub": "Cunha (3)"
+    },
+    {
+      "title": "Appearances",
+      "name": "Bryan Mbeumo",
+      "value": "24",
+      "sub": "Lammens & Bruno (23)"
+    }
+  ],
+  "yearStats": [
+    {
+      "label": "Avg Home Attendance",
+      "value": "74,120"
+    },
+    {
+      "label": "PL Position (27 Dec)",
+      "value": "17th"
+    },
+    {
+      "label": "UCL League Phase",
+      "value": "20th (8 pts)"
+    },
+    {
+      "label": "Clean Sheets (PL)",
+      "value": "1"
+    }
+  ]
+}

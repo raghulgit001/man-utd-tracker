@@ -1,0 +1,99 @@
+package com.manutd.tracker
+
+import com.manutd.tracker.data.BarcelonaFeed
+import com.manutd.tracker.data.DemoPhase
+import com.manutd.tracker.data.FixtureItem
+import com.manutd.tracker.data.MatchStateMachine
+import com.manutd.tracker.data.WidgetMode
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class MatchStateMachineTest {
+
+    private val sunKo = MatchStateMachine.parseUtcIso("2026-12-30T19:30:00Z")!!
+    private val bhaKo = MatchStateMachine.parseUtcIso("2027-01-02T15:00:00Z")!!
+
+    private fun sampleFixtures() = listOf(
+        FixtureItem(
+            id = "mun-sun", month = "December 2026", status = "NS", comp = "Premier League",
+            round = "MW18", dateIST = "Thu, 31 Dec 2026", timeIST = "01:00 AM IST", timeTbc = false,
+            home = "Manchester United", away = "Sunderland", hs = null, `as` = null, res = null,
+            venue = "Old Trafford", scorers = null, kickoffMillis = sunKo, finishedAtMillis = null,
+            detailId = "mun-sun"
+        ),
+        FixtureItem(
+            id = "bha-mun", month = "January 2027", status = "NS", comp = "Premier League",
+            round = "MW19", dateIST = "Sat, 02 Jan 2027", timeIST = "08:30 PM IST", timeTbc = false,
+            home = "Brighton", away = "Manchester United", hs = null, `as` = null, res = null,
+            venue = "Amex Stadium", scorers = null, kickoffMillis = bhaKo, finishedAtMillis = null,
+            detailId = "mun-sun"
+        )
+    )
+
+    @Test
+    fun preMatchShowsCountdown() {
+        val state = MatchStateMachine.resolveWidgetState(sampleFixtures(), sunKo - 3_600_000L)
+        assertNotNull(state)
+        assertEquals(WidgetMode.COUNTDOWN, state!!.mode)
+        assertEquals("mun-sun", state.fixture.id)
+    }
+
+    @Test
+    fun extraTimeHoldsResult24hFromActualFinish() {
+        val actualFinish = sunKo + 170L * 60_000L
+        val fixtures = listOf(
+            sampleFixtures()[0].copy(status = "AET", hs = 2, `as` = 1, finishedAtMillis = actualFinish),
+            sampleFixtures()[1]
+        )
+        val holdState = MatchStateMachine.resolveWidgetState(fixtures, actualFinish + 23L * 3_600_000L + 59L * 60_000L)
+        assertEquals(WidgetMode.RESULT_HOLD, holdState!!.mode)
+        assertEquals("mun-sun", holdState.fixture.id)
+        assertTrue(holdState.statusText.contains("WIN"))
+
+        val nextState = MatchStateMachine.resolveWidgetState(fixtures, actualFinish + 24L * 3_600_000L + 60_000L)
+        assertEquals(WidgetMode.COUNTDOWN, nextState!!.mode)
+        assertEquals("bha-mun", nextState.fixture.id)
+    }
+
+    @Test
+    fun postponedMatchIsSkipped() {
+        val fixtures = listOf(
+            sampleFixtures()[0].copy(status = "POSTP"),
+            sampleFixtures()[1]
+        )
+        val state = MatchStateMachine.resolveWidgetState(fixtures, sunKo - 60_000L)
+        assertEquals("bha-mun", state!!.fixture.id)
+    }
+
+    @Test
+    fun istMidnightConversionIsCorrect() {
+        val formatted = MatchStateMachine.formatIstKickoff(sunKo, false)
+        assertTrue("Expected 31 Dec and 1:00 in '$formatted'", formatted.contains("31 Dec") && formatted.contains("1:00"))
+    }
+
+    @Test
+    fun demoOverridesWork() {
+        val live = MatchStateMachine.resolveWidgetState(sampleFixtures(), sunKo - 10_000L, DemoPhase.LIVE)
+        assertEquals(WidgetMode.LIVE, live!!.mode)
+        assertTrue(live.isDemo)
+        val after = MatchStateMachine.resolveWidgetState(sampleFixtures(), sunKo - 10_000L, DemoPhase.AFTER)
+        assertEquals("bha-mun", after!!.fixture.id)
+    }
+
+    @Test
+    fun uclWidgetTextSwitchesAfterLeaguePhase() {
+        val base = BarcelonaFeed(
+            version = "2026-12-28", season = "2026–27", coach = "Mauricio Pochettino", streakText = "3W 5D 9L",
+            leaguePos = 17, leaguePts = 14, leagueGap = "+1 vs 18th", leagueForm = listOf("L", "W", "L", "L", "W"),
+            uclPos = 20, uclPts = 8, uclPhase = "LEAGUE", uclStatusText = "",
+            broadcastIndia = emptyMap(), availability = emptyList(), matches = emptyMap(),
+            fixtures = emptyList(), leagueTable = emptyList(), uclTable = emptyList(),
+            squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+        )
+        assertEquals("#20 · 8 pts", base.uclWidgetText)
+        assertEquals("PLAYOFF", base.copy(uclPhase = "PLAYOFF").uclWidgetText)
+        assertEquals("R16 vs BAY", base.copy(uclPhase = "R16", uclStatusText = "R16 vs BAY").uclWidgetText)
+    }
+}

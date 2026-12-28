@@ -18,6 +18,7 @@ object UtdColors {
     val GarnetBright = Color(0xFFF43F5E)
     val Gold = Color(0xFFFBE122)        // Classic United Devil Gold
     val WinGreen = Color(0xFF16A34A)
+    val DrawGray = Color(0xFF64748B)
     val DrawAmber = Color(0xFFD97706)
     val LossRed = Color(0xFFDC2626)
     val PitchLight = Color(0xFF1B703D)
@@ -34,7 +35,7 @@ object UtdColors {
 
     fun formColor(code: String): Color = when (code.uppercase()) {
         "W" -> WinGreen
-        "D" -> DrawAmber
+        "D" -> DrawGray
         "L" -> LossRed
         else -> Color(0xFF475569)
     }

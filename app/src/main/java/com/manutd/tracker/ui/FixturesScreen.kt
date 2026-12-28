@@ -123,7 +123,10 @@ private fun FixtureRowCard(
             .clickable(enabled = f.detailId != null) { onClick() },
         shape = RoundedCornerShape(16.dp),
         color = UtdColors.Card,
-        border = BorderStroke(1.dp, UtdColors.Border)
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (!spoilersHidden && f.status != "NS" && f.res != null) UtdColors.formColor(f.res).copy(alpha = 0.55f) else UtdColors.Border
+        )
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {

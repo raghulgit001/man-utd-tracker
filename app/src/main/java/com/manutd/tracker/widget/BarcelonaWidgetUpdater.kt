@@ -140,6 +140,37 @@ object BarcelonaWidgetUpdater {
         }
     }
 
+
+    private fun outcomeColor(outcome: String?, light: Boolean): Int = when (outcome?.uppercase(Locale.ENGLISH)) {
+        "WIN", "W" -> if (light) Color.parseColor("#047857") else Color.parseColor("#4ADE80")
+        "LOSS", "L" -> if (light) Color.parseColor("#B91C1C") else Color.parseColor("#F87171")
+        "DRAW", "D" -> if (light) Color.parseColor("#475569") else Color.parseColor("#CBD5E1")
+        else -> if (light) Color.parseColor("#0F172A") else Color.WHITE
+    }
+
+    private fun buildColoredFormText(streakText: String, form: List<String>, light: Boolean): CharSequence {
+        val sb = android.text.SpannableStringBuilder()
+        val labelColor = if (light) Color.parseColor("#334155") else Color.parseColor("#E2E8F0")
+        val start = sb.length
+        sb.append("$streakText · ")
+        sb.setSpan(
+            android.text.style.ForegroundColorSpan(labelColor),
+            start, sb.length,
+            android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+        )
+        form.forEachIndexed { idx, code ->
+            val cStart = sb.length
+            sb.append(code.uppercase(Locale.ENGLISH))
+            sb.setSpan(
+                android.text.style.ForegroundColorSpan(outcomeColor(code, light)),
+                cStart, sb.length,
+                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+            )
+            if (idx < form.lastIndex) sb.append(" ")
+        }
+        return sb
+    }
+
     private fun buildCompactCupSummary(feed: BarcelonaFeed): String {
         val uclShort = if (feed.uclPhase.equals("LEAGUE", ignoreCase = true)) {
             "UCL #${feed.uclPos}"
@@ -249,12 +280,13 @@ object BarcelonaWidgetUpdater {
             WidgetMode.RESULT_HOLD -> {
                 val hoursLeft = ((state.nextTransitionMillis - now) / 3_600_000L).coerceAtLeast(1L)
                 views.setTextViewText(R.id.tv_status_pill, if (settings.spoilerBlur) "FT · HIDDEN" else state.statusText)
-                views.setTextColor(R.id.tv_status_pill, if (settings.spoilerBlur) accentGold else winGreen)
+                val outColor4x2 = outcomeColor(f.clubOutcome, light)
+                views.setTextColor(R.id.tv_status_pill, if (settings.spoilerBlur) accentGold else outColor4x2)
                 views.setTextViewText(R.id.tv_countdown_label, "NEXT IN ~${hoursLeft}H")
                 views.setViewVisibility(R.id.tv_countdown, View.GONE)
                 views.setViewVisibility(R.id.progress_live, View.GONE)
                 views.setViewVisibility(R.id.tv_result_score, View.VISIBLE)
-                views.setTextColor(R.id.tv_result_score, primaryText)
+                views.setTextColor(R.id.tv_result_score, if (settings.spoilerBlur) primaryText else outColor4x2)
                 views.setTextViewText(R.id.tv_result_score, if (settings.spoilerBlur) "? – ?" else f.scoreText)
                 val showSc = settings.showScorers && !settings.spoilerBlur && !f.scorers.isNullOrBlank()
                 views.setViewVisibility(R.id.tv_scorers, if (showSc) View.VISIBLE else View.GONE)
@@ -330,8 +362,9 @@ object BarcelonaWidgetUpdater {
             }
             WidgetMode.RESULT_HOLD -> {
                 views.setTextViewText(R.id.tv_compact_pill, if (settings.spoilerBlur) "FT" else state.statusText)
-                views.setTextColor(R.id.tv_compact_pill, if (settings.spoilerBlur) accentGold else winGreen)
-                views.setTextColor(R.id.tv_compact_value, if (settings.spoilerBlur) primaryText else winGreen)
+                val outColor4x1 = outcomeColor(f.clubOutcome, light)
+                views.setTextColor(R.id.tv_compact_pill, if (settings.spoilerBlur) accentGold else outColor4x1)
+                views.setTextColor(R.id.tv_compact_value, if (settings.spoilerBlur) primaryText else outColor4x1)
                 views.setTextViewText(R.id.tv_compact_value, if (settings.spoilerBlur) "? – ?" else f.scoreText)
             }
         }
@@ -385,8 +418,7 @@ object BarcelonaWidgetUpdater {
         views.setTextColor(R.id.tv_mini_rank, primaryText)
         views.setTextViewText(R.id.tv_mini_pts, "${feed.leaguePts} pts (${feed.leagueGap})")
         views.setTextColor(R.id.tv_mini_pts, accentGold)
-        views.setTextViewText(R.id.tv_mini_streak, "${feed.streakText} · ${feed.leagueForm.joinToString(" ")}")
-        views.setTextColor(R.id.tv_mini_streak, copaColor)
+        views.setTextViewText(R.id.tv_mini_streak, buildColoredFormText(feed.streakText, feed.leagueForm, light))
 
         // Dynamic UCL status: "#20 · 8 pts" in league phase -> auto-switches to knockout stage when done!
         views.setTextColor(R.id.tv_mini_ucl_label, uclColor)

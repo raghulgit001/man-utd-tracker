@@ -103,9 +103,9 @@ fun HomeScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 feed.availability.forEach { a ->
-                    val badgeColor = when (a.status) {
-                        "SUSPENDED" -> UtdColors.LossRed
-                        "DOUBTFUL" -> UtdColors.DrawAmber
+                    val badgeColor = when (a.status.uppercase()) {
+                        "OUT", "SUSPENDED" -> UtdColors.LossRed
+                        "DOUBT", "DOUBTFUL" -> UtdColors.DrawGray
                         else -> UtdColors.WinGreen
                     }
                     Surface(
@@ -130,13 +130,12 @@ fun HomeScreen(
             }
         }
 
-        // Quick Match Switcher
+        // Quick Match Switcher (Man Utd fixtures only)
         item {
             val switcher = listOf(
                 "mun-sun" to "NEXT · Sunderland",
-                "mun-nfo" to "BAR 3–0 RSO",
-                "zar-bar" to "BHA 0–3 BAR",
-                "bar-mci" to "UCL · 2–1 MCI"
+                "mun-nfo" to "MUN 2–0 NFO",
+                "mun-rbl" to "UCL · MUN 1–1 RBL"
             ).filter { feed.matches.containsKey(it.first) }
 
             Row(
@@ -168,13 +167,24 @@ fun HomeScreen(
 
         // Scoreboard Hero Glass Card
         item {
+            val matchOutcomeColor = if (match.status == "FT" && match.scoreH != null && match.scoreA != null) {
+                val isHome = match.home.contains("Manchester United", ignoreCase = true)
+                val our = if (isHome) match.scoreH else match.scoreA
+                val opp = if (isHome) match.scoreA else match.scoreH
+                when {
+                    our > opp -> Color(0xFF4ADE80)
+                    our == opp -> Color(0xFFCBD5E1)
+                    else -> Color(0xFFF87171)
+                }
+            } else UtdColors.Gold
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(22.dp))
                     .background(
                         Brush.linearGradient(
-                            listOf(Color(0xFF0E2244), Color(0xFF131D34), Color(0xFF2B1228))
+                            listOf(Color(0xFF3B0D14), Color(0xFF1D1117), Color(0xFF140D11))
                         )
                     )
                     .border(1.dp, Color(0x38FFFFFF), RoundedCornerShape(22.dp))
@@ -195,7 +205,7 @@ fun HomeScreen(
                         Surface(shape = RoundedCornerShape(50), color = Color(0x28FFFFFF)) {
                             Text(
                                 if (match.status == "FT") "FULL TIME" else "UPCOMING",
-                                color = if (match.status == "FT") Color(0xFF6EE7B7) else UtdColors.Gold,
+                                color = if (match.status == "FT") (if (spoiled) UtdColors.Gold else matchOutcomeColor) else UtdColors.Gold,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
@@ -213,8 +223,8 @@ fun HomeScreen(
                         TeamCrestBlock(match.home, Modifier.weight(1f))
 
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 6.dp)) {
-                            if (match.status == "UPCOMING") {
-                                val koMs = nextFixture?.kickoffMillis ?: MatchStateMachine.parseUtcIso("2027-01-02T20:00:00Z")!!
+                            if (match.status == "NS" || match.status == "UPCOMING") {
+                                val koMs = nextFixture?.kickoffMillis ?: MatchStateMachine.parseUtcIso("2026-12-30T19:30:00Z")!!
                                 Text(
                                     "KICKOFF IN",
                                     color = UtdColors.TextMuted,
@@ -271,7 +281,7 @@ fun HomeScreen(
                         maxLines = 2
                     )
 
-                    if (match.status == "UPCOMING") {
+                    if (match.status == "NS" || match.status == "UPCOMING") {
                         Spacer(Modifier.height(12.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf("H" to match.home, "D" to "Draw", "A" to match.away).forEach { (k, label) ->
@@ -710,7 +720,7 @@ private fun StatsAndShotMapSection(match: MatchDetail) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         if (match.shots.isNotEmpty()) {
             CardBox {
-                Text("Barça Shot Map (xG)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = UtdColors.TextPrimary)
+                Text("Man Utd Shot Map (xG)", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = UtdColors.TextPrimary)
                 Text("Green = Goal · Amber = Saved · Grey = Blocked/Off", color = UtdColors.TextMuted, fontSize = 11.sp)
                 Spacer(Modifier.height(8.dp))
                 Canvas(
@@ -791,14 +801,14 @@ private fun H2HSection(match: MatchDetail) {
         Text(h.title, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = UtdColors.TextPrimary)
         Spacer(Modifier.height(10.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            StatPillBox("Barça Wins", "${h.w}", UtdColors.WinGreen, Modifier.weight(1f))
-            StatPillBox("Draws", "${h.d}", UtdColors.DrawAmber, Modifier.weight(1f))
+            StatPillBox("Man Utd Wins", "${h.w}", UtdColors.WinGreen, Modifier.weight(1f))
+            StatPillBox("Draws", "${h.d}", UtdColors.DrawGray, Modifier.weight(1f))
             StatPillBox("Opponent", "${h.l}", UtdColors.LossRed, Modifier.weight(1f))
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50))) {
             Box(Modifier.weight((h.w / tot).coerceAtLeast(0.02f)).fillMaxSize().background(UtdColors.WinGreen))
-            if (h.d > 0) Box(Modifier.weight(h.d / tot).fillMaxSize().background(UtdColors.DrawAmber))
+            if (h.d > 0) Box(Modifier.weight(h.d / tot).fillMaxSize().background(UtdColors.DrawGray))
             if (h.l > 0) Box(Modifier.weight(h.l / tot).fillMaxSize().background(UtdColors.LossRed))
         }
         Spacer(Modifier.height(10.dp))

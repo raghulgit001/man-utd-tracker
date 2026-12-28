@@ -50,20 +50,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Man Utd FC v1.0.0 (Latest Build)
+          name: Man Utd FC v1.1.0 (Latest Build)
           make_latest: "true"
           body: |
-            ## Man Utd FC v1.0.0 — Old Trafford Glass & Live Ticker Edition
-            Installs **side-by-side** with `Barcelona 2` (`com.manutd.tracker` vs `com.barcelonafc.v2`).
-
-            ### Download & Install
-            Tap **`man-utd-tracker.apk`** below on your Android phone to install.
-
-            ### Highlights
-            - **Native Jetpack Compose UI** themed in Old Trafford crimson, charcoal & gold (all times in **IST**)
-            - **3 Customizable Old Trafford Frosted-Glass Widgets** (`2×2` Season Hub, `4×2` Match Card, `4×1` Compact Bar) with adjustable opacity (`20%–85%`), 4 tints (`Minimal Glass`, `Red Devils`, `Midnight`, `Light Frost`), and **smaller top-right Man Utd crest** on `2×2`
-            - **Dynamic Competition Status**: Premier League `#17 · 14 pts`, UCL `#20 · 8 pts` (auto-switches when league phase ends), **FA Cup** (`R3 @ Chelsea · 10 Jan`), and **EFL Cup** (`Out R3 · 2–3 vs BHA`)
-            - **Clickable Left→Right Scrolling News & Transfer Ticker**: runs on both `2×2` and `4×2` widgets; tapping any headline opens its **exact source page** in your browser
-            - **24-hour post-match result hold** (live right now holding **Man Utd 2–0 Nottingham Forest** before rolling over to **Sunderland**!)
-            - **32 official transparent PNG club crests** bundled offline + unit tests
+            ## Man Utd FC v1.1.0 — Fixtures Fix & Clear W/D/L Colors
+            - **Fixed Match Switcher & Labels**: replaced leftover `BAR 3–0 RSO` / `Barça` labels with real Man Utd fixtures (`NEXT · Sunderland`, `MUN 2–0 NFO`, `UCL · MUN 1–1 RBL`), fixed upcoming `NS` countdown detection, and fixed availability `OUT`/`DOUBT` badge colors
+            - **Win = Green, Loss = Red, Draw = Gray** consistently across the app and **all 3 home-screen widgets** (including individual color-coded `W`/`D`/`L` letters on the `2×2` Season Hub!)
+            - **Upscaled tiny club crests**: Nottingham Forest, Ipswich, Shakhtar & Sporting CP now fill the crest frame cleanly
+            - **Old Trafford crimson hero card & glass tint** refined for sharper legibility
           files: man-utd-tracker.apk

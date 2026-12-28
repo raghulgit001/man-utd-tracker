@@ -61,7 +61,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -565,9 +568,22 @@ private fun LiveSeasonHubPreview(
                 color = Color.Black.copy(alpha = 0.28f),
                 border = BorderStroke(0.6.dp, Color.White.copy(alpha = 0.25f))
             ) {
+                val formAnnotated = buildAnnotatedString {
+                    withStyle(SpanStyle(color = if (light) Color(0xFF334155) else Color(0xFFE2E8F0))) {
+                        append("${feed.streakText} · ")
+                    }
+                    feed.leagueForm.forEachIndexed { idx, code ->
+                        val c = when (code.uppercase()) {
+                            "W" -> if (light) Color(0xFF047857) else Color(0xFF4ADE80)
+                            "L" -> if (light) Color(0xFFB91C1C) else Color(0xFFF87171)
+                            else -> if (light) Color(0xFF475569) else Color(0xFFCBD5E1)
+                        }
+                        withStyle(SpanStyle(color = c)) { append(code.uppercase()) }
+                        if (idx < feed.leagueForm.lastIndex) append(" ")
+                    }
+                }
                 Text(
-                    text = "${feed.streakText} · ${feed.leagueForm.joinToString(" ")}",
-                    color = Color(0xFF6EE7B7),
+                    text = formAnnotated,
                     fontSize = 9.5.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
@@ -663,9 +679,15 @@ private fun LiveGlassWidgetPreview(
                 )
                 Surface(shape = RoundedCornerShape(99.dp), color = Color.Black.copy(alpha = if (light) 0.12f else 0.38f)) {
                     val pillText = if (settings.spoilerBlur && stateMode == WidgetMode.RESULT_HOLD) "FT · HIDDEN" else statusText
+                    val outcomeCol = when (fixture.clubOutcome) {
+                        "WIN" -> winGreen
+                        "LOSS" -> liveRed
+                        "DRAW" -> if (light) Color(0xFF475569) else Color(0xFFCBD5E1)
+                        else -> primaryText
+                    }
                     val pillColor = when {
                         stateMode == WidgetMode.LIVE -> liveRed
-                        stateMode == WidgetMode.RESULT_HOLD && !settings.spoilerBlur -> winGreen
+                        stateMode == WidgetMode.RESULT_HOLD && !settings.spoilerBlur -> outcomeCol
                         else -> accentGold
                     }
                     Text(pillText, color = pillColor, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp))
@@ -700,7 +722,13 @@ private fun LiveGlassWidgetPreview(
                         WidgetMode.RESULT_HOLD -> {
                             val hrs = ((nextTransitionMillis - nowMillis) / 3_600_000L).coerceAtLeast(1L)
                             Text("NEXT IN ~${hrs}H", color = secondaryText, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-                            Text(if (settings.spoilerBlur) "? – ?" else fixture.scoreText, color = primaryText, fontSize = 23.sp, fontWeight = FontWeight.Black)
+                            val scoreCol = when (fixture.clubOutcome) {
+                                "WIN" -> winGreen
+                                "LOSS" -> liveRed
+                                "DRAW" -> if (light) Color(0xFF475569) else Color(0xFFCBD5E1)
+                                else -> primaryText
+                            }
+                            Text(if (settings.spoilerBlur) "? – ?" else fixture.scoreText, color = if (settings.spoilerBlur) primaryText else scoreCol, fontSize = 23.sp, fontWeight = FontWeight.Black)
                             if (settings.showScorers && !settings.spoilerBlur && !fixture.scorers.isNullOrBlank()) {
                                 Text("⚽ ${fixture.scorers}", color = secondaryText, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }

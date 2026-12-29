@@ -1,0 +1,36 @@
+name: Update Man Utd News Feed
+
+on:
+  schedule:
+    - cron: '20 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest journalist & club news
+        run: python3 scripts/update_news.py
+
+      - name: Commit updated live feed if changed
+        run: |
+          if git diff --quiet data/live_feed.json; then
+            echo "No news changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/live_feed.json app/src/main/assets/club_data.json
+          git commit -m "chore(news): auto-update Manchester United journalist feed [skip ci]"
+          git push

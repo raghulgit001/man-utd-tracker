@@ -17,6 +17,10 @@ data class BarcelonaFeed(
     val cup1Note: String = "Away at Stamford Bridge",
     val cup2Status: String = "Out (R3)",
     val cup2Note: String = "Lost 2–3 vs Brighton",
+    val uclExitedAtUtc: String? = null,
+    val cup1ExitedAtUtc: String? = null,
+    val cup2ExitedAtUtc: String? = null,
+    val newsUpdatedAtUtc: String = "",
     val newsTicker: List<NewsTickerItem> = emptyList(),
     val broadcastIndia: Map<String, String>,
     val availability: List<AvailabilityNote>,
@@ -38,14 +42,61 @@ data class BarcelonaFeed(
         } else {
             uclStatusText.ifBlank { uclPhase.uppercase() }
         }
+
+    fun isCompVisibleInWidget(exitedAtUtc: String?, nowMillis: Long): Boolean {
+        val exitedMs = MatchStateMachine.parseUtcIso(exitedAtUtc) ?: return true
+        return nowMillis < exitedMs + MatchStateMachine.HOLD_AFTER_FT_MS
+    }
+
+    fun activeWidgetCups(nowMillis: Long): List<WidgetCupBadge> {
+        val out = mutableListOf<WidgetCupBadge>()
+        if (isCompVisibleInWidget(uclExitedAtUtc, nowMillis)) {
+            out.add(WidgetCupBadge("UCL", uclWidgetText, "blue"))
+        }
+        if (isCompVisibleInWidget(cup1ExitedAtUtc, nowMillis)) {
+            out.add(WidgetCupBadge("FA CUP", cup1Status, "green"))
+        }
+        if (isCompVisibleInWidget(cup2ExitedAtUtc, nowMillis)) {
+            out.add(WidgetCupBadge("EFL", cup2Status, "rose"))
+        }
+        return out
+    }
 }
 
+data class WidgetCupBadge(
+    val label: String,
+    val value: String,
+    val colorKey: String // blue, green, rose
+)
+
 data class NewsTickerItem(
-    val tag: String,      // NEWS, TRANSFER, CLUB, UCL, CUP
+    val id: String = "",
+    val tag: String,      // NEWS, TRANSFER, INJURY, CLUB, MATCH, UCL, CUP
     val headline: String,
     val source: String,
-    val url: String
-)
+    val url: String,
+    val journalist: String = "",
+    val tier: Int = 2,    // 1 = Tier 1 journalist, 0 = Official Club, 2 = Tier 2 / General
+    val publishedAtUtc: String = "",
+    val isBreaking: Boolean = false
+) {
+    val publishedAtMillis: Long
+        get() = MatchStateMachine.parseUtcIso(publishedAtUtc) ?: 0L
+
+    fun isFreshBreaking(nowMillis: Long): Boolean {
+        if (tier != 1) return false
+        val pub = publishedAtMillis
+        return if (pub > 0L) (nowMillis - pub) <= 48L * 3_600_000L else isBreaking
+    }
+
+    val badgeLabel: String
+        get() = when {
+            tier == 1 && journalist.isNotBlank() -> "TIER 1 · ${journalist.substringAfterLast(' ').uppercase()}"
+            tier == 1 -> "TIER 1"
+            tier == 0 -> "CLUB"
+            else -> tag.uppercase()
+        }
+}
 
 data class AvailabilityNote(
     val name: String,
@@ -206,6 +257,7 @@ data class WidgetSettings(
     val compactCountdown: Boolean = false,
     val showStadiumBg: Boolean = true,
     val showNewsTicker: Boolean = true,
+    val tier1Notifications: Boolean = false,
     val demoPhase: DemoPhase = DemoPhase.REAL
 )
 

@@ -20,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.Leaderboard
+import androidx.compose.material.icons.rounded.Newspaper
 import androidx.compose.material.icons.rounded.SportsSoccer
 import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material.icons.rounded.VisibilityOff
@@ -51,11 +52,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.manutd.tracker.data.ClubRepository
 import com.manutd.tracker.data.MatchStateMachine
+import com.manutd.tracker.data.NewsSyncWorker
 import com.manutd.tracker.data.WidgetPrefs
 import com.manutd.tracker.ui.UtdColors
 import com.manutd.tracker.ui.ManUtdTheme
 import com.manutd.tracker.ui.FixturesScreen
 import com.manutd.tracker.ui.HomeScreen
+import com.manutd.tracker.ui.NewsScreen
 import com.manutd.tracker.ui.TablesSquadScreen
 import com.manutd.tracker.ui.WidgetLabScreen
 import com.manutd.tracker.widget.BarcelonaWidgetUpdater
@@ -63,11 +66,14 @@ import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
     private val deepLinkMatchIdState = mutableStateOf<String?>(null)
+    private val deepLinkNewsIdState = mutableStateOf<String?>(null)
+    private val openNewsTabTriggerState = mutableStateOf(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        deepLinkMatchIdState.value = extractMatchId(intent)
+        handleIncomingIntent(intent)
         runCatching { BarcelonaWidgetUpdater.updateAll(this) }
+        runCatching { NewsSyncWorker.schedule(this) }
 
         val initialFeed = runCatching { ClubRepository.loadFeed(this) }.getOrNull()
         val initialSpoilers = runCatching { WidgetPrefs.isAppSpoilerHidden(this) }.getOrDefault(false)
@@ -86,7 +92,10 @@ class MainActivity : ComponentActivity() {
                         initialFeed = initialFeed,
                         initialSpoilersHidden = initialSpoilers,
                         deepLinkMatchId = deepLinkMatchIdState.value,
+                        deepLinkNewsId = deepLinkNewsIdState.value,
+                        openNewsTab = openNewsTabTriggerState.value,
                         onDeepLinkConsumed = { deepLinkMatchIdState.value = null },
+                        onNewsDeepLinkConsumed = { openNewsTabTriggerState.value = false },
                         onToggleSpoilers = { next ->
                             runCatching { WidgetPrefs.setAppSpoilerHidden(this, next) }
                         },
@@ -102,10 +111,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        val id = extractMatchId(intent)
-        if (!id.isNullOrBlank()) {
-            deepLinkMatchIdState.value = id
-        }
+        handleIncomingIntent(intent)
     }
 
     override fun onResume() {
@@ -113,11 +119,23 @@ class MainActivity : ComponentActivity() {
         runCatching { BarcelonaWidgetUpdater.updateAll(this) }
     }
 
-    private fun extractMatchId(intent: Intent?): String? {
-        if (intent == null) return null
-        return intent.getStringExtra(BarcelonaWidgetUpdater.EXTRA_MATCH_ID)
+    private fun handleIncomingIntent(intent: Intent?) {
+        if (intent == null) return
+        val isNews = intent.data?.host.equals("news", ignoreCase = true) ||
+            intent.getStringExtra(BarcelonaWidgetUpdater.EXTRA_TAB).equals("news", ignoreCase = true)
+        if (isNews) {
+            deepLinkNewsIdState.value = intent.getStringExtra(BarcelonaWidgetUpdater.EXTRA_NEWS_ID)
+                ?.takeIf { it.isNotBlank() }
+                ?: intent.data?.getQueryParameter("id")?.takeIf { it.isNotBlank() }
+            openNewsTabTriggerState.value = true
+            return
+        }
+        val matchId = intent.getStringExtra(BarcelonaWidgetUpdater.EXTRA_MATCH_ID)
             ?.takeIf { it.isNotBlank() }
             ?: intent.data?.getQueryParameter("id")?.takeIf { it.isNotBlank() }
+        if (!matchId.isNullOrBlank()) {
+            deepLinkMatchIdState.value = matchId
+        }
     }
 }
 
@@ -126,13 +144,17 @@ private fun ManUtdApp(
     initialFeed: com.manutd.tracker.data.BarcelonaFeed,
     initialSpoilersHidden: Boolean,
     deepLinkMatchId: String?,
+    deepLinkNewsId: String?,
+    openNewsTab: Boolean,
     onDeepLinkConsumed: () -> Unit,
+    onNewsDeepLinkConsumed: () -> Unit,
     onToggleSpoilers: (Boolean) -> Unit,
     onReloadFeed: () -> com.manutd.tracker.data.BarcelonaFeed
 ) {
     var feed by remember { mutableStateOf(initialFeed) }
-    var activeTab by remember { mutableIntStateOf(0) } // 0 Match, 1 Fixtures, 2 Tables, 3 Widgets
+    var activeTab by remember { mutableIntStateOf(0) } // 0 Match, 1 Fixtures, 2 Tables, 3 News, 4 Widgets
     var selectedMatchId by remember { mutableStateOf("mun-sun") }
+    var highlightedNewsId by remember { mutableStateOf<String?>(null) }
     var spoilersHidden by remember { mutableStateOf(initialSpoilersHidden) }
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
 
@@ -150,6 +172,14 @@ private fun ManUtdApp(
             }
             activeTab = 0
             onDeepLinkConsumed()
+        }
+    }
+
+    LaunchedEffect(openNewsTab, deepLinkNewsId) {
+        if (openNewsTab) {
+            highlightedNewsId = deepLinkNewsId
+            activeTab = 3
+            onNewsDeepLinkConsumed()
         }
     }
 
@@ -233,28 +263,35 @@ private fun ManUtdApp(
                     selected = activeTab == 0,
                     onClick = { activeTab = 0 },
                     icon = { Icon(Icons.Rounded.SportsSoccer, contentDescription = "Match") },
-                    label = { Text("Match", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                    label = { Text("Match", fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1) },
                     colors = navColors
                 )
                 NavigationBarItem(
                     selected = activeTab == 1,
                     onClick = { activeTab = 1 },
                     icon = { Icon(Icons.Rounded.CalendarMonth, contentDescription = "Fixtures") },
-                    label = { Text("Fixtures", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                    label = { Text("Fixtures", fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1) },
                     colors = navColors
                 )
                 NavigationBarItem(
                     selected = activeTab == 2,
                     onClick = { activeTab = 2 },
                     icon = { Icon(Icons.Rounded.Leaderboard, contentDescription = "Tables") },
-                    label = { Text("Tables", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                    label = { Text("Tables", fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1) },
                     colors = navColors
                 )
                 NavigationBarItem(
                     selected = activeTab == 3,
                     onClick = { activeTab = 3 },
+                    icon = { Icon(Icons.Rounded.Newspaper, contentDescription = "News") },
+                    label = { Text("News", fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1) },
+                    colors = navColors
+                )
+                NavigationBarItem(
+                    selected = activeTab == 4,
+                    onClick = { activeTab = 4 },
                     icon = { Icon(Icons.Rounded.Widgets, contentDescription = "Widgets") },
-                    label = { Text("Widgets", fontSize = 11.sp, fontWeight = FontWeight.Bold) },
+                    label = { Text("Widgets", fontSize = 10.sp, fontWeight = FontWeight.Bold, maxLines = 1) },
                     colors = navColors
                 )
             }
@@ -279,7 +316,14 @@ private fun ManUtdApp(
                     }
                 )
                 2 -> TablesSquadScreen(feed = feed)
-                3 -> WidgetLabScreen(
+                3 -> NewsScreen(
+                    feed = feed,
+                    nowMillis = nowMillis,
+                    highlightedNewsId = highlightedNewsId,
+                    onClearHighlight = { highlightedNewsId = null },
+                    onFeedReloaded = { feed = onReloadFeed() }
+                )
+                4 -> WidgetLabScreen(
                     feed = feed,
                     nowMillis = nowMillis,
                     onFeedReloaded = { feed = onReloadFeed() }

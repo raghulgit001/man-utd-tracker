@@ -96,4 +96,37 @@ class MatchStateMachineTest {
         assertEquals("PLAYOFF", base.copy(uclPhase = "PLAYOFF").uclWidgetText)
         assertEquals("R16 vs BAY", base.copy(uclPhase = "R16", uclStatusText = "R16 vs BAY").uclWidgetText)
     }
+
+    @Test
+    fun exitedCompetitionHidesAfter24Hours() {
+        val exitStr = "2026-09-16T20:58:00Z"
+        val exitMs = MatchStateMachine.parseUtcIso(exitStr)!!
+        val base = BarcelonaFeed(
+            version = "2026-12-29", season = "2026–27", coach = "Mauricio Pochettino", streakText = "3W 5D 9L",
+            leaguePos = 17, leaguePts = 14, leagueGap = "+1 vs 18th", leagueForm = listOf("L", "W", "L"),
+            uclPos = 20, uclPts = 8, cup2ExitedAtUtc = exitStr,
+            broadcastIndia = emptyMap(), availability = emptyList(), matches = emptyMap(),
+            fixtures = emptyList(), leagueTable = emptyList(), uclTable = emptyList(),
+            squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+        )
+        assertTrue(base.isCompVisibleInWidget(exitStr, exitMs + 23L * 3_600_000L))
+        assertTrue(!base.isCompVisibleInWidget(exitStr, exitMs + 24L * 3_600_000L + 1000L))
+        assertTrue(base.activeWidgetCups(exitMs + 25L * 3_600_000L).none { it.label == "EFL" })
+    }
+
+    @Test
+    fun tier1BreakingWindowWorks() {
+        val now = MatchStateMachine.parseUtcIso("2026-12-29T06:00:00Z")!!
+        val freshT1 = com.manutd.tracker.data.NewsTickerItem(
+            id = "n1", tag = "TRANSFER", headline = "Deal update", source = "Test",
+            url = "https://example.com", journalist = "David Ornstein", tier = 1,
+            publishedAtUtc = "2026-12-28T18:00:00Z"
+        )
+        val oldT1 = freshT1.copy(id = "n2", publishedAtUtc = "2026-12-25T00:00:00Z")
+        val freshT2 = freshT1.copy(id = "n3", tier = 2)
+        assertTrue(freshT1.isFreshBreaking(now))
+        assertTrue(!oldT1.isFreshBreaking(now))
+        assertTrue(!freshT2.isFreshBreaking(now))
+        assertEquals("TIER 1 · ORNSTEIN", freshT1.badgeLabel)
+    }
 }

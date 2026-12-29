@@ -9,6 +9,9 @@ import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
 import android.os.Build
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
@@ -17,6 +20,7 @@ import com.manutd.tracker.R
 import com.manutd.tracker.data.BarcelonaFeed
 import com.manutd.tracker.data.ClubRepository
 import com.manutd.tracker.data.CrestResolver
+import com.manutd.tracker.data.FixtureItem
 import com.manutd.tracker.data.MatchStateMachine
 import com.manutd.tracker.data.NewsTickerItem
 import com.manutd.tracker.data.WidgetDisplayState
@@ -29,6 +33,8 @@ object BarcelonaWidgetUpdater {
     private const val TAG = "ManUtdWidgets"
     const val ACTION_WIDGET_REFRESH = "com.manutd.tracker.ACTION_WIDGET_REFRESH"
     const val EXTRA_MATCH_ID = "extra_match_id"
+    const val EXTRA_TAB = "extra_tab"
+    const val EXTRA_NEWS_ID = "extra_news_id"
 
     private val NEWS_VIEW_IDS = intArrayOf(
         R.id.tv_news_item_0,
@@ -57,7 +63,7 @@ object BarcelonaWidgetUpdater {
                     .onFailure { Log.e(TAG, "4x2 update failed $id", it) }
             }
             for (id in compactIds) {
-                runCatching { updateCompactBar(appCtx, mgr, id, state, settings, now) }
+                runCatching { updateCompactBar(appCtx, mgr, id, feed, state, settings, now) }
                     .onFailure { Log.e(TAG, "4x1 update failed $id", it) }
             }
             for (id in miniIds) {
@@ -65,7 +71,6 @@ object BarcelonaWidgetUpdater {
                     .onFailure { Log.e(TAG, "2x2 update failed $id", it) }
             }
 
-            // Adaptive battery-friendly refresh interval (non-exact, never throws SecurityException)
             val nextRefreshMs = when (state?.mode) {
                 WidgetMode.LIVE -> 60_000L
                 WidgetMode.COUNTDOWN -> {
@@ -87,7 +92,7 @@ object BarcelonaWidgetUpdater {
     private fun bindTapIntent(context: Context, views: RemoteViews, requestCode: Int, targetMatchId: String) {
         val intent = Intent(context, MainActivity::class.java).apply {
             action = Intent.ACTION_VIEW
-            data = Uri.parse("manutd://match?id=$targetMatchId")
+            data = Uri.parse("man_utd2://match?id=$targetMatchId")
             putExtra(EXTRA_MATCH_ID, targetMatchId)
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
         }
@@ -98,6 +103,63 @@ object BarcelonaWidgetUpdater {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         views.setOnClickPendingIntent(R.id.widget_root, pi)
+    }
+
+    private fun newsTabPendingIntent(context: Context, requestCode: Int, storyId: String?): PendingIntent {
+        val uriStr = if (!storyId.isNullOrBlank()) {
+            "man_utd2://news?id=${Uri.encode(storyId)}"
+        } else {
+            "man_utd2://news"
+        }
+        val intent = Intent(context, MainActivity::class.java).apply {
+            action = Intent.ACTION_VIEW
+            data = Uri.parse(uriStr)
+            putExtra(EXTRA_TAB, "news")
+            if (!storyId.isNullOrBlank()) putExtra(EXTRA_NEWS_ID, storyId)
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        }
+        return PendingIntent.getActivity(
+            context,
+            requestCode,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private fun pickTopJournalistItem(items: List<NewsTickerItem>, now: Long): NewsTickerItem? {
+        return items.firstOrNull { it.isFreshBreaking(now) }
+            ?: items.firstOrNull { it.tier == 1 }
+            ?: items.firstOrNull()
+    }
+
+    private fun bindTier1Strip(
+        context: Context,
+        views: RemoteViews,
+        containerId: Int,
+        badgeId: Int,
+        headlineId: Int,
+        items: List<NewsTickerItem>,
+        show: Boolean,
+        light: Boolean,
+        now: Long,
+        requestCode: Int
+    ) {
+        val top = pickTopJournalistItem(items, now)
+        if (!show || top == null) {
+            views.setViewVisibility(containerId, View.GONE)
+            return
+        }
+        views.setViewVisibility(containerId, View.VISIBLE)
+        val badgeText = when {
+            top.tier == 1 && top.journalist.isNotBlank() -> "TIER 1 · ${top.journalist.substringAfterLast(' ').uppercase(Locale.ENGLISH)}"
+            top.tier == 1 -> "TIER 1"
+            top.tier == 0 -> "CLUB"
+            else -> top.tag.uppercase(Locale.ENGLISH)
+        }
+        views.setTextViewText(badgeId, badgeText)
+        views.setTextViewText(headlineId, "${top.headline} ›")
+        views.setTextColor(headlineId, if (light) Color.parseColor("#0F172A") else Color.parseColor("#F8FAFC"))
+        views.setOnClickPendingIntent(containerId, newsTabPendingIntent(context, requestCode, top.id))
     }
 
     private fun bindNewsTicker(
@@ -115,31 +177,20 @@ object BarcelonaWidgetUpdater {
         }
         views.setViewVisibility(R.id.vf_news_ticker, View.VISIBLE)
 
-        val newsColor = if (light) Color.parseColor("#0F172A") else Color.parseColor("#F8FAFC")
+        val scrollItems = if (items.size > 4) items.drop(1) else items
+        val newsColor = if (light) Color.parseColor("#0F172A") else Color.parseColor("#E2E8F0")
         val transferColor = if (light) Color.parseColor("#92400E") else Color.parseColor("#FDE047")
 
         NEWS_VIEW_IDS.forEachIndexed { idx, viewId ->
-            val item = items[idx % items.size]
+            val item = scrollItems[idx % scrollItems.size]
             val isTransfer = item.tag.equals("TRANSFER", ignoreCase = true)
-            val prefix = if (isTransfer) "🔁 TRANSFER" else item.tag.uppercase(Locale.ENGLISH)
-            val suffix = if (includeSource && item.source.isNotBlank()) " · ${item.source} ›" else " ›"
-            views.setTextViewText(viewId, "$prefix · ${item.headline}$suffix")
+            val prefix = if (isTransfer) "TRANSFER" else item.tag.uppercase(Locale.ENGLISH)
+            val src = if (includeSource && item.source.isNotBlank()) " · ${item.source}" else ""
+            views.setTextViewText(viewId, "$prefix · ${item.headline}$src ›")
             views.setTextColor(viewId, if (isTransfer) transferColor else newsColor)
-
-            // Tapping this news/transfer slide opens its exact source page in browser
-            val openUrlIntent = Intent(Intent.ACTION_VIEW, Uri.parse(item.url)).apply {
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK
-            }
-            val pi = PendingIntent.getActivity(
-                context,
-                baseRequestCode + idx,
-                openUrlIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            views.setOnClickPendingIntent(viewId, pi)
+            views.setOnClickPendingIntent(viewId, newsTabPendingIntent(context, baseRequestCode + idx, item.id))
         }
     }
-
 
     private fun outcomeColor(outcome: String?, light: Boolean): Int = when (outcome?.uppercase(Locale.ENGLISH)) {
         "WIN", "W" -> if (light) Color.parseColor("#047857") else Color.parseColor("#4ADE80")
@@ -148,38 +199,48 @@ object BarcelonaWidgetUpdater {
         else -> if (light) Color.parseColor("#0F172A") else Color.WHITE
     }
 
-    private fun buildColoredFormText(streakText: String, form: List<String>, light: Boolean): CharSequence {
-        val sb = android.text.SpannableStringBuilder()
+    private fun buildColoredFormText(prefixText: String, form: List<String>, light: Boolean): CharSequence {
+        val sb = SpannableStringBuilder()
         val labelColor = if (light) Color.parseColor("#334155") else Color.parseColor("#E2E8F0")
         val start = sb.length
-        sb.append("$streakText · ")
-        sb.setSpan(
-            android.text.style.ForegroundColorSpan(labelColor),
-            start, sb.length,
-            android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-        )
+        sb.append("$prefixText · ")
+        sb.setSpan(ForegroundColorSpan(labelColor), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
         form.forEachIndexed { idx, code ->
             val cStart = sb.length
             sb.append(code.uppercase(Locale.ENGLISH))
-            sb.setSpan(
-                android.text.style.ForegroundColorSpan(outcomeColor(code, light)),
-                cStart, sb.length,
-                android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            )
+            sb.setSpan(ForegroundColorSpan(outcomeColor(code, light)), cStart, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             if (idx < form.lastIndex) sb.append(" ")
         }
         return sb
     }
 
-    private fun buildCompactCupSummary(feed: BarcelonaFeed): String {
-        val uclShort = if (feed.uclPhase.equals("LEAGUE", ignoreCase = true)) {
-            "UCL #${feed.uclPos}"
-        } else {
-            "UCL ${feed.uclWidgetText}"
+    private fun shortBroadcaster(feed: BarcelonaFeed, comp: String): String {
+        val raw = feed.broadcastIndia[comp] ?: return ""
+        return raw.substringBefore(" (").substringBefore(" ·").trim()
+    }
+
+    private fun splitHeroEvents(feed: BarcelonaFeed, fixture: FixtureItem): Pair<String, String> {
+        val detail = feed.matches[fixture.id]
+        if (detail != null) {
+            val evs = detail.events
+                .filter { it.type == "goal" || it.type == "red" }
+                .sortedBy { it.min }
+            if (evs.isNotEmpty()) {
+                val left = evs.filter { it.team.equals("home", true) }
+                    .joinToString("\n") { e ->
+                        val icon = if (e.type == "red") "🟥" else "⚽"
+                        "$icon ${e.player.substringAfterLast(' ')} ${e.min}'"
+                    }
+                val right = evs.filter { !it.team.equals("home", true) }
+                    .joinToString("\n") { e ->
+                        val icon = if (e.type == "red") "🟥" else "⚽"
+                        "${e.min}' ${e.player.substringAfterLast(' ')} $icon"
+                    }
+                return left to right
+            }
         }
-        val copaShort = "FA ${feed.cup1Status.substringBefore(" ·")}"
-        val superShort = "EFL ${feed.cup2Status.substringBefore(" ·")}"
-        return "$uclShort · $copaShort · $superShort"
+        val fallback = fixture.scorers?.takeIf { it.isNotBlank() }?.let { "⚽ $it" } ?: ""
+        return fallback to ""
     }
 
     private fun updateMatchCard(
@@ -196,7 +257,6 @@ object BarcelonaWidgetUpdater {
         val primaryText = if (light) Color.parseColor("#0F172A") else Color.WHITE
         val secondaryText = if (light) Color.parseColor("#334155") else Color.parseColor("#E2E8F0")
         val accentGold = if (light) Color.parseColor("#B45309") else Color.parseColor("#FDE047")
-        val winGreen = if (light) Color.parseColor("#047857") else Color.parseColor("#6EE7B7")
         val liveRed = if (light) Color.parseColor("#B91C1C") else Color.parseColor("#FCA5A5")
 
         val bg = WidgetBackgroundFactory.createGlassCardBitmap(
@@ -213,6 +273,18 @@ object BarcelonaWidgetUpdater {
 
         val targetId = state?.fixture?.detailId ?: "mun-sun"
         bindTapIntent(context, views, 1000 + appWidgetId, targetId)
+        bindTier1Strip(
+            context = context,
+            views = views,
+            containerId = R.id.ll_tier1_news,
+            badgeId = R.id.tv_tier1_badge,
+            headlineId = R.id.tv_tier1_headline,
+            items = feed.newsTicker,
+            show = settings.showNewsTicker,
+            light = light,
+            now = now,
+            requestCode = 4000 + appWidgetId
+        )
         bindNewsTicker(
             context = context,
             views = views,
@@ -223,16 +295,30 @@ object BarcelonaWidgetUpdater {
             includeSource = true
         )
 
+        views.setTextViewText(R.id.tv_competition, "#${feed.leaguePos} PREMIER LG")
         views.setTextColor(R.id.tv_competition, primaryText)
+        views.setTextViewText(R.id.tv_card_pts, "${feed.leaguePts} pts (${feed.leagueGap})")
+        views.setTextColor(R.id.tv_card_pts, accentGold)
+        views.setTextViewText(R.id.tv_card_form, buildColoredFormText(feed.streakText, feed.leagueForm, light))
+        views.setImageViewResource(R.id.iv_card_corner_crest, R.drawable.crest_man_utd)
+
+        // Active competition pills (exited competitions auto-hidden 24h after elimination!)
+        val showUcl = feed.isCompVisibleInWidget(feed.uclExitedAtUtc, now)
+        val showCup1 = feed.isCompVisibleInWidget(feed.cup1ExitedAtUtc, now)
+        val showCup2 = feed.isCompVisibleInWidget(feed.cup2ExitedAtUtc, now)
+        views.setViewVisibility(R.id.tv_pill_ucl, if (showUcl) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.tv_pill_copa, if (showCup1) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.tv_pill_super, if (showCup2) View.VISIBLE else View.GONE)
+        if (showUcl) views.setTextViewText(R.id.tv_pill_ucl, if (feed.uclPhase.equals("LEAGUE", true)) "UCL #${feed.uclPos}" else "UCL ${feed.uclWidgetText}")
+        if (showCup1) views.setTextViewText(R.id.tv_pill_copa, "FA ${feed.cup1Status.substringBefore(" ·")}")
+        if (showCup2) views.setTextViewText(R.id.tv_pill_super, "EFL ${feed.cup2Status.substringBefore(" ·")}")
+
         views.setTextColor(R.id.tv_home_name, primaryText)
         views.setTextColor(R.id.tv_away_name, primaryText)
         views.setTextColor(R.id.tv_countdown_label, secondaryText)
         views.setTextColor(R.id.tv_venue, secondaryText)
-        views.setTextViewText(R.id.tv_card_cups, buildCompactCupSummary(feed))
-        views.setTextColor(R.id.tv_card_cups, secondaryText)
 
         if (state == null) {
-            views.setTextViewText(R.id.tv_competition, "MAN UTD FC")
             views.setTextViewText(R.id.tv_countdown, "OPEN APP")
             views.setTextColor(R.id.tv_countdown, primaryText)
             mgr.updateAppWidget(appWidgetId, views)
@@ -240,24 +326,29 @@ object BarcelonaWidgetUpdater {
         }
 
         val f = state.fixture
-        views.setTextViewText(R.id.tv_competition, f.comp.uppercase(Locale.ENGLISH))
+        val tvShort = shortBroadcaster(feed, f.comp)
+        val venueLine = listOfNotNull(
+            f.venue.takeIf { settings.showVenue && it.isNotBlank() },
+            tvShort.takeIf { it.isNotBlank() }
+        ).joinToString(" · ")
+
         views.setTextViewText(R.id.tv_home_name, CrestResolver.shortName(f.home))
         views.setTextViewText(R.id.tv_away_name, CrestResolver.shortName(f.away))
         views.setImageViewResource(R.id.iv_home_crest, CrestResolver.resForTeam(f.home))
         views.setImageViewResource(R.id.iv_away_crest, CrestResolver.resForTeam(f.away))
-        views.setViewVisibility(R.id.tv_venue, if (settings.showVenue && f.venue.isNotBlank()) View.VISIBLE else View.GONE)
-        views.setTextViewText(R.id.tv_venue, f.venue)
+        views.setViewVisibility(R.id.tv_venue, if (venueLine.isNotBlank()) View.VISIBLE else View.GONE)
+        views.setTextViewText(R.id.tv_venue, venueLine)
         views.setTextViewText(R.id.tv_kickoff_ist, MatchStateMachine.formatIstKickoff(f.kickoffMillis, f.timeTbc))
         views.setTextColor(R.id.tv_kickoff_ist, accentGold)
 
         when (state.mode) {
             WidgetMode.COUNTDOWN -> {
                 val rem = (f.kickoffMillis - now).coerceAtLeast(0L)
-                views.setTextViewText(R.id.tv_status_pill, state.statusText)
+                views.setTextViewText(R.id.tv_status_pill, "${f.comp.uppercase(Locale.ENGLISH)} · ${state.statusText}")
                 views.setTextColor(R.id.tv_status_pill, accentGold)
                 views.setTextViewText(R.id.tv_countdown_label, "KICKOFF IN")
                 views.setViewVisibility(R.id.tv_result_score, View.GONE)
-                views.setViewVisibility(R.id.tv_scorers, View.GONE)
+                views.setViewVisibility(R.id.ll_scorers_split, View.GONE)
                 views.setViewVisibility(R.id.progress_live, View.GONE)
                 views.setViewVisibility(R.id.tv_countdown, View.VISIBLE)
                 views.setTextColor(R.id.tv_countdown, primaryText)
@@ -267,32 +358,35 @@ object BarcelonaWidgetUpdater {
                 val liveMin = (state.liveMinute ?: 45).coerceIn(1, 120)
                 views.setTextViewText(R.id.tv_status_pill, state.statusText)
                 views.setTextColor(R.id.tv_status_pill, liveRed)
-                views.setTextViewText(R.id.tv_countdown_label, "LIVE MATCH")
+                views.setTextViewText(R.id.tv_countdown_label, f.comp.uppercase(Locale.ENGLISH))
                 views.setViewVisibility(R.id.tv_countdown, View.GONE)
                 views.setViewVisibility(R.id.tv_result_score, View.VISIBLE)
                 views.setTextColor(R.id.tv_result_score, primaryText)
-                val liveScore = if (settings.spoilerBlur) "? – ?" else f.scoreText
-                views.setTextViewText(R.id.tv_result_score, liveScore)
+                views.setTextViewText(R.id.tv_result_score, if (settings.spoilerBlur) "? – ?" else f.scoreText)
                 views.setViewVisibility(R.id.progress_live, View.VISIBLE)
                 views.setProgressBar(R.id.progress_live, 90, liveMin.coerceAtMost(90), false)
-                views.setViewVisibility(R.id.tv_scorers, View.GONE)
+                views.setViewVisibility(R.id.ll_scorers_split, View.GONE)
             }
             WidgetMode.RESULT_HOLD -> {
                 val hoursLeft = ((state.nextTransitionMillis - now) / 3_600_000L).coerceAtLeast(1L)
-                views.setTextViewText(R.id.tv_status_pill, if (settings.spoilerBlur) "FT · HIDDEN" else state.statusText)
                 val outColor4x2 = outcomeColor(f.clubOutcome, light)
+                views.setTextViewText(R.id.tv_status_pill, if (settings.spoilerBlur) "FT · HIDDEN" else "${state.statusText} (${hoursLeft}h)")
                 views.setTextColor(R.id.tv_status_pill, if (settings.spoilerBlur) accentGold else outColor4x2)
-                views.setTextViewText(R.id.tv_countdown_label, "NEXT IN ~${hoursLeft}H")
+                views.setTextViewText(R.id.tv_countdown_label, "NEXT MATCH IN ~${hoursLeft}H")
                 views.setViewVisibility(R.id.tv_countdown, View.GONE)
                 views.setViewVisibility(R.id.progress_live, View.GONE)
                 views.setViewVisibility(R.id.tv_result_score, View.VISIBLE)
                 views.setTextColor(R.id.tv_result_score, if (settings.spoilerBlur) primaryText else outColor4x2)
                 views.setTextViewText(R.id.tv_result_score, if (settings.spoilerBlur) "? – ?" else f.scoreText)
-                val showSc = settings.showScorers && !settings.spoilerBlur && !f.scorers.isNullOrBlank()
-                views.setViewVisibility(R.id.tv_scorers, if (showSc) View.VISIBLE else View.GONE)
+
+                val (leftEv, rightEv) = splitHeroEvents(feed, f)
+                val showSc = settings.showScorers && !settings.spoilerBlur && (leftEv.isNotBlank() || rightEv.isNotBlank())
+                views.setViewVisibility(R.id.ll_scorers_split, if (showSc) View.VISIBLE else View.GONE)
                 if (showSc) {
-                    views.setTextViewText(R.id.tv_scorers, "⚽ ${f.scorers}")
-                    views.setTextColor(R.id.tv_scorers, secondaryText)
+                    views.setTextViewText(R.id.tv_scorers_home, leftEv)
+                    views.setTextViewText(R.id.tv_scorers_away, rightEv)
+                    views.setTextColor(R.id.tv_scorers_home, secondaryText)
+                    views.setTextColor(R.id.tv_scorers_away, secondaryText)
                 }
             }
         }
@@ -304,6 +398,7 @@ object BarcelonaWidgetUpdater {
         context: Context,
         mgr: AppWidgetManager,
         appWidgetId: Int,
+        feed: BarcelonaFeed,
         state: WidgetDisplayState?,
         settings: WidgetSettings,
         now: Long
@@ -312,12 +407,11 @@ object BarcelonaWidgetUpdater {
         val light = WidgetBackgroundFactory.isLight(settings.tint)
         val primaryText = if (light) Color.parseColor("#0F172A") else Color.WHITE
         val accentGold = if (light) Color.parseColor("#B45309") else Color.parseColor("#FDE047")
-        val winGreen = if (light) Color.parseColor("#047857") else Color.parseColor("#6EE7B7")
         val liveRed = if (light) Color.parseColor("#B91C1C") else Color.parseColor("#FCA5A5")
 
         val bg = WidgetBackgroundFactory.createGlassCardBitmap(
             widthPx = 900,
-            heightPx = 185,
+            heightPx = 195,
             cornerPx = 42f,
             opacityPercent = settings.opacityPercent,
             tint = settings.tint,
@@ -330,6 +424,20 @@ object BarcelonaWidgetUpdater {
         val targetId = state?.fixture?.detailId ?: "mun-sun"
         bindTapIntent(context, views, 2000 + appWidgetId, targetId)
 
+        views.setTextViewText(R.id.tv_compact_form, buildColoredFormText("#${feed.leaguePos} · ${feed.leaguePts}pts", feed.leagueForm, light))
+        val topNews = pickTopJournalistItem(feed.newsTicker, now)
+        if (settings.showNewsTicker && topNews != null) {
+            views.setViewVisibility(R.id.tv_compact_news, View.VISIBLE)
+            val prefix = if (topNews.tier == 1 && topNews.journalist.isNotBlank()) {
+                "TIER 1 · ${topNews.journalist.substringAfterLast(' ')}"
+            } else topNews.tag
+            views.setTextViewText(R.id.tv_compact_news, "$prefix: ${topNews.headline} ›")
+            views.setTextColor(R.id.tv_compact_news, accentGold)
+            views.setOnClickPendingIntent(R.id.ll_compact_bottom, newsTabPendingIntent(context, 6000 + appWidgetId, topNews.id))
+        } else {
+            views.setViewVisibility(R.id.tv_compact_news, View.GONE)
+        }
+
         if (state == null) {
             views.setTextViewText(R.id.tv_compact_title, "MAN UTD FC")
             views.setTextColor(R.id.tv_compact_title, primaryText)
@@ -339,31 +447,38 @@ object BarcelonaWidgetUpdater {
 
         val f = state.fixture
         val compShort = f.comp.substringBefore(" ·").uppercase(Locale.ENGLISH)
+        val tvShort = shortBroadcaster(feed, f.comp)
+        val subText = listOfNotNull(
+            compShort,
+            MatchStateMachine.formatIstKickoff(f.kickoffMillis, f.timeTbc),
+            tvShort.takeIf { it.isNotBlank() }
+        ).joinToString(" · ")
+
         views.setImageViewResource(R.id.iv_home_crest, CrestResolver.resForTeam(f.home))
         views.setImageViewResource(R.id.iv_away_crest, CrestResolver.resForTeam(f.away))
         views.setTextViewText(R.id.tv_compact_title, "${CrestResolver.compactName(f.home)} vs ${CrestResolver.compactName(f.away)}")
         views.setTextColor(R.id.tv_compact_title, primaryText)
-        views.setTextViewText(R.id.tv_compact_sub, "$compShort · ${MatchStateMachine.formatIstKickoff(f.kickoffMillis, f.timeTbc)}")
+        views.setTextViewText(R.id.tv_compact_sub, subText)
         views.setTextColor(R.id.tv_compact_sub, accentGold)
 
         when (state.mode) {
             WidgetMode.COUNTDOWN -> {
                 val rem = (f.kickoffMillis - now).coerceAtLeast(0L)
                 views.setTextViewText(R.id.tv_compact_pill, "NEXT")
-                views.setTextColor(R.id.tv_compact_pill, accentGold)
+                views.setTextColor(R.id.tv_compact_pill, Color.parseColor("#0F172A"))
                 views.setTextColor(R.id.tv_compact_value, primaryText)
                 views.setTextViewText(R.id.tv_compact_value, MatchStateMachine.formatCountdown(rem, settings.compactCountdown))
             }
             WidgetMode.LIVE -> {
                 views.setTextViewText(R.id.tv_compact_pill, state.statusText)
-                views.setTextColor(R.id.tv_compact_pill, liveRed)
+                views.setTextColor(R.id.tv_compact_pill, Color.parseColor("#0F172A"))
                 views.setTextColor(R.id.tv_compact_value, liveRed)
                 views.setTextViewText(R.id.tv_compact_value, if (settings.spoilerBlur) "LIVE" else f.scoreText)
             }
             WidgetMode.RESULT_HOLD -> {
                 views.setTextViewText(R.id.tv_compact_pill, if (settings.spoilerBlur) "FT" else state.statusText)
                 val outColor4x1 = outcomeColor(f.clubOutcome, light)
-                views.setTextColor(R.id.tv_compact_pill, if (settings.spoilerBlur) accentGold else outColor4x1)
+                views.setTextColor(R.id.tv_compact_pill, Color.parseColor("#0F172A"))
                 views.setTextColor(R.id.tv_compact_value, if (settings.spoilerBlur) primaryText else outColor4x1)
                 views.setTextViewText(R.id.tv_compact_value, if (settings.spoilerBlur) "? – ?" else f.scoreText)
             }
@@ -385,13 +500,11 @@ object BarcelonaWidgetUpdater {
         val primaryText = if (light) Color.parseColor("#0F172A") else Color.WHITE
         val secondaryText = if (light) Color.parseColor("#334155") else Color.parseColor("#E2E8F0")
         val accentGold = if (light) Color.parseColor("#B45309") else Color.parseColor("#FDE047")
-        val uclColor = if (light) Color.parseColor("#1D4ED8") else Color.parseColor("#60A5FA")
-        val copaColor = if (light) Color.parseColor("#047857") else Color.parseColor("#34D399")
-        val superColor = if (light) Color.parseColor("#BE123C") else Color.parseColor("#FB7185")
+        val liveRed = if (light) Color.parseColor("#B91C1C") else Color.parseColor("#FCA5A5")
 
         val bg = WidgetBackgroundFactory.createGlassCardBitmap(
             widthPx = 540,
-            heightPx = 680,
+            heightPx = 700,
             cornerPx = 56f,
             opacityPercent = settings.opacityPercent,
             tint = settings.tint,
@@ -403,14 +516,17 @@ object BarcelonaWidgetUpdater {
 
         val targetId = state?.fixture?.detailId ?: "mun-sun"
         bindTapIntent(context, views, 3000 + appWidgetId, targetId)
-        bindNewsTicker(
+        bindTier1Strip(
             context = context,
             views = views,
+            containerId = R.id.ll_tier1_news,
+            badgeId = R.id.tv_tier1_badge,
+            headlineId = R.id.tv_tier1_headline,
             items = feed.newsTicker,
             show = settings.showNewsTicker,
             light = light,
-            baseRequestCode = 7000 + (appWidgetId * 10),
-            includeSource = true
+            now = now,
+            requestCode = 7000 + appWidgetId
         )
 
         views.setImageViewResource(R.id.iv_mini_crest, R.drawable.crest_man_utd)
@@ -420,29 +536,76 @@ object BarcelonaWidgetUpdater {
         views.setTextColor(R.id.tv_mini_pts, accentGold)
         views.setTextViewText(R.id.tv_mini_streak, buildColoredFormText(feed.streakText, feed.leagueForm, light))
 
-        // Dynamic UCL status: "#20 · 8 pts" in league phase -> auto-switches to knockout stage when done!
-        views.setTextColor(R.id.tv_mini_ucl_label, uclColor)
-        views.setTextViewText(R.id.tv_mini_ucl_val, feed.uclWidgetText)
-        views.setTextColor(R.id.tv_mini_ucl_val, primaryText)
+        if (state != null) {
+            val f = state.fixture
+            val compShort = f.comp.substringBefore(" ·").uppercase(Locale.ENGLISH)
+            val tvShort = shortBroadcaster(feed, f.comp)
+            views.setImageViewResource(R.id.iv_mini_home_crest, CrestResolver.resForTeam(f.home))
+            views.setImageViewResource(R.id.iv_mini_away_crest, CrestResolver.resForTeam(f.away))
+            views.setTextViewText(R.id.tv_mini_home_name, CrestResolver.compactName(f.home))
+            views.setTextViewText(R.id.tv_mini_away_name, CrestResolver.compactName(f.away))
+            views.setTextColor(R.id.tv_mini_home_name, primaryText)
+            views.setTextColor(R.id.tv_mini_away_name, primaryText)
+            views.setTextViewText(R.id.tv_mini_ist, MatchStateMachine.formatIstKickoff(f.kickoffMillis, f.timeTbc))
+            views.setTextColor(R.id.tv_mini_ist, accentGold)
+            val venueLine = listOfNotNull(
+                f.venue.takeIf { settings.showVenue && it.isNotBlank() },
+                tvShort.takeIf { it.isNotBlank() }
+            ).joinToString(" · ")
+            views.setTextViewText(R.id.tv_mini_venue, venueLine)
+            views.setTextColor(R.id.tv_mini_venue, secondaryText)
 
-        // FA Cup & EFL Cup live status
-        views.setTextColor(R.id.tv_mini_copa_label, copaColor)
-        views.setTextViewText(R.id.tv_mini_copa_val, feed.cup1Status)
-        views.setTextColor(R.id.tv_mini_copa_val, primaryText)
-
-        views.setTextColor(R.id.tv_mini_super_label, superColor)
-        views.setTextViewText(R.id.tv_mini_super_val, feed.cup2Status)
-        views.setTextColor(R.id.tv_mini_super_val, primaryText)
-
-        val nextText = state?.let {
-            when (it.mode) {
-                WidgetMode.COUNTDOWN -> "Next: ${CrestResolver.compactName(it.fixture.home)} vs ${CrestResolver.compactName(it.fixture.away)} · ${MatchStateMachine.formatCountdown(it.fixture.kickoffMillis - now, true)}"
-                WidgetMode.LIVE -> "${it.statusText} · ${CrestResolver.compactName(it.fixture.home)} vs ${CrestResolver.compactName(it.fixture.away)}"
-                WidgetMode.RESULT_HOLD -> if (settings.spoilerBlur) "FT · Tap to reveal" else "FT ${it.fixture.scoreText} · ${CrestResolver.compactName(it.fixture.away)}"
+            when (state.mode) {
+                WidgetMode.COUNTDOWN -> {
+                    val rem = (f.kickoffMillis - now).coerceAtLeast(0L)
+                    views.setTextViewText(R.id.tv_mini_match_pill, "$compShort · NEXT")
+                    views.setTextViewText(R.id.tv_mini_cd_label, "KICKOFF IN")
+                    views.setTextViewText(R.id.tv_mini_next_value, MatchStateMachine.formatCountdown(rem, settings.compactCountdown))
+                    views.setTextColor(R.id.tv_mini_next_value, primaryText)
+                    views.setViewVisibility(R.id.tv_mini_scorers, View.GONE)
+                }
+                WidgetMode.LIVE -> {
+                    views.setTextViewText(R.id.tv_mini_match_pill, "$compShort · ${state.statusText}")
+                    views.setTextViewText(R.id.tv_mini_cd_label, "LIVE SCORE")
+                    views.setTextViewText(R.id.tv_mini_next_value, if (settings.spoilerBlur) "? – ?" else f.scoreText)
+                    views.setTextColor(R.id.tv_mini_next_value, liveRed)
+                    views.setViewVisibility(R.id.tv_mini_scorers, View.GONE)
+                }
+                WidgetMode.RESULT_HOLD -> {
+                    val outColor = outcomeColor(f.clubOutcome, light)
+                    val hrs = ((state.nextTransitionMillis - now) / 3_600_000L).coerceAtLeast(1L)
+                    views.setTextViewText(R.id.tv_mini_match_pill, if (settings.spoilerBlur) "FT" else "${state.statusText} · ${hrs}h")
+                    views.setTextViewText(R.id.tv_mini_cd_label, "FINAL SCORE")
+                    views.setTextViewText(R.id.tv_mini_next_value, if (settings.spoilerBlur) "? – ?" else f.scoreText)
+                    views.setTextColor(R.id.tv_mini_next_value, if (settings.spoilerBlur) primaryText else outColor)
+                    val (lEv, rEv) = splitHeroEvents(feed, f)
+                    val combined = listOf(lEv.replace("\n", " · "), rEv.replace("\n", " · ")).filter { it.isNotBlank() }.joinToString(" | ")
+                    val showSc = settings.showScorers && !settings.spoilerBlur && combined.isNotBlank()
+                    views.setViewVisibility(R.id.tv_mini_scorers, if (showSc) View.VISIBLE else View.GONE)
+                    if (showSc) views.setTextViewText(R.id.tv_mini_scorers, combined)
+                }
             }
-        } ?: "Tap to open"
-        views.setTextViewText(R.id.tv_mini_next, nextText)
-        views.setTextColor(R.id.tv_mini_next, secondaryText)
+        }
+
+        // ZONE 3: Active Competition Rows (automatically hidden 24h after exit!)
+        val showUcl = feed.isCompVisibleInWidget(feed.uclExitedAtUtc, now)
+        val showCup1 = feed.isCompVisibleInWidget(feed.cup1ExitedAtUtc, now)
+        val showCup2 = feed.isCompVisibleInWidget(feed.cup2ExitedAtUtc, now)
+        views.setViewVisibility(R.id.ll_mini_ucl, if (showUcl) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.ll_mini_copa, if (showCup1) View.VISIBLE else View.GONE)
+        views.setViewVisibility(R.id.ll_mini_super, if (showCup2) View.VISIBLE else View.GONE)
+        if (showUcl) {
+            views.setTextViewText(R.id.tv_mini_ucl_val, feed.uclWidgetText)
+            views.setTextColor(R.id.tv_mini_ucl_val, primaryText)
+        }
+        if (showCup1) {
+            views.setTextViewText(R.id.tv_mini_copa_val, feed.cup1Status)
+            views.setTextColor(R.id.tv_mini_copa_val, primaryText)
+        }
+        if (showCup2) {
+            views.setTextViewText(R.id.tv_mini_super_val, feed.cup2Status)
+            views.setTextColor(R.id.tv_mini_super_val, primaryText)
+        }
 
         mgr.updateAppWidget(appWidgetId, views)
     }

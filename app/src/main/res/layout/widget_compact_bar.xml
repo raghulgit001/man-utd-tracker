@@ -17,105 +17,152 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingLeft="12dp"
-        android:paddingTop="8dp"
-        android:paddingRight="12dp"
-        android:paddingBottom="10dp">
-
-        <FrameLayout
-            android:layout_width="68dp"
-            android:layout_height="44dp"
-            android:layout_marginEnd="10dp">
-            <FrameLayout
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="start|center_vertical"
-                android:background="@drawable/crest_pedestal"
-                android:padding="5dp">
-                <ImageView
-                    android:id="@+id/iv_home_crest"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Home team crest"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/crest_sunderland" />
-            </FrameLayout>
-            <FrameLayout
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="end|center_vertical"
-                android:background="@drawable/crest_pedestal"
-                android:padding="5dp">
-                <ImageView
-                    android:id="@+id/iv_away_crest"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:contentDescription="Away team crest"
-                    android:scaleType="fitCenter"
-                    android:src="@drawable/crest_man_utd" />
-            </FrameLayout>
-        </FrameLayout>
+        android:orientation="vertical"
+        android:paddingLeft="10dp"
+        android:paddingTop="5dp"
+        android:paddingRight="10dp"
+        android:paddingBottom="5dp">
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
             android:layout_weight="1"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/tv_compact_title"
-                android:layout_width="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:layout_width="56dp"
+                android:layout_height="34dp"
+                android:layout_marginEnd="8dp">
+                <FrameLayout
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:background="@drawable/crest_pedestal"
+                    android:padding="4dp">
+                    <ImageView
+                        android:id="@+id/iv_home_crest"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Home team crest"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/crest_man_utd" />
+                </FrameLayout>
+                <FrameLayout
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="end|center_vertical"
+                    android:background="@drawable/crest_pedestal"
+                    android:padding="4dp">
+                    <ImageView
+                        android:id="@+id/iv_away_crest"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="Away team crest"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/crest_sunderland" />
+                </FrameLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-black"
-                android:maxLines="1"
-                android:text="MUN vs SUN"
-                android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/tv_compact_sub"
-                android:layout_width="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_compact_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-black"
+                    android:maxLines="1"
+                    android:text="MUN vs SUN"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tv_compact_sub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:text="PREMIER LG · Thu 31 Dec · 1:00 AM IST"
+                    android:textColor="#FDE047"
+                    android:textSize="8.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="1dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="PREMIER LG · Sun 03 Jan · 1:30 AM IST"
-                android:textColor="#FDE047"
-                android:textSize="10sp"
-                android:textStyle="bold" />
+                android:layout_marginStart="6dp"
+                android:gravity="end"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/tv_compact_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/badge_gold"
+                    android:paddingLeft="6dp"
+                    android:paddingTop="0.5dp"
+                    android:paddingRight="6dp"
+                    android:paddingBottom="0.5dp"
+                    android:text="NEXT"
+                    android:textColor="#0F172A"
+                    android:textSize="7.5sp"
+                    android:textStyle="bold" />
+                <TextView
+                    android:id="@+id/tv_compact_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="1dp"
+                    android:fontFamily="sans-serif-black"
+                    android:maxLines="1"
+                    android:text="1d 13h 20m"
+                    android:textColor="#FFFFFF"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
         </LinearLayout>
 
+        <!-- Slim bottom bar: Rank/Pts/Form left | Tier 1 Journalist News right -->
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:id="@+id/ll_compact_bottom"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:gravity="end"
-            android:orientation="vertical">
+            android:layout_marginTop="2dp"
+            android:background="@drawable/ticker_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="6dp"
+            android:paddingTop="2dp"
+            android:paddingRight="6dp"
+            android:paddingBottom="2dp">
+
             <TextView
-                android:id="@+id/tv_compact_pill"
+                android:id="@+id/tv_compact_form"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/pill_bg"
-                android:paddingLeft="8dp"
-                android:paddingTop="1dp"
-                android:paddingRight="8dp"
-                android:paddingBottom="1dp"
-                android:text="NEXT"
-                android:textColor="#FDE047"
-                android:textSize="9sp"
-                android:textStyle="bold" />
-            <TextView
-                android:id="@+id/tv_compact_value"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:fontFamily="sans-serif-black"
                 android:maxLines="1"
-                android:text="5d 18h 20m"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:text="#1 · 51pts W W W W W"
+                android:textColor="#E2E8F0"
+                android:textSize="7.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_compact_news"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:gravity="end"
+                android:maxLines="1"
+                android:text="TIER 1 · ORNSTEIN: Rashford transfer update ›"
+                android:textColor="#FDE047"
+                android:textSize="7.5sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>

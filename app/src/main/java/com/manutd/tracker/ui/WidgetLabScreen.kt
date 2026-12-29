@@ -1,8 +1,14 @@
 package com.manutd.tracker.ui
 
+import android.Manifest
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
+import android.os.Build
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -115,6 +121,18 @@ fun WidgetLabScreen(
         settings = next
         WidgetPrefs.saveWidgetSettings(context, next)
         BarcelonaWidgetUpdater.updateAll(context)
+    }
+
+    val notifLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            updateSettings(settings.copy(tier1Notifications = true))
+            Toast.makeText(context, "Tier 1 alerts enabled", Toast.LENGTH_SHORT).show()
+        } else {
+            updateSettings(settings.copy(tier1Notifications = false))
+            Toast.makeText(context, "Notification permission denied", Toast.LENGTH_SHORT).show()
+        }
     }
 
     val state = MatchStateMachine.resolveWidgetState(feed.fixtures, nowMillis, settings.demoPhase)
@@ -330,6 +348,20 @@ fun WidgetLabScreen(
                     subtitle = "Format as '5d 23h' instead of '5d 23h 14m'",
                     checked = settings.compactCountdown
                 ) { updateSettings(settings.copy(compactCountdown = it)) }
+                SettingToggleRow(
+                    title = "Tier 1 Transfer Alerts (Optional)",
+                    subtitle = "Notify when Romano, Ornstein or beat writers break news",
+                    checked = settings.tier1Notifications
+                ) { enable ->
+                    if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
+                            PackageManager.PERMISSION_GRANTED
+                        if (granted) updateSettings(settings.copy(tier1Notifications = true))
+                        else notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        updateSettings(settings.copy(tier1Notifications = enable))
+                    }
+                }
             }
         }
 

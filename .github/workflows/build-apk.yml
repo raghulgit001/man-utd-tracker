@@ -50,16 +50,14 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Man Utd FC v1.2.0 (Latest Build)
+          name: Man Utd FC v1.3.0 (Latest Build)
           make_latest: "true"
           body: |
-            ## Man Utd FC v1.2.0 — Complete Match Reports & Chronological Scorers
-            - **Scoreboard Hero Card Scorers & Red Cards**: Shows goalscorers and red cards chronologically directly beneath the final score (home left, away right; yellow cards omitted)
-            - **Complete Lineups Tab**: Head coach banner, full Opening Starting XI list below the pitch (with captain, goal, red card, POTM, sub-off `↓XX'`, and rating), dedicated **Substitutions Timeline** (`XX' · ↑ IN / ↓ OUT` for both teams), and **Used / Unused Bench** breakdown
-            - **Match Info & Coaches Card**: Both coaches, venue, attendance, referee, half-time score, kickoff (IST + local), and kit
-            - **New & Verified Match Reports**:
-              - **Man Utd 2–0 Nottingham Forest (PL MW17)**: Referee **Andy Madley**, full verified XIs & benches, all 9 exact substitutions (`46'`, `65'`, `66'×2`, `69'`, `78'`, `79'`, `88'×2`), fixed shot-map coordinates
-              - **Arsenal 3–2 Man Utd (PL MW16)**: Added complete match report to switcher — **Mikel Arteta** vs **Mauricio Pochettino**, referee **Jarred Gillett**, all 5 goals, full XIs & benches, all 9 exact substitutions
-              - **Man Utd 1–1 RB Leipzig (UCL MD6)**: Added full RB Leipzig XI + both full benches, corrected coach to **Martín Demichelis**, referee **Davide Massa**, and all 9 exact substitutions
-            - **Fixtures Fix**: Earlier completed matches open a clean **Match Summary sheet** showing their own score, venue, scorers, and outcome — never opening the wrong preview (`mun-sun`)
+            ## Man Utd FC v1.3.0 — Unified Widget Suites & Live Journalist News
+            - **Redesigned `2×2` Season Hub (4 Zones)**: `#17 PREMIER LG` + `3W 5D 9L · L W L L W` + **integrated Match Center hero card** (crests, countdown/24h FT score, IST time, venue + India broadcaster) + active cup rows + clickable **`TIER 1 · ORNSTEIN` / `ROMANO`** bar
+            - **Redesigned `4×2` Full Hub**: Rank/record + active cup pills (`UCL`, `FA CUP`) + dual-crest countdown/24h FT hero with **chronological split goalscorers & red cards (no yellows)** + twin bottom strips (**Tier 1 journalist** + scrolling club ticker)
+            - **Redesigned `4×1` Compact Bar**: Slim bottom bar with `#17 · 14pts` + colored form + clickable Tier 1 headline
+            - **24h Competition-Exit Auto-Hide**: **EFL Cup (exited R3 vs Brighton)** automatically hides from all widgets 24h after elimination while staying inside Fixtures/Tables!
+            - **New `News & Transfers` Tab + Auto-Updating RSS Feed (every 3h)**: Separate Man Utd watchlist (**Fabrizio Romano, David Ornstein, Laurie Whitwell, Carl Anka, Simon Stone, Paul Hirst, James Ducker, Rob Dawson, ManUtd.com**). Tapping any widget news line opens directly to the **News tab** highlighted on that story!
+            - **Background `WorkManager` Sync + Optional Tier 1 Notification Toggle** (off by default in Widget Lab)
           files: man-utd-tracker.apk

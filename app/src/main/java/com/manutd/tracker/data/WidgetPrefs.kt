@@ -13,6 +13,8 @@ object WidgetPrefs {
     private const val KEY_COMPACT_CD = "w_compact_cd"
     private const val KEY_SHOW_STADIUM = "w_show_stadium"
     private const val KEY_SHOW_NEWS = "w_show_news"
+    private const val KEY_TIER1_NOTIFS = "w_tier1_notifs"
+    private const val KEY_LAST_NOTIFIED = "w_last_notified_story_id"
     private const val KEY_DEMO_PHASE = "w_demo_phase"
     private const val KEY_LAST_SYNC = "last_sync_label"
 
@@ -34,6 +36,7 @@ object WidgetPrefs {
             compactCountdown = p.getBoolean(KEY_COMPACT_CD, false),
             showStadiumBg = p.getBoolean(KEY_SHOW_STADIUM, true),
             showNewsTicker = p.getBoolean(KEY_SHOW_NEWS, true),
+            tier1Notifications = p.getBoolean(KEY_TIER1_NOTIFS, false),
             demoPhase = demo
         )
     }
@@ -48,6 +51,7 @@ object WidgetPrefs {
             .putBoolean(KEY_COMPACT_CD, s.compactCountdown)
             .putBoolean(KEY_SHOW_STADIUM, s.showStadiumBg)
             .putBoolean(KEY_SHOW_NEWS, s.showNewsTicker)
+            .putBoolean(KEY_TIER1_NOTIFS, s.tier1Notifications)
             .putString(KEY_DEMO_PHASE, s.demoPhase.name)
             .apply()
     }
@@ -65,9 +69,16 @@ object WidgetPrefs {
     }
 
     fun getLastSyncLabel(context: Context): String =
-        prefs(context).getString(KEY_LAST_SYNC, "Bundled snapshot (28 Dec 2026)") ?: "Bundled snapshot"
+        prefs(context).getString(KEY_LAST_SYNC, "Bundled snapshot (29 Dec 2026)") ?: "Bundled snapshot"
 
     fun setLastSyncLabel(context: Context, label: String) {
         prefs(context).edit().putString(KEY_LAST_SYNC, label).apply()
+    }
+
+    fun getLastNotifiedStoryId(context: Context): String? =
+        prefs(context).getString(KEY_LAST_NOTIFIED, null)
+
+    fun setLastNotifiedStoryId(context: Context, id: String) {
+        prefs(context).edit().putString(KEY_LAST_NOTIFIED, id).apply()
     }
 }

@@ -192,30 +192,39 @@ object ClubRepository {
 
         val newsTicker = root.optJSONArray("newsTicker").toList { o ->
             NewsTickerItem(
+                id = o.optString("id", ""),
                 tag = o.optString("tag", "NEWS"),
                 headline = o.optString("headline"),
                 source = o.optString("source", "Manchester United"),
-                url = o.optString("url", "https://www.manutd.com/en/news")
+                url = o.optString("url", "https://www.manutd.com/en/news"),
+                journalist = o.optString("journalist", ""),
+                tier = o.optInt("tier", 2),
+                publishedAtUtc = o.optString("publishedAtUtc", ""),
+                isBreaking = o.optBoolean("isBreaking", false)
             )
         }.filter { it.headline.isNotBlank() && it.url.startsWith("http") }
 
         return BarcelonaFeed(
-            version = root.optString("version", "2026-12-28"),
+            version = root.optString("version", "2026-12-29"),
             season = root.optString("season", "2026–27"),
             coach = root.optString("coach", "Mauricio Pochettino"),
             streakText = root.optString("streakText", "3W 5D 9L"),
-            leaguePos = root.optInt("leaguePos", 1),
-            leaguePts = root.optInt("leaguePts", 51),
-            leagueGap = root.optString("leagueGap", "+8"),
+            leaguePos = root.optInt("leaguePos", 17),
+            leaguePts = root.optInt("leaguePts", 14),
+            leagueGap = root.optString("leagueGap", "+1 vs 18th"),
             leagueForm = root.optJSONArray("leagueForm").toStringList(),
-            uclPos = root.optInt("uclPos", 2),
-            uclPts = root.optInt("uclPts", 15),
+            uclPos = root.optInt("uclPos", 20),
+            uclPts = root.optInt("uclPts", 8),
             uclPhase = root.optString("uclPhase", "LEAGUE"),
             uclStatusText = root.optString("uclStatusText", ""),
             cup1Status = root.optString("cup1Status", "Round of 16"),
             cup1Note = root.optString("cup1Note", "Away at Stamford Bridge"),
             cup2Status = root.optString("cup2Status", "Out (R3)"),
             cup2Note = root.optString("cup2Note", "Lost 2–3 vs Brighton"),
+            uclExitedAtUtc = if (root.isNull("uclExitedAtUtc")) null else root.optString("uclExitedAtUtc").ifBlank { null },
+            cup1ExitedAtUtc = if (root.isNull("cup1ExitedAtUtc")) null else root.optString("cup1ExitedAtUtc").ifBlank { null },
+            cup2ExitedAtUtc = if (root.isNull("cup2ExitedAtUtc")) null else root.optString("cup2ExitedAtUtc").ifBlank { null },
+            newsUpdatedAtUtc = root.optString("newsUpdatedAtUtc", ""),
             newsTicker = newsTicker,
             broadcastIndia = broadcast,
             availability = availability,

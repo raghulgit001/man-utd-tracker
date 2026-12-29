@@ -22,7 +22,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +41,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,6 +49,7 @@ import com.manutd.tracker.data.BarcelonaFeed
 import com.manutd.tracker.data.CrestResolver
 import com.manutd.tracker.data.FixtureItem
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FixturesScreen(
     feed: BarcelonaFeed,
@@ -55,6 +59,7 @@ fun FixturesScreen(
     val context = LocalContext.current
     var compFilter by remember { mutableStateOf("ALL") }
     var statusFilter by remember { mutableStateOf("ALL") }
+    var summaryFixture by remember { mutableStateOf<FixtureItem?>(null) }
 
     val filtered = feed.fixtures.filter { f ->
         (compFilter == "ALL" || f.comp == compFilter) &&
@@ -87,10 +92,15 @@ fun FixturesScreen(
                 Text(month.uppercase(), color = UtdColors.Gold, fontWeight = FontWeight.ExtraBold, fontSize = 11.5.sp, modifier = Modifier.padding(top = 6.dp))
             }
             items(list, key = { it.id }) { f ->
+                val hasFullReport = f.detailId == f.id && feed.matches.containsKey(f.id)
                 FixtureRowCard(
                     f = f,
+                    hasFullReport = hasFullReport,
                     spoilersHidden = spoilersHidden,
-                    onClick = { f.detailId?.let(onOpenMatch) },
+                    onClick = {
+                        if (hasFullReport) onOpenMatch(f.id)
+                        else if (f.status == "FT") summaryFixture = f
+                    },
                     onAddCalendar = {
                         runCatching {
                             val calIntent = Intent(Intent.ACTION_INSERT).apply {
@@ -108,11 +118,77 @@ fun FixturesScreen(
         }
         item { Spacer(Modifier.height(16.dp)) }
     }
+
+    summaryFixture?.let { f ->
+        ModalBottomSheet(
+            onDismissRequest = { summaryFixture = null },
+            containerColor = UtdColors.Card
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                    Text("${f.comp.uppercase()} · ${f.round}", color = UtdColors.Gold, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
+                    if (!spoilersHidden && f.res != null) {
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(UtdColors.formColor(f.res))
+                                .padding(horizontal = 8.dp, vertical = 2.dp)
+                        ) {
+                            val word = when (f.res) { "W" -> "WIN"; "D" -> "DRAW"; else -> "LOSS" }
+                            Text(word, color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 10.sp)
+                        }
+                    }
+                }
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Image(painter = painterResource(CrestResolver.resForTeam(f.home)), contentDescription = f.home, contentScale = ContentScale.Fit, modifier = Modifier.size(40.dp))
+                        Spacer(Modifier.height(4.dp))
+                        Text(f.home, color = UtdColors.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                    Text(
+                        if (spoilersHidden) "? – ?" else f.scoreText,
+                        color = Color.White,
+                        fontWeight = FontWeight.Black,
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 28.sp,
+                        modifier = Modifier.padding(horizontal = 12.dp)
+                    )
+                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Image(painter = painterResource(CrestResolver.resForTeam(f.away)), contentDescription = f.away, contentScale = ContentScale.Fit, modifier = Modifier.size(40.dp))
+                        Spacer(Modifier.height(4.dp))
+                        Text(f.away, color = UtdColors.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+                Surface(shape = RoundedCornerShape(12.dp), color = UtdColors.Bg, modifier = Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                        Text("Kickoff (IST): ${f.dateIST} · ${f.timeIST}", color = UtdColors.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Venue: ${f.venue}", color = UtdColors.TextMuted, fontSize = 12.sp)
+                        if (!spoilersHidden && !f.scorers.isNullOrBlank()) {
+                            Text("Scorers: ${f.scorers}", color = Color(0xFF4ADE80), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+                Text(
+                    "Full starting XIs, coaches, and minute-by-minute substitutions are bundled for featured match reports (Sunderland preview, Nottingham Forest, Arsenal, and RB Leipzig).",
+                    color = UtdColors.TextMuted,
+                    fontSize = 11.5.sp,
+                    lineHeight = 16.sp
+                )
+                Spacer(Modifier.height(22.dp))
+            }
+        }
+    }
 }
 
 @Composable
 private fun FixtureRowCard(
     f: FixtureItem,
+    hasFullReport: Boolean,
     spoilersHidden: Boolean,
     onClick: () -> Unit,
     onAddCalendar: () -> Unit
@@ -120,7 +196,7 @@ private fun FixtureRowCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = f.detailId != null) { onClick() },
+            .clickable(enabled = hasFullReport || f.status == "FT") { onClick() },
         shape = RoundedCornerShape(16.dp),
         color = UtdColors.Card,
         border = BorderStroke(
@@ -129,9 +205,16 @@ private fun FixtureRowCard(
         )
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text("${f.dateIST} · ${f.timeIST}", color = UtdColors.TextMuted, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                Text("${f.comp} · ${f.round}", color = UtdColors.TextMuted, fontSize = 10.5.sp)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("${f.comp} · ${f.round}", color = UtdColors.TextMuted, fontSize = 10.5.sp)
+                    if (hasFullReport) {
+                        Surface(shape = RoundedCornerShape(50), color = UtdColors.BlueBright.copy(alpha = 0.25f)) {
+                            Text("Full Report ›", color = Color(0xFFFCA5A5), fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                        }
+                    }
+                }
             }
             Row(
                 Modifier.fillMaxWidth(),
@@ -164,7 +247,7 @@ private fun FixtureRowCard(
                     Text(f.venue, color = UtdColors.TextMuted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
                     Text("📅 Add to Calendar", color = UtdColors.BlueBright, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { onAddCalendar() })
                 } else {
-                    Text(if (spoilersHidden) "Result hidden (Spoiler-Free)" else (f.scorers ?: ""), color = UtdColors.TextMuted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
+                    Text(if (spoilersHidden) "Result hidden (Spoiler-Free)" else (f.scorers ?: "Tap for match summary"), color = UtdColors.TextMuted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
                     f.res?.takeIf { !spoilersHidden }?.let { r ->
                         Box(
                             modifier = Modifier.size(20.dp).clip(RoundedCornerShape(5.dp)).background(UtdColors.formColor(r)),

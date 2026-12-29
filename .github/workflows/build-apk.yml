@@ -50,12 +50,16 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Man Utd FC v1.1.0 (Latest Build)
+          name: Man Utd FC v1.2.0 (Latest Build)
           make_latest: "true"
           body: |
-            ## Man Utd FC v1.1.0 — Fixtures Fix & Clear W/D/L Colors
-            - **Fixed Match Switcher & Labels**: replaced leftover `BAR 3–0 RSO` / `Barça` labels with real Man Utd fixtures (`NEXT · Sunderland`, `MUN 2–0 NFO`, `UCL · MUN 1–1 RBL`), fixed upcoming `NS` countdown detection, and fixed availability `OUT`/`DOUBT` badge colors
-            - **Win = Green, Loss = Red, Draw = Gray** consistently across the app and **all 3 home-screen widgets** (including individual color-coded `W`/`D`/`L` letters on the `2×2` Season Hub!)
-            - **Upscaled tiny club crests**: Nottingham Forest, Ipswich, Shakhtar & Sporting CP now fill the crest frame cleanly
-            - **Old Trafford crimson hero card & glass tint** refined for sharper legibility
+            ## Man Utd FC v1.2.0 — Complete Match Reports & Chronological Scorers
+            - **Scoreboard Hero Card Scorers & Red Cards**: Shows goalscorers and red cards chronologically directly beneath the final score (home left, away right; yellow cards omitted)
+            - **Complete Lineups Tab**: Head coach banner, full Opening Starting XI list below the pitch (with captain, goal, red card, POTM, sub-off `↓XX'`, and rating), dedicated **Substitutions Timeline** (`XX' · ↑ IN / ↓ OUT` for both teams), and **Used / Unused Bench** breakdown
+            - **Match Info & Coaches Card**: Both coaches, venue, attendance, referee, half-time score, kickoff (IST + local), and kit
+            - **New & Verified Match Reports**:
+              - **Man Utd 2–0 Nottingham Forest (PL MW17)**: Referee **Andy Madley**, full verified XIs & benches, all 9 exact substitutions (`46'`, `65'`, `66'×2`, `69'`, `78'`, `79'`, `88'×2`), fixed shot-map coordinates
+              - **Arsenal 3–2 Man Utd (PL MW16)**: Added complete match report to switcher — **Mikel Arteta** vs **Mauricio Pochettino**, referee **Jarred Gillett**, all 5 goals, full XIs & benches, all 9 exact substitutions
+              - **Man Utd 1–1 RB Leipzig (UCL MD6)**: Added full RB Leipzig XI + both full benches, corrected coach to **Martín Demichelis**, referee **Davide Massa**, and all 9 exact substitutions
+            - **Fixtures Fix**: Earlier completed matches open a clean **Match Summary sheet** showing their own score, venue, scorers, and outcome — never opening the wrong preview (`mun-sun`)
           files: man-utd-tracker.apk

@@ -499,153 +499,348 @@
       "round": "MW17",
       "dateIST": "Sun, 27 Dec 2026",
       "timeIST": "10:00 PM IST",
-      "localTime": "Sun 27 Dec · 16:30 GMT",
+      "localTime": "16:30 GMT",
       "venue": "Old Trafford, Manchester",
       "attendance": "74,118",
-      "referee": "Premier League Official",
-      "kit": "Home Red / White / Black",
+      "referee": "Andy Madley",
+      "kit": "Home (Red / White / Black)",
       "home": "Manchester United",
       "away": "Nottingham Forest",
       "scoreH": 2,
       "scoreA": 0,
       "ht": "0–0",
-      "summary": "Quick-fire second-half strikes from Youri Tielemans (47') and Marcus Rashford (51') sealed a vital 2–0 victory and Senne Lammens' first Premier League clean sheet of the season — lifting United off the bottom and out of the relegation zone.",
+      "summary": "Two quickfire second-half goals from corners lifted Manchester United out of the Premier League relegation zone at Old Trafford. After a goalless first half in which Matz Sels kept Nottingham Forest level, Youri Tielemans whipped a left-footed strike into the top-left corner on 47' and Marcus Rashford doubled the lead on 51' from a Bruno Fernandes layoff. Senne Lammens preserved the clean sheet with three saves.",
       "homeFormation": "4-2-3-1",
-      "awayFormation": "4-2-3-1",
+      "awayFormation": "3-4-2-1",
       "homeCoach": "Mauricio Pochettino",
       "awayCoach": "Oliver Glasner",
       "potm": {
-        "num": 18,
-        "name": "Youri Tielemans",
+        "num": 8,
+        "name": "Bruno Fernandes",
         "team": "Manchester United",
-        "rating": 8.4,
-        "note": "Opener (47') & midfield control"
+        "rating": 8.5,
+        "note": "Assist for Rashford · Highest rated (8.5)"
       },
       "events": [
+        {
+          "min": 28,
+          "type": "yellow",
+          "team": "home",
+          "player": "Bruno Fernandes",
+          "detail": "Tactical foul"
+        },
+        {
+          "min": 46,
+          "type": "sub",
+          "team": "away",
+          "player": "Neco Williams IN",
+          "detail": "Daniel Muñoz OUT"
+        },
         {
           "min": 47,
           "type": "goal",
           "team": "home",
           "player": "Youri Tielemans",
-          "detail": "Crisp low finish after halftime restart",
+          "detail": "Left-footed shot from tight angle (corner)",
           "score": "1–0"
+        },
+        {
+          "min": 49,
+          "type": "yellow",
+          "team": "away",
+          "player": "Liam Delap",
+          "detail": "Foul"
         },
         {
           "min": 51,
           "type": "goal",
           "team": "home",
           "player": "Marcus Rashford",
-          "detail": "Quick-fire second (assist: Mbeumo)",
+          "detail": "Assist: Bruno Fernandes (after corner)",
           "score": "2–0"
         },
         {
-          "min": 67,
+          "min": 54,
+          "type": "yellow",
+          "team": "home",
+          "player": "Harry Maguire",
+          "detail": "Foul"
+        },
+        {
+          "min": 54,
           "type": "yellow",
           "team": "away",
-          "player": "Ryan Yates",
-          "detail": "Tactical foul on Mainoo",
-          "score": null
+          "player": "Ousmane Diomande",
+          "detail": "Foul"
+        },
+        {
+          "min": 65,
+          "type": "sub",
+          "team": "away",
+          "player": "Igor Jesus IN",
+          "detail": "Dan Ndoye OUT"
+        },
+        {
+          "min": 66,
+          "type": "sub",
+          "team": "away",
+          "player": "Nikola Milenković IN",
+          "detail": "Jair Cunha OUT"
+        },
+        {
+          "min": 66,
+          "type": "sub",
+          "team": "away",
+          "player": "James McAtee IN",
+          "detail": "Xaver Schlager OUT"
+        },
+        {
+          "min": 69,
+          "type": "sub",
+          "team": "home",
+          "player": "Diogo Dalot IN",
+          "detail": "Patrick Dorgu OUT (injury)"
+        },
+        {
+          "min": 78,
+          "type": "sub",
+          "team": "home",
+          "player": "Ayden Heaven IN",
+          "detail": "Noussair Mazraoui OUT (injury)"
+        },
+        {
+          "min": 79,
+          "type": "sub",
+          "team": "home",
+          "player": "Andrey Santos IN",
+          "detail": "Bryan Mbeumo OUT"
+        },
+        {
+          "min": 88,
+          "type": "sub",
+          "team": "home",
+          "player": "Shea Lacey IN",
+          "detail": "Marcus Rashford OUT"
+        },
+        {
+          "min": 88,
+          "type": "sub",
+          "team": "home",
+          "player": "Joshua Zirkzee IN",
+          "detail": "Youri Tielemans OUT"
         }
       ],
       "commentary": [
         {
-          "min": 90,
+          "min": -1,
           "cat": "key",
-          "text": "FULL TIME! Manchester United 2–0 Nottingham Forest. Relief around Old Trafford as United climb to 17th and out of the drop zone!"
+          "text": "Starting XIs confirmed at Old Trafford. Mauricio Pochettino sticks with 4-2-3-1; Oliver Glasner sets Forest up in 3-4-2-1."
         },
         {
-          "min": 78,
-          "cat": "chance",
-          "text": "Lammens claims a dangerous cross confidently to preserve his first Premier League clean sheet."
+          "min": 4,
+          "cat": "key",
+          "text": "Early test! Dan Ndoye shoots left-footed from outside the box and Senne Lammens saves low to his right."
         },
         {
-          "min": 51,
-          "cat": "goal",
-          "text": "GOAL! Man Utd 2–0 Nottingham Forest — MARCUS RASHFORD! Two goals in four minutes after the break stun Forest!"
+          "min": 21,
+          "cat": "key",
+          "text": "Bruno Fernandes threads Marcus Rashford in on the left side of the box — Matz Sels holds firm at the center of goal."
         },
         {
-          "min": 47,
-          "cat": "goal",
-          "text": "GOAL! Man Utd 1–0 Nottingham Forest — YOURI TIELEMANS! Instant second-half breakthrough at the Stretford End!"
+          "min": 28,
+          "cat": "card",
+          "text": "Yellow card for Bruno Fernandes (Manchester United) following a foul in midfield."
         },
         {
           "min": 45,
           "cat": "key",
-          "text": "HALF TIME: 0–0. Tense, gritty first 45 with few clear openings; Pochettino calls for quicker ball speed."
+          "text": "Half-time: Manchester United 0–0 Nottingham Forest. Plenty of United pressure and corners, still locked level."
         },
         {
-          "min": 18,
-          "cat": "chance",
-          "text": "Bruno Fernandes tests Sels from range after a smart cutback from Bryan Mbeumo."
+          "min": 46,
+          "cat": "sub",
+          "text": "Forest HT change: Neco Williams replaces Daniel Muñoz."
+        },
+        {
+          "min": 47,
+          "cat": "goal",
+          "text": "GOAL! 1–0 Man Utd! Youri Tielemans fires a left-footed effort from a tight angle on the left into the top-left corner after a corner."
+        },
+        {
+          "min": 49,
+          "cat": "card",
+          "text": "Yellow card shown to Liam Delap (Nottingham Forest)."
+        },
+        {
+          "min": 51,
+          "cat": "goal",
+          "text": "GOAL! 2–0 Man Utd! Marcus Rashford drills a right-footed shot from outside the box into the bottom-left corner, assisted by Bruno Fernandes."
+        },
+        {
+          "min": 54,
+          "cat": "card",
+          "text": "Bookings for both Ousmane Diomande (Forest) and Harry Maguire (Man Utd) after a physical duel."
+        },
+        {
+          "min": 63,
+          "cat": "key",
+          "text": "Liam Delap meets Xaver Schlager's cross with a header inside the six-yard box — Lammens collects safely."
+        },
+        {
+          "min": 65,
+          "cat": "sub",
+          "text": "Forest sub: Igor Jesus replaces Dan Ndoye."
+        },
+        {
+          "min": 66,
+          "cat": "sub",
+          "text": "Double change for Forest: Nikola Milenković IN for Jair Cunha, James McAtee IN for Xaver Schlager."
+        },
+        {
+          "min": 69,
+          "cat": "sub",
+          "text": "Man Utd forced change: Diogo Dalot replaces injured Patrick Dorgu."
+        },
+        {
+          "min": 78,
+          "cat": "sub",
+          "text": "Man Utd forced change: Ayden Heaven replaces injured Noussair Mazraoui."
+        },
+        {
+          "min": 79,
+          "cat": "sub",
+          "text": "Man Utd sub: Andrey Santos comes on for Bryan Mbeumo."
+        },
+        {
+          "min": 88,
+          "cat": "sub",
+          "text": "Late Man Utd double change: Shea Lacey IN for Marcus Rashford, Joshua Zirkzee IN for Youri Tielemans."
+        },
+        {
+          "min": 90,
+          "cat": "key",
+          "text": "90+4' Ibrahim Sangaré shoots from distance; Lammens gets down to save bottom-left and lock in the clean sheet. FT 2–0!"
         }
       ],
       "momentum": [
-        10,
-        15,
-        5,
-        -5,
         18,
-        22,
-        10,
-        -8,
-        12,
-        4,
+        26,
+        34,
         48,
-        55,
-        25,
-        15,
-        20,
-        -10,
-        14,
-        18,
+        30,
+        12,
+        38,
         22,
-        16
+        15,
+        28,
+        8,
+        -14,
+        -10,
+        68,
+        76,
+        82,
+        42,
+        -22,
+        -30,
+        -18,
+        24,
+        16,
+        -20,
+        14,
+        10
       ],
       "stats": [
         {
-          "group": "Match Overview (illustrative detail)",
+          "group": "Top match stats",
           "items": [
             {
-              "label": "Possession %",
-              "h": 54,
-              "a": 46,
+              "label": "Ball possession",
+              "h": 55.0,
+              "a": 45.0,
               "fmt": "pct",
               "inv": false
             },
             {
-              "label": "Expected Goals (xG)",
-              "h": 1.62,
-              "a": 0.74,
-              "fmt": "f2",
-              "inv": false
-            },
-            {
-              "label": "Total Shots",
-              "h": 14,
-              "a": 8,
+              "label": "Total shots",
+              "h": 16.0,
+              "a": 13.0,
               "fmt": "int",
               "inv": false
             },
             {
-              "label": "Shots on Target",
-              "h": 5,
-              "a": 3,
+              "label": "Shots on target",
+              "h": 3.0,
+              "a": 4.0,
               "fmt": "int",
               "inv": false
             },
             {
-              "label": "Big Chances",
-              "h": 3,
-              "a": 1,
+              "label": "Big chances",
+              "h": 1.0,
+              "a": 2.0,
               "fmt": "int",
               "inv": false
             },
             {
               "label": "Corners",
-              "h": 6,
-              "a": 4,
+              "h": 7.0,
+              "a": 2.0,
               "fmt": "int",
               "inv": false
+            }
+          ]
+        },
+        {
+          "group": "Passing & defending",
+          "items": [
+            {
+              "label": "Passes",
+              "h": 528.0,
+              "a": 423.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Pass accuracy",
+              "h": 81.0,
+              "a": 81.0,
+              "fmt": "pct",
+              "inv": false
+            },
+            {
+              "label": "Tackles",
+              "h": 16.0,
+              "a": 23.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Saves",
+              "h": 3.0,
+              "a": 2.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Fouls",
+              "h": 9.0,
+              "a": 14.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Offsides",
+              "h": 3.0,
+              "a": 1.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Yellow cards",
+              "h": 2.0,
+              "a": 2.0,
+              "fmt": "int",
+              "inv": true
             }
           ]
         }
@@ -653,327 +848,344 @@
       "homeXI": [
         {
           "num": 1,
-          "name": "Lammens",
+          "name": "Senne Lammens",
           "pos": "GK",
-          "rating": 7.6,
-          "x": 50,
-          "y": 90,
-          "tags": [
-            "CS"
-          ],
-          "potm": false,
-          "stats": {
-            "Saves": "3",
-            "Pass %": "79%"
-          }
-        },
-        {
-          "num": 2,
-          "name": "Dalot",
-          "pos": "RB",
-          "rating": 7.3,
-          "x": 84,
-          "y": 72,
+          "rating": 6.8,
+          "x": 50.0,
+          "y": 90.0,
           "tags": [],
           "potm": false,
           "stats": {
-            "Tackles": "3",
-            "Key Passes": "1"
+            "Saves": "3",
+            "Clean sheet": "Yes"
+          }
+        },
+        {
+          "num": 3,
+          "name": "Noussair Mazraoui",
+          "pos": "RB",
+          "rating": 7.2,
+          "x": 82.0,
+          "y": 72.0,
+          "tags": [
+            "↓78'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "78' (inj.)"
           }
         },
         {
           "num": 5,
-          "name": "Maguire",
+          "name": "Harry Maguire",
           "pos": "CB",
-          "rating": 7.8,
-          "x": 62,
-          "y": 75,
-          "tags": [],
+          "rating": 7.1,
+          "x": 61.0,
+          "y": 74.0,
+          "tags": [
+            "YC 54'"
+          ],
           "potm": false,
           "stats": {
-            "Clearances": "7",
-            "Aerials": "6/7"
-          }
-        },
-        {
-          "num": 26,
-          "name": "Heaven",
-          "pos": "CB",
-          "rating": 7.4,
-          "x": 38,
-          "y": 75,
-          "tags": [],
-          "potm": false,
-          "stats": {
-            "Clearances": "5",
-            "Pass %": "89%"
+            "Booked": "54'"
           }
         },
         {
           "num": 23,
-          "name": "Shaw",
-          "pos": "LB",
-          "rating": 7.2,
-          "x": 16,
-          "y": 72,
+          "name": "Luke Shaw",
+          "pos": "CB",
+          "rating": 6.6,
+          "x": 39.0,
+          "y": 74.0,
           "tags": [],
           "potm": false,
           "stats": {
-            "Crosses": "3",
-            "Duels": "5/8"
+            "Minutes": "90'"
           }
         },
         {
-          "num": 18,
-          "name": "Tielemans",
-          "pos": "CM",
-          "rating": 8.4,
-          "x": 62,
-          "y": 54,
+          "num": 13,
+          "name": "Patrick Dorgu",
+          "pos": "LB",
+          "rating": 7.2,
+          "x": 18.0,
+          "y": 72.0,
           "tags": [
-            "G"
+            "↓69'"
           ],
-          "potm": true,
+          "potm": false,
           "stats": {
-            "Goals": "1",
-            "Key Passes": "3",
-            "Pass %": "91%"
+            "Subbed off": "69' (inj.)"
           }
         },
         {
           "num": 37,
-          "name": "Mainoo",
+          "name": "Kobbie Mainoo",
           "pos": "CM",
-          "rating": 7.5,
-          "x": 38,
-          "y": 54,
+          "rating": 7.1,
+          "x": 38.0,
+          "y": 55.0,
           "tags": [],
           "potm": false,
           "stats": {
-            "Pass %": "90%",
-            "Recoveries": "8"
+            "Minutes": "90'"
           }
         },
         {
-          "num": 19,
-          "name": "Mbeumo",
-          "pos": "RW",
-          "rating": 7.4,
-          "x": 82,
-          "y": 33,
+          "num": 18,
+          "name": "Youri Tielemans",
+          "pos": "CM",
+          "rating": 7.2,
+          "x": 62.0,
+          "y": 55.0,
           "tags": [
-            "A"
-          ],
-          "potm": false,
-          "stats": {
-            "Assists": "1",
-            "Shots": "2"
-          }
-        },
-        {
-          "num": 8,
-          "name": "Fernandes",
-          "pos": "AM",
-          "rating": 7.9,
-          "x": 50,
-          "y": 34,
-          "tags": [
-            "C"
-          ],
-          "potm": false,
-          "stats": {
-            "Key Passes": "4",
-            "Chances": "2"
-          }
-        },
-        {
-          "num": 9,
-          "name": "Rashford",
-          "pos": "LW",
-          "rating": 8.1,
-          "x": 18,
-          "y": 33,
-          "tags": [
-            "G"
+            "⚽ 47'",
+            "↓88'"
           ],
           "potm": false,
           "stats": {
             "Goals": "1",
-            "Shots OT": "2"
+            "Subbed off": "88'"
           }
         },
         {
-          "num": 11,
-          "name": "Zirkzee",
-          "pos": "ST",
-          "rating": 6.9,
-          "x": 50,
-          "y": 16,
+          "num": 19,
+          "name": "Bryan Mbeumo",
+          "pos": "RW",
+          "rating": 7.1,
+          "x": 80.0,
+          "y": 36.0,
+          "tags": [
+            "↓79'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "79'"
+          }
+        },
+        {
+          "num": 8,
+          "name": "Bruno Fernandes",
+          "pos": "AM",
+          "rating": 8.5,
+          "x": 50.0,
+          "y": 34.0,
+          "tags": [
+            "C",
+            "YC 28'"
+          ],
+          "potm": true,
+          "stats": {
+            "Assists": "1",
+            "Booked": "28'"
+          }
+        },
+        {
+          "num": 7,
+          "name": "Mason Mount",
+          "pos": "LW",
+          "rating": 6.7,
+          "x": 20.0,
+          "y": 36.0,
           "tags": [],
           "potm": false,
           "stats": {
-            "Hold-up": "4",
-            "Shots": "1"
+            "Minutes": "90'"
+          }
+        },
+        {
+          "num": 9,
+          "name": "Marcus Rashford",
+          "pos": "ST",
+          "rating": 7.3,
+          "x": 50.0,
+          "y": 16.0,
+          "tags": [
+            "⚽ 51'",
+            "↓88'"
+          ],
+          "potm": false,
+          "stats": {
+            "Goals": "1",
+            "Subbed off": "88'"
           }
         }
       ],
       "awayXI": [
         {
           "num": 26,
-          "name": "Sels",
+          "name": "Matz Sels",
           "pos": "GK",
-          "rating": 6.4,
-          "x": 50,
-          "y": 90,
+          "rating": 6.3,
+          "x": 50.0,
+          "y": 90.0,
           "tags": [],
           "potm": false,
           "stats": {
-            "Saves": "3"
+            "Saves": "2"
           }
         },
         {
-          "num": 34,
-          "name": "Aina",
-          "pos": "RB",
-          "rating": 6.2,
-          "x": 84,
-          "y": 72,
-          "tags": [],
-          "potm": false,
-          "stats": {
-            "Tackles": "2"
-          }
-        },
-        {
-          "num": 31,
-          "name": "Milenković",
+          "num": 23,
+          "name": "Jair Cunha",
           "pos": "CB",
           "rating": 6.3,
-          "x": 62,
-          "y": 75,
-          "tags": [],
+          "x": 72.0,
+          "y": 74.0,
+          "tags": [
+            "↓66'"
+          ],
           "potm": false,
           "stats": {
-            "Clearances": "5"
+            "Subbed off": "66'"
           }
         },
         {
           "num": 5,
           "name": "Murillo",
           "pos": "CB",
-          "rating": 6.5,
-          "x": 38,
-          "y": 75,
+          "rating": 6.8,
+          "x": 50.0,
+          "y": 76.0,
           "tags": [],
           "potm": false,
           "stats": {
-            "Clearances": "4"
+            "Minutes": "90'"
           }
         },
         {
-          "num": 7,
-          "name": "Williams",
-          "pos": "LB",
-          "rating": 6.1,
-          "x": 16,
-          "y": 72,
-          "tags": [],
-          "potm": false,
-          "stats": {
-            "Crosses": "2"
-          }
-        },
-        {
-          "num": 8,
-          "name": "Anderson",
-          "pos": "CM",
-          "rating": 6.6,
-          "x": 62,
-          "y": 54,
-          "tags": [],
-          "potm": false,
-          "stats": {
-            "Pass %": "85%"
-          }
-        },
-        {
-          "num": 22,
-          "name": "Yates",
-          "pos": "CM",
+          "num": 2,
+          "name": "Ousmane Diomande",
+          "pos": "CB",
           "rating": 6.2,
-          "x": 38,
-          "y": 54,
+          "x": 28.0,
+          "y": 74.0,
           "tags": [
-            "Y"
+            "YC 54'"
           ],
           "potm": false,
           "stats": {
-            "Duels": "5/9"
+            "Booked": "54'"
+          }
+        },
+        {
+          "num": 27,
+          "name": "Daniel Muñoz",
+          "pos": "RWB",
+          "rating": 6.7,
+          "x": 84.0,
+          "y": 54.0,
+          "tags": [
+            "↓46'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "46'"
+          }
+        },
+        {
+          "num": 6,
+          "name": "Ibrahim Sangaré",
+          "pos": "CM",
+          "rating": 6.9,
+          "x": 60.0,
+          "y": 56.0,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Minutes": "90'"
           }
         },
         {
           "num": 21,
-          "name": "Elanga",
-          "pos": "RW",
-          "rating": 6.4,
-          "x": 82,
-          "y": 33,
+          "name": "Xaver Schlager",
+          "pos": "CM",
+          "rating": 7.3,
+          "x": 40.0,
+          "y": 56.0,
+          "tags": [
+            "↓66'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "66'"
+          }
+        },
+        {
+          "num": 25,
+          "name": "Luca Netz",
+          "pos": "LWB",
+          "rating": 6.7,
+          "x": 16.0,
+          "y": 54.0,
           "tags": [],
           "potm": false,
           "stats": {
-            "Shots": "1"
+            "Minutes": "90'"
+          }
+        },
+        {
+          "num": 14,
+          "name": "Dan Ndoye",
+          "pos": "AM",
+          "rating": 6.9,
+          "x": 68.0,
+          "y": 34.0,
+          "tags": [
+            "↓65'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "65'"
           }
         },
         {
           "num": 10,
-          "name": "Gibbs-White",
+          "name": "Morgan Gibbs-White",
           "pos": "AM",
-          "rating": 6.7,
-          "x": 50,
-          "y": 34,
+          "rating": 7.0,
+          "x": 32.0,
+          "y": 34.0,
           "tags": [
             "C"
           ],
           "potm": false,
           "stats": {
-            "Key Passes": "2"
+            "Captain": "Yes"
           }
         },
         {
-          "num": 14,
-          "name": "Hudson-Odoi",
-          "pos": "LW",
-          "rating": 6.3,
-          "x": 18,
-          "y": 33,
-          "tags": [],
-          "potm": false,
-          "stats": {
-            "Dribbles": "2"
-          }
-        },
-        {
-          "num": 11,
-          "name": "Wood",
+          "num": 19,
+          "name": "Liam Delap",
           "pos": "ST",
-          "rating": 6.0,
-          "x": 50,
-          "y": 16,
-          "tags": [],
+          "rating": 6.6,
+          "x": 50.0,
+          "y": 16.0,
+          "tags": [
+            "YC 49'"
+          ],
           "potm": false,
           "stats": {
-            "Shots": "2"
+            "Booked": "49'"
           }
         }
       ],
       "homeSubs": [
         {
-          "num": 7,
-          "name": "Mount",
-          "pos": "MF",
-          "rating": 6.8,
-          "inMin": "71'",
-          "note": "On for Zirkzee"
+          "num": 2,
+          "name": "Diogo Dalot",
+          "pos": "DF",
+          "rating": 7.0,
+          "inMin": "69'",
+          "note": "Replaced Patrick Dorgu (inj.)"
+        },
+        {
+          "num": 26,
+          "name": "Ayden Heaven",
+          "pos": "DF",
+          "rating": 6.7,
+          "inMin": "78'",
+          "note": "Replaced Noussair Mazraoui (inj.)"
         },
         {
           "num": 17,
@@ -981,10 +1193,131 @@
           "pos": "MF",
           "rating": 6.7,
           "inMin": "79'",
-          "note": "Closed midfield"
+          "note": "Replaced Bryan Mbeumo"
+        },
+        {
+          "num": 31,
+          "name": "Shea Lacey",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "88'",
+          "note": "Replaced Marcus Rashford"
+        },
+        {
+          "num": 11,
+          "name": "Joshua Zirkzee",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "88'",
+          "note": "Replaced Youri Tielemans"
+        },
+        {
+          "num": 12,
+          "name": "Karl Darlow",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 16,
+          "name": "Amad Diallo",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 39,
+          "name": "Tyler Fletcher",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 55,
+          "name": "Reece Munro",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
         }
       ],
-      "awaySubs": [],
+      "awaySubs": [
+        {
+          "num": 3,
+          "name": "Neco Williams",
+          "pos": "DF",
+          "rating": 6.4,
+          "inMin": "46'",
+          "note": "Replaced Daniel Muñoz"
+        },
+        {
+          "num": 11,
+          "name": "Igor Jesus",
+          "pos": "FW",
+          "rating": 6.5,
+          "inMin": "65'",
+          "note": "Replaced Dan Ndoye"
+        },
+        {
+          "num": 24,
+          "name": "James McAtee",
+          "pos": "MF",
+          "rating": 6.8,
+          "inMin": "66'",
+          "note": "Replaced Xaver Schlager"
+        },
+        {
+          "num": 31,
+          "name": "Nikola Milenković",
+          "pos": "DF",
+          "rating": 6.4,
+          "inMin": "66'",
+          "note": "Replaced Jair Cunha"
+        },
+        {
+          "num": 0,
+          "name": "John Victor",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 0,
+          "name": "Callum Hudson-Odoi",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 0,
+          "name": "Arnaud Kalimuendo",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 0,
+          "name": "Ryan Yates",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 0,
+          "name": "Ola Aina",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        }
+      ],
       "h2h": {
         "title": "Recent Meetings vs Nottingham Forest",
         "w": 4,
@@ -1019,39 +1352,46 @@
       },
       "shots": [
         {
-          "x": 86,
-          "y": 46,
+          "x": 0.86,
+          "y": 0.34,
           "xg": 0.24,
-          "outcome": "goal",
-          "player": "Tielemans"
+          "outcome": "GOAL",
+          "player": "Tielemans 47'"
         },
         {
-          "x": 88,
-          "y": 38,
-          "xg": 0.34,
-          "outcome": "goal",
-          "player": "Rashford"
+          "x": 0.8,
+          "y": 0.56,
+          "xg": 0.14,
+          "outcome": "GOAL",
+          "player": "Rashford 51'"
         },
         {
-          "x": 76,
-          "y": 54,
+          "x": 0.88,
+          "y": 0.42,
+          "xg": 0.22,
+          "outcome": "SAVED",
+          "player": "Rashford 21'"
+        },
+        {
+          "x": 0.78,
+          "y": 0.52,
           "xg": 0.08,
-          "outcome": "saved",
-          "player": "Fernandes"
+          "outcome": "MISS",
+          "player": "Fernandes 47'"
         },
         {
-          "x": 82,
-          "y": 62,
-          "xg": 0.19,
-          "outcome": "saved",
-          "player": "Mbeumo"
+          "x": 0.84,
+          "y": 0.62,
+          "xg": 0.11,
+          "outcome": "MISS",
+          "player": "Maguire 16'"
         },
         {
-          "x": 91,
-          "y": 49,
-          "xg": 0.28,
-          "outcome": "miss",
-          "player": "Zirkzee"
+          "x": 0.75,
+          "y": 0.48,
+          "xg": 0.06,
+          "outcome": "MISS",
+          "player": "Dalot 78'"
         }
       ]
     },
@@ -1062,27 +1402,27 @@
       "round": "MD6",
       "dateIST": "Wed, 09 Dec 2026",
       "timeIST": "01:30 AM IST",
-      "localTime": "Tue 08 Dec · 20:00 GMT",
+      "localTime": "20:00 GMT (08 Dec)",
       "venue": "Old Trafford, Manchester",
       "attendance": "73,357",
-      "referee": "UEFA Official",
-      "kit": "Home Red / White / Black",
+      "referee": "Davide Massa",
+      "kit": "Home (Red / White / Black)",
       "home": "Manchester United",
       "away": "RB Leipzig",
       "scoreH": 1,
       "scoreA": 1,
       "ht": "1–0",
-      "summary": "Mason Mount put United ahead on 33 minutes before RB Leipzig equalised after the break, leaving United 20th on 8 points inside the UCL knockout play-off spots with Bayern (H) and Villarreal (A) to play.",
+      "summary": "Manchester United were held to a 1–1 Champions League draw by RB Leipzig at Old Trafford. Mason Mount fired United ahead on 33' (assist Joshua Zirkzee), but Leipzig stormed back with 28 shots across the match and levelled through Ridle Baku on 63' (assist Brajan Gruda). Senne Lammens made six crucial saves to preserve the point.",
       "homeFormation": "4-2-3-1",
-      "awayFormation": "4-4-2",
+      "awayFormation": "4-3-3",
       "homeCoach": "Mauricio Pochettino",
-      "awayCoach": "Marco Rose",
+      "awayCoach": "Martín Demichelis",
       "potm": {
         "num": 7,
         "name": "Mason Mount",
         "team": "Manchester United",
-        "rating": 7.9,
-        "note": "33' opener & pressing"
+        "rating": 8.6,
+        "note": "33' opener & tireless pressing (8.6)"
       },
       "events": [
         {
@@ -1090,66 +1430,316 @@
           "type": "goal",
           "team": "home",
           "player": "Mason Mount",
-          "detail": "Composed finish inside the box",
+          "detail": "Assist: Joshua Zirkzee",
           "score": "1–0"
         },
         {
-          "min": 64,
+          "min": 52,
+          "type": "yellow",
+          "team": "home",
+          "player": "Luke Shaw",
+          "detail": "Foul"
+        },
+        {
+          "min": 53,
+          "type": "sub",
+          "team": "home",
+          "player": "Diogo Dalot IN",
+          "detail": "Luke Shaw OUT"
+        },
+        {
+          "min": 53,
+          "type": "sub",
+          "team": "home",
+          "player": "Patrick Dorgu IN",
+          "detail": "Joshua Zirkzee OUT"
+        },
+        {
+          "min": 56,
+          "type": "yellow",
+          "team": "home",
+          "player": "Noussair Mazraoui",
+          "detail": "Foul"
+        },
+        {
+          "min": 63,
           "type": "goal",
           "team": "away",
-          "player": "RB Leipzig",
-          "detail": "Second-half equaliser",
+          "player": "Ridle Baku",
+          "detail": "Assist: Brajan Gruda",
           "score": "1–1"
+        },
+        {
+          "min": 64,
+          "type": "yellow",
+          "team": "away",
+          "player": "Ezechiel Banzuzi",
+          "detail": "Foul"
+        },
+        {
+          "min": 67,
+          "type": "sub",
+          "team": "away",
+          "player": "Tidiam Gomis IN",
+          "detail": "Rômulo OUT"
+        },
+        {
+          "min": 75,
+          "type": "sub",
+          "team": "home",
+          "player": "Harry Maguire IN",
+          "detail": "Noussair Mazraoui OUT"
+        },
+        {
+          "min": 75,
+          "type": "sub",
+          "team": "home",
+          "player": "Tyler Fletcher IN",
+          "detail": "Matheus Cunha OUT"
+        },
+        {
+          "min": 79,
+          "type": "yellow",
+          "team": "away",
+          "player": "Christoph Baumgartner",
+          "detail": "Foul"
+        },
+        {
+          "min": 81,
+          "type": "sub",
+          "team": "away",
+          "player": "Christopher Nkunku IN",
+          "detail": "Ezechiel Banzuzi OUT"
+        },
+        {
+          "min": 81,
+          "type": "sub",
+          "team": "away",
+          "player": "Rocco Reitz IN",
+          "detail": "Christoph Baumgartner OUT"
+        },
+        {
+          "min": 86,
+          "type": "yellow",
+          "team": "away",
+          "player": "David Raum",
+          "detail": "Foul"
+        },
+        {
+          "min": 87,
+          "type": "sub",
+          "team": "home",
+          "player": "Shea Lacey IN",
+          "detail": "Mason Mount OUT"
+        },
+        {
+          "min": 87,
+          "type": "sub",
+          "team": "away",
+          "player": "Benjamin Henrichs IN",
+          "detail": "Ridle Baku OUT"
         }
       ],
       "commentary": [
         {
-          "min": 90,
+          "min": -1,
           "cat": "key",
-          "text": "FULL TIME: Manchester United 1–1 RB Leipzig. Hard-fought point keeps United 20th in the league phase table."
+          "text": "Champions League MD6 at Old Trafford. Ref: Davide Massa. Mauricio Pochettino vs Martín Demichelis."
         },
         {
           "min": 33,
           "cat": "goal",
-          "text": "GOAL! Man Utd 1–0 RB Leipzig — MASON MOUNT opens the scoring at Old Trafford!"
+          "text": "GOAL! 1–0 Man Utd! Mason Mount slots home off a neat Joshua Zirkzee layoff."
+        },
+        {
+          "min": 45,
+          "cat": "key",
+          "text": "Half-time: Manchester United 1–0 RB Leipzig."
+        },
+        {
+          "min": 52,
+          "cat": "card",
+          "text": "Yellow card for Luke Shaw (Man Utd)."
+        },
+        {
+          "min": 53,
+          "cat": "sub",
+          "text": "Man Utd double change: Diogo Dalot IN for Luke Shaw, Patrick Dorgu IN for Joshua Zirkzee."
+        },
+        {
+          "min": 56,
+          "cat": "card",
+          "text": "Yellow card for Noussair Mazraoui (Man Utd)."
+        },
+        {
+          "min": 63,
+          "cat": "goal",
+          "text": "GOAL! 1–1 RB Leipzig! Ridle Baku finishes from Brajan Gruda's pass."
+        },
+        {
+          "min": 64,
+          "cat": "card",
+          "text": "Yellow card for Ezechiel Banzuzi (RB Leipzig)."
+        },
+        {
+          "min": 67,
+          "cat": "sub",
+          "text": "Leipzig sub: Tidiam Gomis replaces Rômulo."
+        },
+        {
+          "min": 75,
+          "cat": "sub",
+          "text": "Man Utd double change: Harry Maguire IN for Noussair Mazraoui, Tyler Fletcher IN for Matheus Cunha."
+        },
+        {
+          "min": 79,
+          "cat": "card",
+          "text": "Yellow card for Christoph Baumgartner (RB Leipzig)."
+        },
+        {
+          "min": 81,
+          "cat": "sub",
+          "text": "Leipzig double change: Christopher Nkunku IN for Banzuzi, Rocco Reitz IN for Baumgartner."
+        },
+        {
+          "min": 86,
+          "cat": "card",
+          "text": "Yellow card for David Raum (RB Leipzig)."
+        },
+        {
+          "min": 87,
+          "cat": "sub",
+          "text": "Late changes: Shea Lacey IN for Mason Mount (MUN); Benjamin Henrichs IN for Ridle Baku (RBL). FT 1–1."
         }
       ],
       "momentum": [
-        12,
-        20,
-        28,
-        35,
+        22,
         18,
-        10,
         -14,
+        28,
+        34,
+        62,
+        24,
+        -18,
+        -32,
+        -45,
+        -28,
+        -56,
+        -64,
+        -30,
+        12,
         -22,
-        -10,
-        15
+        -38,
+        -26,
+        15,
+        -18
       ],
       "stats": [
         {
-          "group": "Match Overview (illustrative detail)",
+          "group": "Top match stats",
           "items": [
             {
-              "label": "Possession %",
-              "h": 49,
-              "a": 51,
+              "label": "Ball possession",
+              "h": 51.0,
+              "a": 49.0,
               "fmt": "pct",
               "inv": false
             },
             {
-              "label": "Expected Goals (xG)",
-              "h": 1.38,
-              "a": 1.29,
-              "fmt": "f2",
+              "label": "Expected goals (xG)",
+              "h": 1.22,
+              "a": 2.39,
+              "fmt": "dec",
               "inv": false
             },
             {
-              "label": "Total Shots",
-              "h": 13,
-              "a": 12,
+              "label": "Big chances",
+              "h": 3.0,
+              "a": 2.0,
               "fmt": "int",
               "inv": false
+            },
+            {
+              "label": "Total shots",
+              "h": 8.0,
+              "a": 28.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Shots on target",
+              "h": 5.0,
+              "a": 7.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Corners",
+              "h": 2.0,
+              "a": 5.0,
+              "fmt": "int",
+              "inv": false
+            }
+          ]
+        },
+        {
+          "group": "Passing & defending",
+          "items": [
+            {
+              "label": "Passes",
+              "h": 479.0,
+              "a": 451.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Pass accuracy",
+              "h": 84.0,
+              "a": 86.0,
+              "fmt": "pct",
+              "inv": false
+            },
+            {
+              "label": "Tackles",
+              "h": 24.0,
+              "a": 13.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Saves",
+              "h": 6.0,
+              "a": 4.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Fouls",
+              "h": 17.0,
+              "a": 16.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Offsides",
+              "h": 4.0,
+              "a": 2.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Yellow cards",
+              "h": 2.0,
+              "a": 3.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Red cards",
+              "h": 0.0,
+              "a": 0.0,
+              "fmt": "int",
+              "inv": true
             }
           ]
         }
@@ -1157,173 +1747,492 @@
       "homeXI": [
         {
           "num": 1,
-          "name": "Lammens",
+          "name": "Senne Lammens",
           "pos": "GK",
-          "rating": 7.6,
-          "x": 50,
-          "y": 90,
+          "rating": 7.3,
+          "x": 50.0,
+          "y": 90.0,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Saves": "6"
+          }
+        },
+        {
+          "num": 3,
+          "name": "Noussair Mazraoui",
+          "pos": "RB",
+          "rating": null,
+          "x": 82.0,
+          "y": 72.0,
           "tags": [
-            "CS"
+            "YC 56'",
+            "↓75'"
           ],
           "potm": false,
           "stats": {
-            "Saves": "3",
-            "Pass %": "79%"
+            "Booked": "56'",
+            "Subbed off": "75'"
           }
         },
         {
-          "num": 2,
-          "name": "Dalot",
-          "pos": "RB",
-          "rating": 7.3,
-          "x": 84,
-          "y": 72,
-          "tags": [],
-          "potm": false,
-          "stats": {
-            "Tackles": "3",
-            "Key Passes": "1"
-          }
-        },
-        {
-          "num": 5,
-          "name": "Maguire",
+          "num": 4,
+          "name": "Matthijs de Ligt",
           "pos": "CB",
-          "rating": 7.8,
-          "x": 62,
-          "y": 75,
+          "rating": null,
+          "x": 61.0,
+          "y": 74.0,
           "tags": [],
           "potm": false,
-          "stats": {
-            "Clearances": "7",
-            "Aerials": "6/7"
-          }
+          "stats": {}
         },
         {
           "num": 26,
-          "name": "Heaven",
+          "name": "Ayden Heaven",
           "pos": "CB",
-          "rating": 7.4,
-          "x": 38,
-          "y": 75,
+          "rating": null,
+          "x": 39.0,
+          "y": 74.0,
           "tags": [],
           "potm": false,
-          "stats": {
-            "Clearances": "5",
-            "Pass %": "89%"
-          }
+          "stats": {}
         },
         {
           "num": 23,
-          "name": "Shaw",
+          "name": "Luke Shaw",
           "pos": "LB",
-          "rating": 7.2,
-          "x": 16,
-          "y": 72,
-          "tags": [],
+          "rating": null,
+          "x": 18.0,
+          "y": 72.0,
+          "tags": [
+            "YC 52'",
+            "↓53'"
+          ],
           "potm": false,
           "stats": {
-            "Crosses": "3",
-            "Duels": "5/8"
+            "Booked": "52'",
+            "Subbed off": "53'"
           }
         },
         {
-          "num": 18,
-          "name": "Tielemans",
+          "num": 17,
+          "name": "Andrey Santos",
           "pos": "CM",
-          "rating": 8.4,
-          "x": 62,
-          "y": 54,
+          "rating": null,
+          "x": 62.0,
+          "y": 55.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 7,
+          "name": "Mason Mount",
+          "pos": "CM",
+          "rating": 8.6,
+          "x": 38.0,
+          "y": 55.0,
           "tags": [
-            "G"
+            "⚽ 33'",
+            "↓87'"
           ],
           "potm": true,
           "stats": {
             "Goals": "1",
-            "Key Passes": "3",
-            "Pass %": "91%"
-          }
-        },
-        {
-          "num": 37,
-          "name": "Mainoo",
-          "pos": "CM",
-          "rating": 7.5,
-          "x": 38,
-          "y": 54,
-          "tags": [],
-          "potm": false,
-          "stats": {
-            "Pass %": "90%",
-            "Recoveries": "8"
+            "Subbed off": "87'"
           }
         },
         {
           "num": 19,
-          "name": "Mbeumo",
+          "name": "Bryan Mbeumo",
           "pos": "RW",
-          "rating": 7.4,
-          "x": 82,
-          "y": 33,
-          "tags": [
-            "A"
-          ],
+          "rating": 6.4,
+          "x": 80.0,
+          "y": 36.0,
+          "tags": [],
           "potm": false,
-          "stats": {
-            "Assists": "1",
-            "Shots": "2"
-          }
+          "stats": {}
         },
         {
           "num": 8,
-          "name": "Fernandes",
+          "name": "Bruno Fernandes",
           "pos": "AM",
-          "rating": 7.9,
-          "x": 50,
-          "y": 34,
+          "rating": 7.1,
+          "x": 50.0,
+          "y": 34.0,
           "tags": [
             "C"
           ],
           "potm": false,
           "stats": {
-            "Key Passes": "4",
-            "Chances": "2"
+            "Captain": "Yes"
           }
         },
         {
-          "num": 9,
-          "name": "Rashford",
+          "num": 10,
+          "name": "Matheus Cunha",
           "pos": "LW",
-          "rating": 8.1,
-          "x": 18,
-          "y": 33,
+          "rating": null,
+          "x": 20.0,
+          "y": 36.0,
           "tags": [
-            "G"
+            "↓75'"
           ],
           "potm": false,
           "stats": {
-            "Goals": "1",
-            "Shots OT": "2"
+            "Subbed off": "75'"
           }
         },
         {
           "num": 11,
-          "name": "Zirkzee",
+          "name": "Joshua Zirkzee",
           "pos": "ST",
-          "rating": 6.9,
-          "x": 50,
-          "y": 16,
-          "tags": [],
+          "rating": 7.2,
+          "x": 50.0,
+          "y": 16.0,
+          "tags": [
+            "↓53'"
+          ],
           "potm": false,
           "stats": {
-            "Hold-up": "4",
-            "Shots": "1"
+            "Assists": "1",
+            "Subbed off": "53'"
           }
         }
       ],
-      "awayXI": [],
-      "homeSubs": [],
-      "awaySubs": [],
+      "awayXI": [
+        {
+          "num": 26,
+          "name": "Maarten Vandevoordt",
+          "pos": "GK",
+          "rating": null,
+          "x": 50.0,
+          "y": 90.0,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Saves": "4"
+          }
+        },
+        {
+          "num": 17,
+          "name": "Ridle Baku",
+          "pos": "RB",
+          "rating": null,
+          "x": 82.0,
+          "y": 72.0,
+          "tags": [
+            "⚽ 63'",
+            "↓87'"
+          ],
+          "potm": false,
+          "stats": {
+            "Goals": "1",
+            "Subbed off": "87'"
+          }
+        },
+        {
+          "num": 4,
+          "name": "Willi Orbán",
+          "pos": "CB",
+          "rating": null,
+          "x": 61.0,
+          "y": 74.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 23,
+          "name": "Castello Lukeba",
+          "pos": "CB",
+          "rating": null,
+          "x": 39.0,
+          "y": 74.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 22,
+          "name": "David Raum",
+          "pos": "LB",
+          "rating": null,
+          "x": 18.0,
+          "y": 72.0,
+          "tags": [
+            "YC 86'"
+          ],
+          "potm": false,
+          "stats": {
+            "Booked": "86'"
+          }
+        },
+        {
+          "num": 21,
+          "name": "Neil El Aynaoui",
+          "pos": "CM",
+          "rating": null,
+          "x": 66.0,
+          "y": 54.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 6,
+          "name": "Ezechiel Banzuzi",
+          "pos": "CM",
+          "rating": null,
+          "x": 50.0,
+          "y": 58.0,
+          "tags": [
+            "YC 64'",
+            "↓81'"
+          ],
+          "potm": false,
+          "stats": {
+            "Booked": "64'",
+            "Subbed off": "81'"
+          }
+        },
+        {
+          "num": 14,
+          "name": "Christoph Baumgartner",
+          "pos": "CM",
+          "rating": null,
+          "x": 34.0,
+          "y": 54.0,
+          "tags": [
+            "YC 79'",
+            "↓81'"
+          ],
+          "potm": false,
+          "stats": {
+            "Booked": "79'",
+            "Subbed off": "81'"
+          }
+        },
+        {
+          "num": 10,
+          "name": "Brajan Gruda",
+          "pos": "RW",
+          "rating": null,
+          "x": 78.0,
+          "y": 28.0,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Assists": "1"
+          }
+        },
+        {
+          "num": 40,
+          "name": "Rômulo",
+          "pos": "ST",
+          "rating": null,
+          "x": 50.0,
+          "y": 16.0,
+          "tags": [
+            "↓67'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "67'"
+          }
+        },
+        {
+          "num": 7,
+          "name": "Antonio Nusa",
+          "pos": "LW",
+          "rating": null,
+          "x": 22.0,
+          "y": 28.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        }
+      ],
+      "homeSubs": [
+        {
+          "num": 2,
+          "name": "Diogo Dalot",
+          "pos": "DF",
+          "rating": null,
+          "inMin": "53'",
+          "note": "Replaced Luke Shaw"
+        },
+        {
+          "num": 13,
+          "name": "Patrick Dorgu",
+          "pos": "DF",
+          "rating": null,
+          "inMin": "53'",
+          "note": "Replaced Joshua Zirkzee"
+        },
+        {
+          "num": 5,
+          "name": "Harry Maguire",
+          "pos": "DF",
+          "rating": null,
+          "inMin": "75'",
+          "note": "Replaced Noussair Mazraoui"
+        },
+        {
+          "num": 39,
+          "name": "Tyler Fletcher",
+          "pos": "MF",
+          "rating": null,
+          "inMin": "75'",
+          "note": "Replaced Matheus Cunha"
+        },
+        {
+          "num": 31,
+          "name": "Shea Lacey",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "87'",
+          "note": "Replaced Mason Mount"
+        },
+        {
+          "num": 12,
+          "name": "Karl Darlow",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 22,
+          "name": "Tom Heaton",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 16,
+          "name": "Amad Diallo",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 41,
+          "name": "Harry Amass",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 51,
+          "name": "J. Thwaites",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 55,
+          "name": "R. Munro",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 57,
+          "name": "Daniel Armer",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        }
+      ],
+      "awaySubs": [
+        {
+          "num": 27,
+          "name": "Tidiam Gomis",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "67'",
+          "note": "Replaced Rômulo"
+        },
+        {
+          "num": 28,
+          "name": "Christopher Nkunku",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "81'",
+          "note": "Replaced Ezechiel Banzuzi"
+        },
+        {
+          "num": 20,
+          "name": "Rocco Reitz",
+          "pos": "MF",
+          "rating": null,
+          "inMin": "81'",
+          "note": "Replaced Christoph Baumgartner"
+        },
+        {
+          "num": 39,
+          "name": "Benjamin Henrichs",
+          "pos": "DF",
+          "rating": null,
+          "inMin": "87'",
+          "note": "Replaced Ridle Baku"
+        },
+        {
+          "num": 1,
+          "name": "Ørjan Nyland",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 2,
+          "name": "Abdoul Koné",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 11,
+          "name": "Johan Bakayoko",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 16,
+          "name": "Lukas Klostermann",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 30,
+          "name": "Andrija Maksimović",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 35,
+          "name": "Max Finkgräfe",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        }
+      ],
       "h2h": {
         "title": "UCL Meetings vs RB Leipzig",
         "w": 1,
@@ -1348,22 +2257,901 @@
           }
         ]
       },
-      "shots": [
+      "shots": []
+    },
+    "ars-mun": {
+      "id": "ars-mun",
+      "status": "FT",
+      "comp": "Premier League",
+      "round": "MW16",
+      "dateIST": "Sun, 20 Dec 2026",
+      "timeIST": "10:00 PM IST",
+      "localTime": "16:30 GMT",
+      "venue": "Emirates Stadium, London",
+      "attendance": "60,259",
+      "referee": "Jarred Gillett",
+      "kit": "Away",
+      "home": "Arsenal",
+      "away": "Manchester United",
+      "scoreH": 3,
+      "scoreA": 2,
+      "ht": "2–1",
+      "summary": "A thrilling five-goal clash at the Emirates ended in narrow defeat for Manchester United despite generating 2.62 xG to Arsenal's 1.14. Christos Tzolis (7') and Piero Hincapié (32') put the Gunners 2–0 up before Bruno Fernandes converted a 45+4' penalty. Kai Havertz restored the two-goal cushion on 49', and Fernandes struck again on 52' (assist Marcus Rashford), but United could not find a late equalizer.",
+      "homeFormation": "4-2-3-1",
+      "awayFormation": "4-2-3-1",
+      "homeCoach": "Mikel Arteta",
+      "awayCoach": "Mauricio Pochettino",
+      "potm": {
+        "num": 8,
+        "name": "Bruno Fernandes",
+        "team": "Manchester United",
+        "rating": 8.4,
+        "note": "Brace (45+4' pen, 52') · Led United fightback"
+      },
+      "events": [
         {
-          "x": 85,
-          "y": 48,
-          "xg": 0.27,
-          "outcome": "goal",
-          "player": "Mount"
+          "min": 7,
+          "type": "goal",
+          "team": "home",
+          "player": "Christos Tzolis",
+          "detail": "Assist: Gabriel",
+          "score": "1–0"
         },
         {
-          "x": 79,
-          "y": 39,
-          "xg": 0.14,
-          "outcome": "saved",
-          "player": "Fernandes"
+          "min": 32,
+          "type": "goal",
+          "team": "home",
+          "player": "Piero Hincapié",
+          "detail": "Assist: Ben White",
+          "score": "2–0"
+        },
+        {
+          "min": 35,
+          "type": "yellow",
+          "team": "away",
+          "player": "Mason Mount",
+          "detail": "Foul"
+        },
+        {
+          "min": 45,
+          "type": "yellow",
+          "team": "home",
+          "player": "Christos Tzolis",
+          "detail": "Foul"
+        },
+        {
+          "min": 45,
+          "type": "yellow",
+          "team": "home",
+          "player": "Gabriel",
+          "detail": "Penalty conceded"
+        },
+        {
+          "min": 45,
+          "type": "goal",
+          "team": "away",
+          "player": "Bruno Fernandes",
+          "detail": "Penalty (45+4')",
+          "score": "2–1"
+        },
+        {
+          "min": 46,
+          "type": "sub",
+          "team": "away",
+          "player": "Patrick Dorgu IN",
+          "detail": "Mason Mount OUT"
+        },
+        {
+          "min": 49,
+          "type": "goal",
+          "team": "home",
+          "player": "Kai Havertz",
+          "detail": "Assist: Ben White",
+          "score": "3–1"
+        },
+        {
+          "min": 52,
+          "type": "goal",
+          "team": "away",
+          "player": "Bruno Fernandes",
+          "detail": "Assist: Marcus Rashford",
+          "score": "3–2"
+        },
+        {
+          "min": 64,
+          "type": "yellow",
+          "team": "away",
+          "player": "Andrey Santos",
+          "detail": "Foul"
+        },
+        {
+          "min": 66,
+          "type": "sub",
+          "team": "away",
+          "player": "Youri Tielemans IN",
+          "detail": "Andrey Santos OUT"
+        },
+        {
+          "min": 74,
+          "type": "yellow",
+          "team": "away",
+          "player": "Marcus Rashford",
+          "detail": "Foul"
+        },
+        {
+          "min": 75,
+          "type": "sub",
+          "team": "home",
+          "player": "Jurriën Timber IN",
+          "detail": "Ben White OUT"
+        },
+        {
+          "min": 75,
+          "type": "sub",
+          "team": "home",
+          "player": "Eberechi Eze IN",
+          "detail": "Noni Madueke OUT"
+        },
+        {
+          "min": 78,
+          "type": "sub",
+          "team": "away",
+          "player": "Shea Lacey IN",
+          "detail": "Bryan Mbeumo OUT"
+        },
+        {
+          "min": 79,
+          "type": "sub",
+          "team": "away",
+          "player": "Matheus Cunha IN",
+          "detail": "Kobbie Mainoo OUT"
+        },
+        {
+          "min": 83,
+          "type": "yellow",
+          "team": "away",
+          "player": "Noussair Mazraoui",
+          "detail": "Foul"
+        },
+        {
+          "min": 83,
+          "type": "sub",
+          "team": "home",
+          "player": "Martín Zubimendi IN",
+          "detail": "Bruno Guimarães OUT"
+        },
+        {
+          "min": 83,
+          "type": "sub",
+          "team": "home",
+          "player": "Mikel Merino IN",
+          "detail": "Martin Ødegaard OUT"
+        },
+        {
+          "min": 89,
+          "type": "sub",
+          "team": "away",
+          "player": "Joshua Zirkzee IN",
+          "detail": "Noussair Mazraoui OUT"
         }
-      ]
+      ],
+      "commentary": [
+        {
+          "min": -1,
+          "cat": "key",
+          "text": "Premier League MW16 at the Emirates Stadium. Mikel Arteta vs Mauricio Pochettino, referee Jarred Gillett."
+        },
+        {
+          "min": 7,
+          "cat": "goal",
+          "text": "GOAL! 1–0 Arsenal! Christos Tzolis opens the scoring, assisted by Gabriel."
+        },
+        {
+          "min": 32,
+          "cat": "goal",
+          "text": "GOAL! 2–0 Arsenal! Piero Hincapié finishes off a Ben White delivery."
+        },
+        {
+          "min": 35,
+          "cat": "card",
+          "text": "Yellow card for Mason Mount (Man Utd)."
+        },
+        {
+          "min": 45,
+          "cat": "card",
+          "text": "Yellow cards for Christos Tzolis and Gabriel before halftime."
+        },
+        {
+          "min": 45,
+          "cat": "goal",
+          "text": "GOAL! 2–1! Bruno Fernandes converts calmly from the penalty spot (45+4') to pull Man Utd back in."
+        },
+        {
+          "min": 46,
+          "cat": "sub",
+          "text": "Man Utd HT change: Patrick Dorgu IN for Mason Mount."
+        },
+        {
+          "min": 49,
+          "cat": "goal",
+          "text": "GOAL! 3–1 Arsenal! Kai Havertz converts Ben White's second assist of the afternoon."
+        },
+        {
+          "min": 52,
+          "cat": "goal",
+          "text": "GOAL! 3–2! Immediate reply from Man Utd — Bruno Fernandes scores his second, assisted by Marcus Rashford."
+        },
+        {
+          "min": 64,
+          "cat": "card",
+          "text": "Yellow card for Andrey Santos (Man Utd)."
+        },
+        {
+          "min": 66,
+          "cat": "sub",
+          "text": "Man Utd sub: Youri Tielemans replaces Andrey Santos."
+        },
+        {
+          "min": 74,
+          "cat": "card",
+          "text": "Yellow card for Marcus Rashford (Man Utd)."
+        },
+        {
+          "min": 75,
+          "cat": "sub",
+          "text": "Arsenal double change: Jurriën Timber IN for Ben White, Eberechi Eze IN for Noni Madueke."
+        },
+        {
+          "min": 78,
+          "cat": "sub",
+          "text": "Man Utd sub: Shea Lacey replaces Bryan Mbeumo."
+        },
+        {
+          "min": 79,
+          "cat": "sub",
+          "text": "Man Utd sub: Matheus Cunha replaces Kobbie Mainoo."
+        },
+        {
+          "min": 83,
+          "cat": "sub",
+          "text": "Arsenal double change: Martín Zubimendi IN for Bruno Guimarães, Mikel Merino IN for Martin Ødegaard."
+        },
+        {
+          "min": 83,
+          "cat": "card",
+          "text": "Yellow card for Noussair Mazraoui (Man Utd)."
+        },
+        {
+          "min": 89,
+          "cat": "sub",
+          "text": "Final Man Utd push: Joshua Zirkzee replaces Noussair Mazraoui. FT 3–2 Arsenal."
+        }
+      ],
+      "momentum": [
+        -18,
+        -32,
+        -55,
+        -24,
+        15,
+        22,
+        -48,
+        -30,
+        35,
+        62,
+        24,
+        -46,
+        58,
+        44,
+        30,
+        26,
+        -15,
+        38,
+        42,
+        34,
+        48
+      ],
+      "stats": [
+        {
+          "group": "Top match stats",
+          "items": [
+            {
+              "label": "Ball possession",
+              "h": 49.0,
+              "a": 51.0,
+              "fmt": "pct",
+              "inv": false
+            },
+            {
+              "label": "Expected goals (xG)",
+              "h": 1.14,
+              "a": 2.62,
+              "fmt": "dec",
+              "inv": false
+            },
+            {
+              "label": "Total shots",
+              "h": 11.0,
+              "a": 16.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Shots on target",
+              "h": 6.0,
+              "a": 6.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Corners",
+              "h": 4.0,
+              "a": 6.0,
+              "fmt": "int",
+              "inv": false
+            }
+          ]
+        },
+        {
+          "group": "Passing & discipline",
+          "items": [
+            {
+              "label": "Passes",
+              "h": 480.0,
+              "a": 503.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Saves",
+              "h": 4.0,
+              "a": 3.0,
+              "fmt": "int",
+              "inv": false
+            },
+            {
+              "label": "Fouls",
+              "h": 11.0,
+              "a": 12.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Offsides",
+              "h": 1.0,
+              "a": 2.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Yellow cards",
+              "h": 2.0,
+              "a": 4.0,
+              "fmt": "int",
+              "inv": true
+            },
+            {
+              "label": "Red cards",
+              "h": 0.0,
+              "a": 0.0,
+              "fmt": "int",
+              "inv": true
+            }
+          ]
+        }
+      ],
+      "homeXI": [
+        {
+          "num": 1,
+          "name": "David Raya",
+          "pos": "GK",
+          "rating": null,
+          "x": 50.0,
+          "y": 90.0,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Saves": "4"
+          }
+        },
+        {
+          "num": 4,
+          "name": "Ben White",
+          "pos": "RB",
+          "rating": null,
+          "x": 82.0,
+          "y": 72.0,
+          "tags": [
+            "↓75'"
+          ],
+          "potm": false,
+          "stats": {
+            "Assists": "2",
+            "Subbed off": "75'"
+          }
+        },
+        {
+          "num": 15,
+          "name": "Ezri Konsa",
+          "pos": "CB",
+          "rating": null,
+          "x": 62.0,
+          "y": 74.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 6,
+          "name": "Gabriel",
+          "pos": "CB",
+          "rating": null,
+          "x": 38.0,
+          "y": 74.0,
+          "tags": [
+            "YC 45'"
+          ],
+          "potm": false,
+          "stats": {
+            "Assists": "1",
+            "Booked": "45'"
+          }
+        },
+        {
+          "num": 5,
+          "name": "Piero Hincapié",
+          "pos": "LB",
+          "rating": null,
+          "x": 18.0,
+          "y": 72.0,
+          "tags": [
+            "⚽ 32'"
+          ],
+          "potm": false,
+          "stats": {
+            "Goals": "1"
+          }
+        },
+        {
+          "num": 39,
+          "name": "Bruno Guimarães",
+          "pos": "CM",
+          "rating": null,
+          "x": 62.0,
+          "y": 55.0,
+          "tags": [
+            "↓83'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "83'"
+          }
+        },
+        {
+          "num": 41,
+          "name": "Declan Rice",
+          "pos": "CM",
+          "rating": null,
+          "x": 38.0,
+          "y": 55.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 20,
+          "name": "Noni Madueke",
+          "pos": "RW",
+          "rating": null,
+          "x": 80.0,
+          "y": 36.0,
+          "tags": [
+            "↓75'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "75'"
+          }
+        },
+        {
+          "num": 8,
+          "name": "Martin Ødegaard",
+          "pos": "AM",
+          "rating": null,
+          "x": 50.0,
+          "y": 34.0,
+          "tags": [
+            "C",
+            "↓83'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "83'"
+          }
+        },
+        {
+          "num": 17,
+          "name": "Christos Tzolis",
+          "pos": "LW",
+          "rating": null,
+          "x": 20.0,
+          "y": 36.0,
+          "tags": [
+            "⚽ 7'",
+            "YC 45'"
+          ],
+          "potm": false,
+          "stats": {
+            "Goals": "1",
+            "Booked": "45'"
+          }
+        },
+        {
+          "num": 29,
+          "name": "Kai Havertz",
+          "pos": "ST",
+          "rating": null,
+          "x": 50.0,
+          "y": 16.0,
+          "tags": [
+            "⚽ 49'"
+          ],
+          "potm": false,
+          "stats": {
+            "Goals": "1"
+          }
+        }
+      ],
+      "awayXI": [
+        {
+          "num": 1,
+          "name": "Senne Lammens",
+          "pos": "GK",
+          "rating": null,
+          "x": 50.0,
+          "y": 90.0,
+          "tags": [],
+          "potm": false,
+          "stats": {
+            "Saves": "3"
+          }
+        },
+        {
+          "num": 2,
+          "name": "Diogo Dalot",
+          "pos": "RB",
+          "rating": null,
+          "x": 82.0,
+          "y": 72.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 3,
+          "name": "Noussair Mazraoui",
+          "pos": "CB",
+          "rating": null,
+          "x": 62.0,
+          "y": 74.0,
+          "tags": [
+            "YC 83'",
+            "↓89'"
+          ],
+          "potm": false,
+          "stats": {
+            "Booked": "83'",
+            "Subbed off": "89'"
+          }
+        },
+        {
+          "num": 5,
+          "name": "Harry Maguire",
+          "pos": "CB",
+          "rating": null,
+          "x": 38.0,
+          "y": 74.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 23,
+          "name": "Luke Shaw",
+          "pos": "LB",
+          "rating": null,
+          "x": 18.0,
+          "y": 72.0,
+          "tags": [],
+          "potm": false,
+          "stats": {}
+        },
+        {
+          "num": 17,
+          "name": "Andrey Santos",
+          "pos": "CM",
+          "rating": null,
+          "x": 62.0,
+          "y": 55.0,
+          "tags": [
+            "YC 64'",
+            "↓66'"
+          ],
+          "potm": false,
+          "stats": {
+            "Booked": "64'",
+            "Subbed off": "66'"
+          }
+        },
+        {
+          "num": 37,
+          "name": "Kobbie Mainoo",
+          "pos": "CM",
+          "rating": null,
+          "x": 38.0,
+          "y": 55.0,
+          "tags": [
+            "↓79'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "79'"
+          }
+        },
+        {
+          "num": 19,
+          "name": "Bryan Mbeumo",
+          "pos": "RW",
+          "rating": null,
+          "x": 80.0,
+          "y": 36.0,
+          "tags": [
+            "↓78'"
+          ],
+          "potm": false,
+          "stats": {
+            "Subbed off": "78'"
+          }
+        },
+        {
+          "num": 8,
+          "name": "Bruno Fernandes",
+          "pos": "AM",
+          "rating": 8.4,
+          "x": 50.0,
+          "y": 34.0,
+          "tags": [
+            "C",
+            "⚽ 45+4'",
+            "⚽ 52'"
+          ],
+          "potm": true,
+          "stats": {
+            "Goals": "2"
+          }
+        },
+        {
+          "num": 7,
+          "name": "Mason Mount",
+          "pos": "LW",
+          "rating": null,
+          "x": 20.0,
+          "y": 36.0,
+          "tags": [
+            "YC 35'",
+            "↓46'"
+          ],
+          "potm": false,
+          "stats": {
+            "Booked": "35'",
+            "Subbed off": "46'"
+          }
+        },
+        {
+          "num": 9,
+          "name": "Marcus Rashford",
+          "pos": "ST",
+          "rating": null,
+          "x": 50.0,
+          "y": 16.0,
+          "tags": [
+            "YC 74'"
+          ],
+          "potm": false,
+          "stats": {
+            "Assists": "1",
+            "Booked": "74'"
+          }
+        }
+      ],
+      "homeSubs": [
+        {
+          "num": 12,
+          "name": "Jurriën Timber",
+          "pos": "DF",
+          "rating": null,
+          "inMin": "75'",
+          "note": "Replaced Ben White"
+        },
+        {
+          "num": 10,
+          "name": "Eberechi Eze",
+          "pos": "MF",
+          "rating": null,
+          "inMin": "75'",
+          "note": "Replaced Noni Madueke"
+        },
+        {
+          "num": 36,
+          "name": "Martín Zubimendi",
+          "pos": "MF",
+          "rating": null,
+          "inMin": "83'",
+          "note": "Replaced Bruno Guimarães"
+        },
+        {
+          "num": 23,
+          "name": "Mikel Merino",
+          "pos": "MF",
+          "rating": null,
+          "inMin": "83'",
+          "note": "Replaced Martin Ødegaard"
+        },
+        {
+          "num": 13,
+          "name": "Kepa Arrizabalaga",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 2,
+          "name": "William Saliba",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 14,
+          "name": "Viktor Gyökeres",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 33,
+          "name": "Riccardo Calafiori",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 56,
+          "name": "Max Dowman",
+          "pos": "MF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        }
+      ],
+      "awaySubs": [
+        {
+          "num": 13,
+          "name": "Patrick Dorgu",
+          "pos": "DF",
+          "rating": null,
+          "inMin": "46'",
+          "note": "Replaced Mason Mount"
+        },
+        {
+          "num": 18,
+          "name": "Youri Tielemans",
+          "pos": "MF",
+          "rating": null,
+          "inMin": "66'",
+          "note": "Replaced Andrey Santos"
+        },
+        {
+          "num": 31,
+          "name": "Shea Lacey",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "78'",
+          "note": "Replaced Bryan Mbeumo"
+        },
+        {
+          "num": 10,
+          "name": "Matheus Cunha",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "79'",
+          "note": "Replaced Kobbie Mainoo"
+        },
+        {
+          "num": 11,
+          "name": "Joshua Zirkzee",
+          "pos": "FW",
+          "rating": null,
+          "inMin": "89'",
+          "note": "Replaced Noussair Mazraoui"
+        },
+        {
+          "num": 12,
+          "name": "Karl Darlow",
+          "pos": "GK",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 26,
+          "name": "Ayden Heaven",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 16,
+          "name": "Amad Diallo",
+          "pos": "FW",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        },
+        {
+          "num": 55,
+          "name": "Reece Munro",
+          "pos": "DF",
+          "rating": null,
+          "inMin": null,
+          "note": "Unused"
+        }
+      ],
+      "h2h": {
+        "title": "Recent Meetings vs Arsenal (last 10)",
+        "w": 2,
+        "d": 2,
+        "l": 6,
+        "recent": [
+          {
+            "comp": "PL",
+            "home": "Arsenal",
+            "hs": 3,
+            "as": 2,
+            "away": "Manchester United",
+            "res": "L"
+          },
+          {
+            "comp": "PL",
+            "home": "Arsenal",
+            "hs": 2,
+            "as": 3,
+            "away": "Manchester United",
+            "res": "W"
+          },
+          {
+            "comp": "PL",
+            "home": "Manchester United",
+            "hs": 0,
+            "as": 1,
+            "away": "Arsenal",
+            "res": "L"
+          },
+          {
+            "comp": "PL",
+            "home": "Manchester United",
+            "hs": 1,
+            "as": 1,
+            "away": "Arsenal",
+            "res": "D"
+          }
+        ]
+      },
+      "shots": []
     }
   },
   "fixtures": [
@@ -1385,7 +3173,7 @@
       "scorers": null,
       "kickoffUtc": "2026-08-22T14:00:00Z",
       "finishedAtUtc": "2026-08-22T15:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-ips",
@@ -1405,7 +3193,7 @@
       "scorers": "Fernandes (3), Greaves (OG), Mbeumo",
       "kickoffUtc": "2026-08-30T15:30:00Z",
       "finishedAtUtc": "2026-08-30T17:25:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "eve-mun",
@@ -1425,7 +3213,7 @@
       "scorers": "Mbeumo, Šeško",
       "kickoffUtc": "2026-09-06T13:00:00Z",
       "finishedAtUtc": "2026-09-06T14:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-sab",
@@ -1445,7 +3233,7 @@
       "scorers": "Cunha, Fernandes, Šeško, Martínez",
       "kickoffUtc": "2026-09-10T19:00:00Z",
       "finishedAtUtc": "2026-09-10T20:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-mci",
@@ -1465,7 +3253,7 @@
       "scorers": null,
       "kickoffUtc": "2026-09-13T15:30:00Z",
       "finishedAtUtc": "2026-09-13T17:25:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-bha-efl",
@@ -1485,7 +3273,7 @@
       "scorers": "Lacey, Mount",
       "kickoffUtc": "2026-09-16T19:00:00Z",
       "finishedAtUtc": "2026-09-16T20:58:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "ful-mun",
@@ -1505,7 +3293,7 @@
       "scorers": "Cunha 89'",
       "kickoffUtc": "2026-09-20T14:00:00Z",
       "finishedAtUtc": "2026-09-20T15:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-tot",
@@ -1525,7 +3313,7 @@
       "scorers": "Mbeumo 73'",
       "kickoffUtc": "2026-10-10T16:30:00Z",
       "finishedAtUtc": "2026-10-10T18:25:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "atm-mun",
@@ -1545,7 +3333,7 @@
       "scorers": null,
       "kickoffUtc": "2026-10-13T19:00:00Z",
       "finishedAtUtc": "2026-10-13T20:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "lee-mun",
@@ -1565,7 +3353,7 @@
       "scorers": "Mbeumo 35'",
       "kickoffUtc": "2026-10-18T13:00:00Z",
       "finishedAtUtc": "2026-10-18T14:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "com-mun",
@@ -1585,7 +3373,7 @@
       "scorers": "Zirkzee 90+1'",
       "kickoffUtc": "2026-10-21T19:00:00Z",
       "finishedAtUtc": "2026-10-21T20:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-bou",
@@ -1605,7 +3393,7 @@
       "scorers": null,
       "kickoffUtc": "2026-10-25T15:00:00Z",
       "finishedAtUtc": "2026-10-25T16:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "che-mun",
@@ -1625,7 +3413,7 @@
       "scorers": null,
       "kickoffUtc": "2026-10-31T17:30:00Z",
       "finishedAtUtc": "2026-10-31T19:25:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-rom",
@@ -1645,7 +3433,7 @@
       "scorers": "Fernandes 58', Cunha 83' 86'",
       "kickoffUtc": "2026-11-03T20:00:00Z",
       "finishedAtUtc": "2026-11-03T21:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-avl",
@@ -1665,7 +3453,7 @@
       "scorers": "Fernandes, Tielemans, Zirkzee, Dorgu 90+6'",
       "kickoffUtc": "2026-11-08T16:30:00Z",
       "finishedAtUtc": "2026-11-08T18:25:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "liv-mun",
@@ -1685,7 +3473,7 @@
       "scorers": null,
       "kickoffUtc": "2026-11-22T16:30:00Z",
       "finishedAtUtc": "2026-11-22T18:25:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "scp-mun",
@@ -1705,7 +3493,7 @@
       "scorers": "Fernandes 48' 50'",
       "kickoffUtc": "2026-11-25T20:00:00Z",
       "finishedAtUtc": "2026-11-25T21:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-bre",
@@ -1725,7 +3513,7 @@
       "scorers": null,
       "kickoffUtc": "2026-11-28T15:00:00Z",
       "finishedAtUtc": "2026-11-28T16:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "new-mun",
@@ -1745,7 +3533,7 @@
       "scorers": "Shaw 88'",
       "kickoffUtc": "2026-12-02T20:00:00Z",
       "finishedAtUtc": "2026-12-02T21:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-cov",
@@ -1765,7 +3553,7 @@
       "scorers": "Cunha 8' 10', Fernandes 30'",
       "kickoffUtc": "2026-12-05T15:00:00Z",
       "finishedAtUtc": "2026-12-05T16:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-rbl",
@@ -1805,7 +3593,7 @@
       "scorers": "Mbeumo 81'",
       "kickoffUtc": "2026-12-13T14:00:00Z",
       "finishedAtUtc": "2026-12-13T15:55:00Z",
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "ars-mun",
@@ -1825,7 +3613,7 @@
       "scorers": "Fernandes 45+4' 53'",
       "kickoffUtc": "2026-12-20T16:30:00Z",
       "finishedAtUtc": "2026-12-20T18:25:00Z",
-      "detailId": "mun-sun"
+      "detailId": "ars-mun"
     },
     {
       "id": "mun-nfo",
@@ -1885,7 +3673,7 @@
       "scorers": null,
       "kickoffUtc": "2027-01-02T15:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-new",
@@ -1905,7 +3693,7 @@
       "scorers": null,
       "kickoffUtc": "2027-01-07T20:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "che-mun-fa",
@@ -1925,7 +3713,7 @@
       "scorers": null,
       "kickoffUtc": "2027-01-10T15:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "avl-mun",
@@ -1945,7 +3733,7 @@
       "scorers": null,
       "kickoffUtc": "2027-01-16T15:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-bay",
@@ -1965,7 +3753,7 @@
       "scorers": null,
       "kickoffUtc": "2027-01-20T20:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-liv",
@@ -1985,7 +3773,7 @@
       "scorers": null,
       "kickoffUtc": "2027-01-24T16:30:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "vil-mun",
@@ -2005,7 +3793,7 @@
       "scorers": null,
       "kickoffUtc": "2027-01-27T20:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "bre-mun",
@@ -2025,7 +3813,7 @@
       "scorers": null,
       "kickoffUtc": "2027-02-01T20:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-che",
@@ -2045,7 +3833,7 @@
       "scorers": null,
       "kickoffUtc": "2027-02-06T15:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-bha",
@@ -2065,7 +3853,7 @@
       "scorers": null,
       "kickoffUtc": "2027-02-09T19:45:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "nfo-mun",
@@ -2085,7 +3873,7 @@
       "scorers": null,
       "kickoffUtc": "2027-02-21T14:00:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     },
     {
       "id": "mun-ars",
@@ -2105,7 +3893,7 @@
       "scorers": null,
       "kickoffUtc": "2027-02-28T16:30:00Z",
       "finishedAtUtc": null,
-      "detailId": "mun-sun"
+      "detailId": null
     }
   ],
   "leagueTable": [

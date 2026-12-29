@@ -135,6 +135,7 @@ fun HomeScreen(
             val switcher = listOf(
                 "mun-sun" to "NEXT · Sunderland",
                 "mun-nfo" to "MUN 2–0 NFO",
+                "ars-mun" to "ARS 3–2 MUN",
                 "mun-rbl" to "UCL · MUN 1–1 RBL"
             ).filter { feed.matches.containsKey(it.first) }
 
@@ -270,6 +271,78 @@ fun HomeScreen(
                         }
 
                         TeamCrestBlock(match.away, Modifier.weight(1f))
+                    }
+
+                    // Chronological goalscorers & red cards (Home left, Away right; no yellows)
+                    val heroEvents = remember(match.id, match.events) {
+                        match.events
+                            .filter { it.type == "goal" || it.type == "red" }
+                            .sortedBy { it.min }
+                    }
+                    if (match.status == "FT" && !spoiled && heroEvents.isNotEmpty()) {
+                        Spacer(Modifier.height(10.dp))
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(Color(0x26FFFFFF))
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(3.dp)
+                        ) {
+                            heroEvents.forEach { e ->
+                                val isHomeEv = e.team.equals("home", ignoreCase = true)
+                                val icon = if (e.type == "red") "🟥" else "⚽"
+                                val cleanName = e.player.replace(" (C)", "").trim()
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Box(
+                                        modifier = Modifier.weight(1f),
+                                        contentAlignment = Alignment.CenterEnd
+                                    ) {
+                                        if (isHomeEv) {
+                                            Text(
+                                                text = "$icon $cleanName ${e.min}'",
+                                                color = if (e.type == "red") Color(0xFFFCA5A5) else Color(0xFFF1F5F9),
+                                                fontSize = 11.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                textAlign = TextAlign.End,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.padding(end = 8.dp)
+                                            )
+                                        }
+                                    }
+                                    Box(
+                                        modifier = Modifier
+                                            .width(1.dp)
+                                            .height(14.dp)
+                                            .background(Color(0x30FFFFFF))
+                                    )
+                                    Box(
+                                        modifier = Modifier.weight(1f),
+                                        contentAlignment = Alignment.CenterStart
+                                    ) {
+                                        if (!isHomeEv) {
+                                            Text(
+                                                text = "${e.min}' $cleanName $icon",
+                                                color = if (e.type == "red") Color(0xFFFCA5A5) else Color(0xFFF1F5F9),
+                                                fontSize = 11.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                textAlign = TextAlign.Start,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
+                                                modifier = Modifier.padding(start = 8.dp)
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
 
                     Spacer(Modifier.height(12.dp))
@@ -477,6 +550,23 @@ private fun OverviewSection(match: MatchDetail, onOpenFixtures: () -> Unit) {
             }
         }
 
+        CardBox {
+            Text("Match Info & Coaches", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = UtdColors.TextPrimary)
+            Spacer(Modifier.height(8.dp))
+            MatchInfoRow("Home Coach", match.homeCoach.ifBlank { "TBC" })
+            MatchInfoRow("Away Coach", match.awayCoach.ifBlank { "TBC" })
+            MatchInfoRow("Venue", match.venue)
+            MatchInfoRow("Attendance", match.attendance.ifBlank { "TBC" })
+            MatchInfoRow("Referee", match.referee.ifBlank { "TBC" })
+            match.ht?.let { MatchInfoRow("Half-Time", it) }
+            MatchInfoRow("Kickoff", "${match.dateIST} · ${match.timeIST} (${match.localTime})")
+            MatchInfoRow("Kit", match.kit)
+            Spacer(Modifier.height(6.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                Text("All Fixtures →", color = UtdColors.BlueBright, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { onOpenFixtures() })
+            }
+        }
+
         if (match.momentum.isNotEmpty()) {
             CardBox {
                 Text("Attack Momentum", fontWeight = FontWeight.Bold, fontSize = 14.sp, color = UtdColors.TextPrimary)
@@ -564,6 +654,27 @@ private fun OverviewSection(match: MatchDetail, onOpenFixtures: () -> Unit) {
 }
 
 @Composable
+private fun MatchInfoRow(label: String, value: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 3.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top
+    ) {
+        Text(label, color = UtdColors.TextMuted, fontSize = 11.5.sp, modifier = Modifier.width(96.dp))
+        Text(
+            value,
+            color = UtdColors.TextPrimary,
+            fontSize = 11.5.sp,
+            fontWeight = FontWeight.SemiBold,
+            textAlign = TextAlign.End,
+            modifier = Modifier.weight(1f)
+        )
+    }
+}
+
+@Composable
 private fun LineupsSection(
     match: MatchDetail,
     homeSelected: Boolean,
@@ -571,15 +682,64 @@ private fun LineupsSection(
     onPlayerClick: (String, LineupPlayer) -> Unit
 ) {
     val teamName = if (homeSelected) match.home else match.away
+    val teamKey = if (homeSelected) "home" else "away"
     val players = if (homeSelected) match.homeXI else match.awayXI
     val formation = if (homeSelected) match.homeFormation else match.awayFormation
+    val coach = if (homeSelected) match.homeCoach else match.awayCoach
     val subs = if (homeSelected) match.homeSubs else match.awaySubs
-    val isUtd = teamName.contains("Manchester United")
+    val isUtd = teamName.contains("Manchester United", ignoreCase = true)
+
+    val allSubEvents = remember(match.id, match.events) {
+        match.events.filter { it.type == "sub" }.sortedBy { it.min }
+    }
+    val teamSubEvents = remember(allSubEvents, teamKey) {
+        allSubEvents.filter { it.team.equals(teamKey, ignoreCase = true) }
+    }
+    val usedSubs = subs.filter { !it.inMin.isNullOrBlank() }
+    val unusedSubs = subs.filter { it.inMin.isNullOrBlank() }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = homeSelected, onClick = { onToggleSide(true) }, label = { Text("${match.home} (${match.homeFormation})", fontSize = 11.sp) }, modifier = Modifier.weight(1f))
-            FilterChip(selected = !homeSelected, onClick = { onToggleSide(false) }, label = { Text("${match.away} (${match.awayFormation})", fontSize = 11.sp) }, modifier = Modifier.weight(1f))
+            FilterChip(
+                selected = homeSelected,
+                onClick = { onToggleSide(true) },
+                label = { Text("${CrestResolver.shortName(match.home)} (${match.homeFormation})", fontSize = 11.sp, maxLines = 1) },
+                modifier = Modifier.weight(1f)
+            )
+            FilterChip(
+                selected = !homeSelected,
+                onClick = { onToggleSide(false) },
+                label = { Text("${CrestResolver.shortName(match.away)} (${match.awayFormation})", fontSize = 11.sp, maxLines = 1) },
+                modifier = Modifier.weight(1f)
+            )
+        }
+
+        // Coach banner for selected team
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            color = UtdColors.Card,
+            border = BorderStroke(1.dp, UtdColors.Border)
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Text("HEAD COACH · $teamName", color = UtdColors.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                    Text(coach.ifBlank { "To be confirmed" }, color = UtdColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold)
+                }
+                Surface(shape = RoundedCornerShape(8.dp), color = UtdColors.CardElevated) {
+                    Text(
+                        formation,
+                        color = UtdColors.Gold,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Black,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                    )
+                }
+            }
         }
 
         BoxWithConstraints(
@@ -656,26 +816,193 @@ private fun LineupsSection(
             }
         }
 
+        // Complete Opening Player List (Starting XI)
         CardBox {
-            Text("$teamName Bench · $formation", fontWeight = FontWeight.Bold, fontSize = 13.sp, color = UtdColors.TextPrimary)
-            Spacer(Modifier.height(6.dp))
-            if (subs.isEmpty()) {
-                Text("Bench list not published in this snapshot.", color = UtdColors.TextMuted, fontSize = 12.sp)
+            Text(
+                "Opening Player List · $teamName (${players.size})",
+                fontWeight = FontWeight.Bold,
+                fontSize = 13.5.sp,
+                color = UtdColors.TextPrimary
+            )
+            Text("Tap any player for full match stats", color = UtdColors.TextMuted, fontSize = 10.5.sp)
+            Spacer(Modifier.height(8.dp))
+            if (players.isEmpty()) {
+                Text("Starting XI not published in this snapshot.", color = UtdColors.TextMuted, fontSize = 12.sp)
             } else {
-                subs.forEach { s ->
+                players.forEach { p ->
+                    val subOutTag = p.tags.firstOrNull { it.contains("↓") }
+                        ?: teamSubEvents.firstOrNull { ev ->
+                            val cleanDetail = ev.detail.replace("OUT", "", ignoreCase = true).trim()
+                            cleanDetail.isNotEmpty() && p.name.contains(cleanDetail.split(" ").last(), ignoreCase = true)
+                        }?.let { "↓${it.min}'" }
+                    val hasGoal = p.tags.any { it.contains("⚽") || it.contains("Goal", ignoreCase = true) } ||
+                        match.events.any { it.type == "goal" && it.team.equals(teamKey, true) && it.player.contains(p.name.split(" ").last(), true) }
+                    val hasRed = p.tags.any { it.contains("🟥") || it.contains("Red", ignoreCase = true) } ||
+                        match.events.any { it.type == "red" && it.team.equals(teamKey, true) && it.player.contains(p.name.split(" ").last(), true) }
+                    val isCaptain = p.tags.any { it.equals("C", ignoreCase = true) || it.equals("(C)", ignoreCase = true) }
+
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { onPlayerClick(teamName, p) }
+                            .padding(vertical = 5.dp, horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(26.dp)
+                                .clip(RoundedCornerShape(7.dp))
+                                .background(if (isUtd) UtdColors.Blue else Color(0xFF334155)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(if (p.num > 0) "${p.num}" else "–", color = Color.White, fontWeight = FontWeight.Black, fontSize = 11.sp)
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        Column(Modifier.weight(1f)) {
+                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(p.name, color = UtdColors.TextPrimary, fontSize = 12.5.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                if (isCaptain) Text("(C)", color = UtdColors.Gold, fontSize = 10.sp, fontWeight = FontWeight.Black)
+                                if (p.potm) Text("★", color = UtdColors.Gold, fontSize = 11.sp, fontWeight = FontWeight.Black)
+                                if (hasGoal) Text("⚽", fontSize = 10.5.sp)
+                                if (hasRed) Text("🟥", fontSize = 10.5.sp)
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(p.pos, color = UtdColors.TextMuted, fontSize = 10.5.sp)
+                                subOutTag?.let {
+                                    Text(it, color = Color(0xFFFCA5A5), fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                                }
+                            }
+                        }
+                        p.rating?.let { r ->
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(7.dp))
+                                    .background(UtdColors.ratingColor(r))
+                                    .padding(horizontal = 7.dp, vertical = 2.dp)
+                            ) {
+                                Text(String.format("%.1f", r), color = Color.White, fontWeight = FontWeight.Black, fontSize = 11.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Dedicated Substitutions Timeline Card (both teams, paired IN ← OUT)
+        if (allSubEvents.isNotEmpty()) {
+            CardBox {
+                Text("Substitutions Timeline (${allSubEvents.size})", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = UtdColors.TextPrimary)
+                Spacer(Modifier.height(8.dp))
+                allSubEvents.forEach { ev ->
+                    val isHomeSub = ev.team.equals("home", ignoreCase = true)
+                    val evTeamLabel = CrestResolver.shortName(if (isHomeSub) match.home else match.away)
+                    val playerIn = ev.player.replace(" IN", "", ignoreCase = true).trim()
+                    val playerOut = ev.detail.replace(" OUT", "", ignoreCase = true).trim()
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 4.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("${s.num}  ${s.name} (${s.pos})", color = UtdColors.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                        Text(
-                            listOfNotNull(s.inMin?.let { "↑$it" }, s.rating?.let { String.format("%.1f", it) }).joinToString(" · ").ifEmpty { s.note },
-                            color = UtdColors.TextMuted,
-                            fontSize = 11.sp
-                        )
+                        Box(
+                            modifier = Modifier
+                                .width(38.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(UtdColors.CardElevated)
+                                .padding(vertical = 2.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text("${ev.min}'", color = UtdColors.Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Surface(
+                            shape = RoundedCornerShape(5.dp),
+                            color = if (isHomeSub) UtdColors.Blue.copy(alpha = 0.45f) else Color(0xFF334155)
+                        ) {
+                            Text(
+                                evTeamLabel,
+                                color = Color.White,
+                                fontSize = 9.5.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp)
+                            )
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("↑ $playerIn", color = Color(0xFF4ADE80), fontSize = 12.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (playerOut.isNotBlank()) {
+                                Text("↓ $playerOut", color = Color(0xFFFCA5A5), fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Complete Bench Card (Used & Unused Substitutes)
+        CardBox {
+            Text("$teamName Bench & Substitutes", fontWeight = FontWeight.Bold, fontSize = 13.5.sp, color = UtdColors.TextPrimary)
+            Spacer(Modifier.height(6.dp))
+            if (subs.isEmpty()) {
+                Text("Bench list not published in this snapshot.", color = UtdColors.TextMuted, fontSize = 12.sp)
+            } else {
+                if (usedSubs.isNotEmpty()) {
+                    Text("USED SUBSTITUTES", color = Color(0xFF4ADE80), fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(vertical = 3.dp))
+                    usedSubs.forEach { s ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    "${if (s.num > 0) "${s.num}  " else ""}${s.name} (${s.pos})",
+                                    color = UtdColors.TextPrimary,
+                                    fontSize = 12.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                if (s.note.isNotBlank()) {
+                                    Text(s.note, color = UtdColors.TextMuted, fontSize = 10.5.sp)
+                                }
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text("↑${s.inMin}", color = Color(0xFF4ADE80), fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+                                s.rating?.let { r ->
+                                    Box(
+                                        modifier = Modifier
+                                            .clip(RoundedCornerShape(6.dp))
+                                            .background(UtdColors.ratingColor(r))
+                                            .padding(horizontal = 6.dp, vertical = 1.dp)
+                                    ) {
+                                        Text(String.format("%.1f", r), color = Color.White, fontSize = 10.5.sp, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (unusedSubs.isNotEmpty()) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("UNUSED BENCH", color = UtdColors.TextMuted, fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(vertical = 3.dp))
+                    unusedSubs.forEach { s ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 3.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                "${if (s.num > 0) "${s.num}  " else ""}${s.name} (${s.pos})",
+                                color = UtdColors.TextMuted,
+                                fontSize = 11.5.sp,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Text(s.note.ifBlank { "Unused" }, color = UtdColors.TextMuted, fontSize = 10.5.sp)
+                        }
                     }
                 }
             }

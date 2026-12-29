@@ -23,6 +23,8 @@ import com.manutd.tracker.data.CrestResolver
 import com.manutd.tracker.data.FixtureItem
 import com.manutd.tracker.data.MatchStateMachine
 import com.manutd.tracker.data.NewsTickerItem
+import com.manutd.tracker.data.TransferWindowManager
+import com.manutd.tracker.data.TransferWindowPhase
 import com.manutd.tracker.data.WidgetDisplayState
 import com.manutd.tracker.data.WidgetMode
 import com.manutd.tracker.data.WidgetPrefs
@@ -162,6 +164,71 @@ object BarcelonaWidgetUpdater {
         views.setOnClickPendingIntent(containerId, newsTabPendingIntent(context, requestCode, top.id))
     }
 
+    private fun bindTransferWindowStrip(
+        context: Context,
+        views: RemoteViews,
+        feed: BarcelonaFeed,
+        settings: WidgetSettings,
+        now: Long,
+        requestCode: Int,
+        includeCountdownColumn: Boolean
+    ) {
+        val twState = TransferWindowManager.resolve(feed.transferWindows, now, settings.transferWindowDemo)
+        if (!settings.showTransferWindow || !twState.showOnWidget) {
+            views.setViewVisibility(R.id.ll_tw_strip, View.GONE)
+            return
+        }
+        views.setViewVisibility(R.id.ll_tw_strip, View.VISIBLE)
+        val (bgRes, badgeColor, valueColor, badgeLabel, midText, rightText) = when (twState.phase) {
+            TransferWindowPhase.OPENS_SOON -> TwUi(
+                R.drawable.tw_amber_bg,
+                Color.parseColor("#FCD34D"),
+                Color.parseColor("#FDE68A"),
+                twState.window.name.uppercase(Locale.ENGLISH),
+                "Opens ${TransferWindowManager.formatIstShort(twState.window.opensAtMillis)}",
+                "OPENS IN ${TransferWindowManager.formatHoursMinutes(twState.remainingMillis)}"
+            )
+            TransferWindowPhase.OPEN -> TwUi(
+                R.drawable.tw_green_bg,
+                Color.parseColor("#6EE7B7"),
+                Color.parseColor("#A7F3D0"),
+                "${twState.window.name.uppercase(Locale.ENGLISH)} · OPEN",
+                "Closes ${TransferWindowManager.formatIstShort(twState.window.closesAtMillis)}",
+                TransferWindowManager.formatDaysOrHours(twState.remainingMillis) + " left"
+            )
+            TransferWindowPhase.ENDING_SOON -> TwUi(
+                R.drawable.tw_red_bg,
+                Color.parseColor("#FCA5A5"),
+                Color.parseColor("#FECACA"),
+                "FINAL 100H",
+                "Closes ${TransferWindowManager.formatIstShort(twState.window.closesAtMillis)}",
+                "ENDING IN ${TransferWindowManager.formatHoursMinutes(twState.remainingMillis)}"
+            )
+            TransferWindowPhase.HIDDEN -> return
+        }
+        views.setInt(R.id.ll_tw_strip, "setBackgroundResource", bgRes)
+        views.setTextViewText(R.id.tv_tw_badge, badgeLabel)
+        views.setTextColor(R.id.tv_tw_badge, badgeColor)
+        if (includeCountdownColumn) {
+            views.setTextViewText(R.id.tv_tw_text, midText)
+            views.setTextViewText(R.id.tv_tw_countdown, rightText)
+            views.setTextColor(R.id.tv_tw_countdown, valueColor)
+        } else {
+            views.setTextViewText(R.id.tv_tw_text, rightText)
+            views.setTextColor(R.id.tv_tw_text, valueColor)
+        }
+        views.setOnClickPendingIntent(R.id.ll_tw_strip, newsTabPendingIntent(context, requestCode, null))
+    }
+
+    private data class TwUi(
+        val bgRes: Int,
+        val badgeColor: Int,
+        val valueColor: Int,
+        val badgeLabel: String,
+        val midText: String,
+        val rightText: String
+    )
+
     private fun bindNewsTicker(
         context: Context,
         views: RemoteViews,
@@ -285,6 +352,7 @@ object BarcelonaWidgetUpdater {
             now = now,
             requestCode = 4000 + appWidgetId
         )
+        bindTransferWindowStrip(context, views, feed, settings, now, 4500 + appWidgetId, includeCountdownColumn = true)
         bindNewsTicker(
             context = context,
             views = views,
@@ -424,6 +492,23 @@ object BarcelonaWidgetUpdater {
         val targetId = state?.fixture?.detailId ?: "mun-sun"
         bindTapIntent(context, views, 2000 + appWidgetId, targetId)
 
+        // Slim bottom strip: Rank + Form | Optional Transfer Window pill | Tier 1 Journalist link -> News tab
+        val twCompact = TransferWindowManager.resolve(feed.transferWindows, now, settings.transferWindowDemo)
+        if (settings.showTransferWindow && twCompact.showOnWidget) {
+            views.setViewVisibility(R.id.tv_compact_tw, View.VISIBLE)
+            val (cBg, cColor, cText) = when (twCompact.phase) {
+                TransferWindowPhase.OPENS_SOON -> Triple(R.drawable.tw_amber_bg, Color.parseColor("#FCD34D"), "OPENS ${TransferWindowManager.formatHoursMinutes(twCompact.remainingMillis)}")
+                TransferWindowPhase.OPEN -> Triple(R.drawable.tw_green_bg, Color.parseColor("#6EE7B7"), "OPEN ${TransferWindowManager.formatDaysOrHours(twCompact.remainingMillis)}")
+                TransferWindowPhase.ENDING_SOON -> Triple(R.drawable.tw_red_bg, Color.parseColor("#FCA5A5"), "END ${TransferWindowManager.formatHoursMinutes(twCompact.remainingMillis)}")
+                TransferWindowPhase.HIDDEN -> Triple(R.drawable.tw_amber_bg, Color.WHITE, "")
+            }
+            views.setInt(R.id.tv_compact_tw, "setBackgroundResource", cBg)
+            views.setTextColor(R.id.tv_compact_tw, cColor)
+            views.setTextViewText(R.id.tv_compact_tw, cText)
+            views.setOnClickPendingIntent(R.id.tv_compact_tw, newsTabPendingIntent(context, 6500 + appWidgetId, null))
+        } else {
+            views.setViewVisibility(R.id.tv_compact_tw, View.GONE)
+        }
         views.setTextViewText(R.id.tv_compact_form, buildColoredFormText("#${feed.leaguePos} · ${feed.leaguePts}pts", feed.leagueForm, light))
         val topNews = pickTopJournalistItem(feed.newsTicker, now)
         if (settings.showNewsTicker && topNews != null) {
@@ -528,6 +613,7 @@ object BarcelonaWidgetUpdater {
             now = now,
             requestCode = 7000 + appWidgetId
         )
+        bindTransferWindowStrip(context, views, feed, settings, now, 7500 + appWidgetId, includeCountdownColumn = false)
 
         views.setImageViewResource(R.id.iv_mini_crest, R.drawable.crest_man_utd)
         views.setTextViewText(R.id.tv_mini_rank, "#${feed.leaguePos} PREMIER LG")

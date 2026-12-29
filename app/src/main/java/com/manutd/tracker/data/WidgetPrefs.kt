@@ -14,6 +14,9 @@ object WidgetPrefs {
     private const val KEY_SHOW_STADIUM = "w_show_stadium"
     private const val KEY_SHOW_NEWS = "w_show_news"
     private const val KEY_TIER1_NOTIFS = "w_tier1_notifs"
+    private const val KEY_SHOW_TW = "w_show_tw"
+    private const val KEY_TIER1_CLOSED_ONLY = "w_tier1_closed_only"
+    private const val KEY_TW_DEMO = "w_tw_demo"
     private const val KEY_LAST_NOTIFIED = "w_last_notified_story_id"
     private const val KEY_DEMO_PHASE = "w_demo_phase"
     private const val KEY_LAST_SYNC = "last_sync_label"
@@ -27,6 +30,8 @@ object WidgetPrefs {
             .getOrDefault(WidgetTint.MINIMAL)
         val demo = runCatching { DemoPhase.valueOf(p.getString(KEY_DEMO_PHASE, DemoPhase.REAL.name)!!) }
             .getOrDefault(DemoPhase.REAL)
+        val twDemo = runCatching { TransferWindowDemo.valueOf(p.getString(KEY_TW_DEMO, TransferWindowDemo.AUTO.name)!!) }
+            .getOrDefault(TransferWindowDemo.AUTO)
         return WidgetSettings(
             opacityPercent = p.getInt(KEY_OPACITY, 46).coerceIn(20, 85),
             tint = tint,
@@ -37,6 +42,9 @@ object WidgetPrefs {
             showStadiumBg = p.getBoolean(KEY_SHOW_STADIUM, true),
             showNewsTicker = p.getBoolean(KEY_SHOW_NEWS, true),
             tier1Notifications = p.getBoolean(KEY_TIER1_NOTIFS, false),
+            showTransferWindow = p.getBoolean(KEY_SHOW_TW, true),
+            tier1OnlyWhenClosed = p.getBoolean(KEY_TIER1_CLOSED_ONLY, true),
+            transferWindowDemo = twDemo,
             demoPhase = demo
         )
     }
@@ -52,6 +60,9 @@ object WidgetPrefs {
             .putBoolean(KEY_SHOW_STADIUM, s.showStadiumBg)
             .putBoolean(KEY_SHOW_NEWS, s.showNewsTicker)
             .putBoolean(KEY_TIER1_NOTIFS, s.tier1Notifications)
+            .putBoolean(KEY_SHOW_TW, s.showTransferWindow)
+            .putBoolean(KEY_TIER1_CLOSED_ONLY, s.tier1OnlyWhenClosed)
+            .putString(KEY_TW_DEMO, s.transferWindowDemo.name)
             .putString(KEY_DEMO_PHASE, s.demoPhase.name)
             .apply()
     }

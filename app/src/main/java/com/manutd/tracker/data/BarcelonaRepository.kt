@@ -204,6 +204,17 @@ object ClubRepository {
             )
         }.filter { it.headline.isNotBlank() && it.url.startsWith("http") }
 
+        val transferWindows = root.optJSONArray("transferWindows").toList { o ->
+            TransferWindowDef(
+                name = o.optString("name", "Transfer Window"),
+                leagueLabel = o.optString("leagueLabel", "Premier League"),
+                opensAtUtc = o.optString("opensAtUtc", ""),
+                closesAtUtc = o.optString("closesAtUtc", ""),
+                tbc = o.optBoolean("tbc", false)
+            )
+        }.filter { it.opensAtUtc.isNotBlank() && it.closesAtUtc.isNotBlank() }
+            .ifEmpty { TransferWindowManager.DEFAULT_WINDOWS }
+
         return BarcelonaFeed(
             version = root.optString("version", "2026-12-29"),
             season = root.optString("season", "2026–27"),
@@ -226,6 +237,7 @@ object ClubRepository {
             cup2ExitedAtUtc = if (root.isNull("cup2ExitedAtUtc")) null else root.optString("cup2ExitedAtUtc").ifBlank { null },
             newsUpdatedAtUtc = root.optString("newsUpdatedAtUtc", ""),
             newsTicker = newsTicker,
+            transferWindows = transferWindows,
             broadcastIndia = broadcast,
             availability = availability,
             matches = matches,

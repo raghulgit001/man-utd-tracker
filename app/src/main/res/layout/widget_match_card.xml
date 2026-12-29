@@ -352,6 +352,54 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- Transfer Window Countdown Strip (auto-hidden when closed & >100h away) -->
+        <LinearLayout
+            android:id="@+id/ll_tw_strip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2.5dp"
+            android:background="@drawable/tw_amber_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="7dp"
+            android:paddingTop="2dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="2dp"
+            android:visibility="gone">
+            <TextView
+                android:id="@+id/tv_tw_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="WINTER WINDOW"
+                android:textColor="#FCD34D"
+                android:textSize="7sp"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tv_tw_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Closes Tue 02 Feb · 4:30 AM IST"
+                android:textColor="#E2E8F0"
+                android:textSize="7sp" />
+            <TextView
+                android:id="@+id/tv_tw_countdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:maxLines="1"
+                android:text="OPENS IN 88h 08m"
+                android:textColor="#FDE047"
+                android:textSize="7.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
         <!-- BOTTOM STRIP 1: Top Journalist Tier 1 Line -> Opens News Tab directly -->
         <LinearLayout
             android:id="@+id/ll_tier1_news"

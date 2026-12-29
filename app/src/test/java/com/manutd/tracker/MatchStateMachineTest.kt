@@ -129,4 +129,31 @@ class MatchStateMachineTest {
         assertTrue(!freshT2.isFreshBreaking(now))
         assertEquals("TIER 1 · ORNSTEIN", freshT1.badgeLabel)
     }
+
+    @Test
+    fun transferWindowTransitionsCleanly() {
+        val ws = com.manutd.tracker.data.TransferWindowManager.DEFAULT_WINDOWS
+        val openMs = ws[0].opensAtMillis
+        val closeMs = ws[0].closesAtMillis
+
+        val hidden = com.manutd.tracker.data.TransferWindowManager.resolve(ws, openMs - 150L * 3_600_000L)
+        assertEquals(com.manutd.tracker.data.TransferWindowPhase.HIDDEN, hidden.phase)
+        assertTrue(!hidden.showOnWidget)
+
+        val soon = com.manutd.tracker.data.TransferWindowManager.resolve(ws, openMs - 65L * 3_600_000L)
+        assertEquals(com.manutd.tracker.data.TransferWindowPhase.OPENS_SOON, soon.phase)
+        assertTrue(soon.showOnWidget && !soon.isOpen)
+
+        val open = com.manutd.tracker.data.TransferWindowManager.resolve(ws, openMs + 10L * 24L * 3_600_000L)
+        assertEquals(com.manutd.tracker.data.TransferWindowPhase.OPEN, open.phase)
+        assertTrue(open.isOpen)
+
+        val ending = com.manutd.tracker.data.TransferWindowManager.resolve(ws, closeMs - 99L * 3_600_000L)
+        assertEquals(com.manutd.tracker.data.TransferWindowPhase.ENDING_SOON, ending.phase)
+        assertTrue(ending.isOpen && ending.showOnWidget)
+
+        val after = com.manutd.tracker.data.TransferWindowManager.resolve(ws, closeMs + 2L * 3_600_000L)
+        assertEquals(com.manutd.tracker.data.TransferWindowPhase.HIDDEN, after.phase)
+        assertEquals("Summer 2027", after.window.name)
+    }
 }

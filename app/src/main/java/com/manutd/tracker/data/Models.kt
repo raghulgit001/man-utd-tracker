@@ -22,6 +22,7 @@ data class BarcelonaFeed(
     val cup2ExitedAtUtc: String? = null,
     val newsUpdatedAtUtc: String = "",
     val newsTicker: List<NewsTickerItem> = emptyList(),
+    val transferWindows: List<TransferWindowDef> = TransferWindowManager.DEFAULT_WINDOWS,
     val broadcastIndia: Map<String, String>,
     val availability: List<AvailabilityNote>,
     val matches: Map<String, MatchDetail>,
@@ -258,6 +259,9 @@ data class WidgetSettings(
     val showStadiumBg: Boolean = true,
     val showNewsTicker: Boolean = true,
     val tier1Notifications: Boolean = false,
+    val showTransferWindow: Boolean = true,
+    val tier1OnlyWhenClosed: Boolean = true,
+    val transferWindowDemo: TransferWindowDemo = TransferWindowDemo.AUTO,
     val demoPhase: DemoPhase = DemoPhase.REAL
 )
 

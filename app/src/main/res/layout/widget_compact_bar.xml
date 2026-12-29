@@ -152,6 +152,23 @@
                 android:textStyle="bold" />
 
             <TextView
+                android:id="@+id/tv_compact_tw"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/tw_amber_bg"
+                android:maxLines="1"
+                android:paddingLeft="5dp"
+                android:paddingTop="0.5dp"
+                android:paddingRight="5dp"
+                android:paddingBottom="0.5dp"
+                android:text="OPENS 88h"
+                android:textColor="#FCD34D"
+                android:textSize="6.5sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
                 android:id="@+id/tv_compact_news"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

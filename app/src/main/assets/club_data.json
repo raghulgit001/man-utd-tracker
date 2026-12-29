@@ -4867,5 +4867,21 @@
   "newsUpdatedAtUtc": "2026-12-29T06:13:38Z",
   "uclExitedAtUtc": null,
   "cup1ExitedAtUtc": null,
-  "cup2ExitedAtUtc": "2026-09-16T20:58:00Z"
+  "cup2ExitedAtUtc": "2026-09-16T20:58:00Z",
+  "transferWindows": [
+    {
+      "name": "Winter 2027",
+      "leagueLabel": "Premier League",
+      "opensAtUtc": "2027-01-01T00:00:00Z",
+      "closesAtUtc": "2027-02-01T23:00:00Z",
+      "tbc": false
+    },
+    {
+      "name": "Summer 2027",
+      "leagueLabel": "Premier League",
+      "opensAtUtc": "2027-06-14T23:00:00Z",
+      "closesAtUtc": "2027-09-01T22:00:00Z",
+      "tbc": true
+    }
+  ]
 }

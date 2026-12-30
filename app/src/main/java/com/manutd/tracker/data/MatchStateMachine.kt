@@ -143,32 +143,33 @@ object MatchStateMachine {
             }
         }
 
+        // Priority 1: Always surface an actively LIVE match ahead of any earlier 24h RESULT_HOLD
+        sorted.firstOrNull { it.status.uppercase(Locale.ENGLISH) in LIVE_CODES }?.let { f ->
+            val status = f.status.uppercase(Locale.ENGLISH)
+            val clk = f.liveClock?.takeIf { it.isNotBlank() }
+            val parsedMin = when {
+                status == "HT" -> 45
+                status == "ET" -> clk?.let { LiveMatchClient.parseClockMinute(it).coerceIn(90, 120) } ?: 105
+                status == "PEN" -> 120
+                clk != null -> LiveMatchClient.parseClockMinute(clk).coerceIn(1, 120)
+                else -> null
+            }
+            val label = when {
+                status == "HT" && clk != null -> "● HT · $clk"
+                status == "HT" -> "● HT"
+                status == "ET" && clk != null -> "● ET · $clk"
+                status == "ET" -> "● ET"
+                status == "PEN" -> "● PEN"
+                clk != null -> "● LIVE $clk"
+                else -> "● LIVE"
+            }
+            return WidgetDisplayState(WidgetMode.LIVE, f, nowMillis + 60_000L, parsedMin, label, liveClock = clk)
+        }
+
         for (f in sorted) {
             val status = f.status.uppercase(Locale.ENGLISH)
             val actualFinish = f.finishedAtMillis ?: (f.kickoffMillis + DEFAULT_MATCH_DURATION_MS)
             val holdEnd = actualFinish + HOLD_AFTER_FT_MS
-
-            // Explicit live override from ESPN feed (tracks exact stoppage time & HT whistle!)
-            if (status in LIVE_CODES) {
-                val clk = f.liveClock?.takeIf { it.isNotBlank() }
-                val parsedMin = when {
-                    status == "HT" -> 45
-                    status == "ET" -> clk?.let { LiveMatchClient.parseClockMinute(it).coerceIn(90, 120) } ?: 105
-                    status == "PEN" -> 120
-                    clk != null -> LiveMatchClient.parseClockMinute(clk).coerceIn(1, 120)
-                    else -> null
-                }
-                val label = when {
-                    status == "HT" && clk != null -> "● HT · $clk"
-                    status == "HT" -> "● HT"
-                    status == "ET" && clk != null -> "● ET · $clk"
-                    status == "ET" -> "● ET"
-                    status == "PEN" -> "● PEN"
-                    clk != null -> "● LIVE $clk"
-                    else -> "● LIVE"
-                }
-                return WidgetDisplayState(WidgetMode.LIVE, f, nowMillis + 60_000L, parsedMin, label, liveClock = clk)
-            }
 
             // Explicit finished override with actual finishedAt anchor
             if (status in FINISHED_CODES) {

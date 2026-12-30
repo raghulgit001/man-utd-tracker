@@ -50,7 +50,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import com.manutd.tracker.data.ClubRepository
+import com.manutd.tracker.data.LiveMatchClient
 import com.manutd.tracker.data.MatchStateMachine
 import com.manutd.tracker.data.NewsSyncWorker
 import com.manutd.tracker.data.WidgetPrefs
@@ -151,9 +153,20 @@ private fun ManUtdApp(
     onToggleSpoilers: (Boolean) -> Unit,
     onReloadFeed: () -> com.manutd.tracker.data.BarcelonaFeed
 ) {
+    val context = LocalContext.current
     var feed by remember { mutableStateOf(initialFeed) }
     var activeTab by remember { mutableIntStateOf(0) } // 0 Match, 1 Fixtures, 2 Tables, 3 News, 4 Widgets
-    var selectedMatchId by remember { mutableStateOf("mun-sun") }
+    var selectedMatchId by remember {
+        mutableStateOf(
+            MatchStateMachine.resolveActiveMatchId(
+                initialFeed.fixtures,
+                System.currentTimeMillis(),
+                initialFeed.matches.keys,
+                initialFeed.matches.keys.firstOrNull() ?: "mun-sun"
+            )
+        )
+    }
+    var userManuallyPickedMatch by remember { mutableStateOf(false) }
     var highlightedNewsId by remember { mutableStateOf<String?>(null) }
     var spoilersHidden by remember { mutableStateOf(initialSpoilersHidden) }
     var nowMillis by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -165,10 +178,40 @@ private fun ManUtdApp(
         }
     }
 
+    LaunchedEffect(Unit) {
+        var firstPass = true
+        while (true) {
+            val now = System.currentTimeMillis()
+            val overlay = LiveMatchClient.loadCachedOverlay(context)
+            if (firstPass || LiveMatchClient.isInActiveWindow(feed.fixtures, overlay, now)) {
+                val res = LiveMatchClient.refreshFromEspn(
+                    context,
+                    minIntervalMs = if (firstPass) 0L else 25_000L
+                )
+                if (res.isSuccess) {
+                    val refreshed = onReloadFeed()
+                    feed = refreshed
+                    if (!userManuallyPickedMatch && deepLinkMatchId.isNullOrBlank()) {
+                        selectedMatchId = MatchStateMachine.resolveActiveMatchId(
+                            refreshed.fixtures,
+                            System.currentTimeMillis(),
+                            refreshed.matches.keys,
+                            selectedMatchId
+                        )
+                    }
+                    runCatching { BarcelonaWidgetUpdater.updateAll(context) }
+                }
+                firstPass = false
+            }
+            delay(30_000L)
+        }
+    }
+
     LaunchedEffect(deepLinkMatchId) {
         if (!deepLinkMatchId.isNullOrBlank()) {
             if (feed.matches.containsKey(deepLinkMatchId)) {
                 selectedMatchId = deepLinkMatchId
+                userManuallyPickedMatch = true
             }
             activeTab = 0
             onDeepLinkConsumed()
@@ -304,14 +347,20 @@ private fun ManUtdApp(
                     nowMillis = nowMillis,
                     selectedMatchId = selectedMatchId,
                     spoilersHidden = spoilersHidden,
-                    onSelectMatch = { id -> selectedMatchId = id },
+                    onSelectMatch = { id ->
+                        selectedMatchId = id
+                        userManuallyPickedMatch = true
+                    },
                     onOpenFixtures = { activeTab = 1 }
                 )
                 1 -> FixturesScreen(
                     feed = feed,
                     spoilersHidden = spoilersHidden,
                     onOpenMatch = { id ->
-                        if (feed.matches.containsKey(id)) selectedMatchId = id
+                        if (feed.matches.containsKey(id)) {
+                            selectedMatchId = id
+                            userManuallyPickedMatch = true
+                        }
                         activeTab = 0
                     }
                 )

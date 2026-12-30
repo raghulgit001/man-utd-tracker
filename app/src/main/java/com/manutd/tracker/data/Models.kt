@@ -123,7 +123,9 @@ data class FixtureItem(
     val scorers: String?,
     val kickoffMillis: Long,
     val finishedAtMillis: Long?,
-    val detailId: String?
+    val detailId: String?,
+    val liveClock: String? = null,
+    val statusDetail: String? = null
 ) {
     val clubOutcome: String?
         get() {
@@ -175,12 +177,16 @@ data class MatchDetail(
     val homeSubs: List<BenchPlayer>,
     val awaySubs: List<BenchPlayer>,
     val h2h: H2HInfo,
-    val shots: List<ShotPoint>
+    val shots: List<ShotPoint>,
+    val liveClock: String? = null,
+    val statusDetail: String? = null,
+    val lastLiveSyncMillis: Long? = null,
+    val kickoffMillis: Long = 0L
 )
 
 data class PotmInfo(val num: Int, val name: String, val team: String, val rating: Double, val note: String)
-data class MatchEvent(val min: Int, val type: String, val team: String, val player: String, val detail: String, val score: String?)
-data class CommentaryLine(val min: Int, val cat: String, val text: String)
+data class MatchEvent(val min: Int, val type: String, val team: String, val player: String, val detail: String, val score: String?, val clockLabel: String? = null)
+data class CommentaryLine(val min: Int, val cat: String, val text: String, val clockLabel: String? = null)
 data class StatGroup(val group: String, val items: List<StatRow>)
 data class StatRow(val label: String, val h: Double, val a: Double, val fmt: String, val inv: Boolean)
 
@@ -271,5 +277,6 @@ data class WidgetDisplayState(
     val nextTransitionMillis: Long,
     val liveMinute: Int? = null,
     val statusText: String = "NEXT",
-    val isDemo: Boolean = false
+    val isDemo: Boolean = false,
+    val liveClock: String? = null
 )

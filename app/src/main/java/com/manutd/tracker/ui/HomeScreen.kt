@@ -82,7 +82,7 @@ fun HomeScreen(
     var pollPick by remember(selectedMatchId) { mutableStateOf(WidgetPrefs.getPollPick(context, selectedMatchId)) }
 
     val match = feed.matches[selectedMatchId] ?: feed.matches["mun-sun"] ?: feed.matches.values.first()
-    val spoiled = spoilersHidden && match.status == "FT" && match.id !in revealedIds
+    val spoiled = spoilersHidden && match.status.uppercase() in MatchStateMachine.FINISHED_CODES && match.id !in revealedIds
     val nextFixture = feed.fixtures.firstOrNull { it.status == "NS" }
     val broadcast = feed.broadcastIndia[match.comp] ?: "Check India broadcaster"
 
@@ -132,12 +132,29 @@ fun HomeScreen(
 
         // Quick Match Switcher (Man Utd fixtures only)
         item {
-            val switcher = listOf(
+            val baseSwitcher = listOf(
                 "mun-sun" to "NEXT · Sunderland",
                 "mun-nfo" to "MUN 2–0 NFO",
                 "ars-mun" to "ARS 3–2 MUN",
                 "mun-rbl" to "UCL · MUN 1–1 RBL"
-            ).filter { feed.matches.containsKey(it.first) }
+            ).filter { feed.matches.containsKey(it.first) }.map { (id, label) ->
+                val dm = feed.matches[id]
+                val st = dm?.status?.uppercase() ?: ""
+                when {
+                    st in MatchStateMachine.LIVE_CODES -> id to "● ${dm?.liveClock ?: st} · ${CrestResolver.compactName(dm?.home ?: "")} ${dm?.scoreH ?: 0}–${dm?.scoreA ?: 0} ${CrestResolver.compactName(dm?.away ?: "")}"
+                    st in MatchStateMachine.FINISHED_CODES && dm?.scoreH != null && dm.scoreA != null -> id to "${CrestResolver.compactName(dm.home)} ${dm.scoreH}–${dm.scoreA} ${CrestResolver.compactName(dm.away)}"
+                    else -> id to label
+                }
+            }.toMutableList()
+            if (baseSwitcher.none { it.first == selectedMatchId }) {
+                val activeLabel = if (match.status in MatchStateMachine.LIVE_CODES) {
+                    "● LIVE · ${CrestResolver.compactName(match.home)} ${match.scoreH ?: 0}–${match.scoreA ?: 0} ${CrestResolver.compactName(match.away)}"
+                } else {
+                    "${CrestResolver.compactName(match.home)} vs ${CrestResolver.compactName(match.away)}"
+                }
+                baseSwitcher.add(0, selectedMatchId to activeLabel)
+            }
+            val switcher = baseSwitcher.toList()
 
             Row(
                 modifier = Modifier.horizontalScroll(rememberScrollState()),
@@ -145,21 +162,22 @@ fun HomeScreen(
             ) {
                 switcher.forEach { (id, label) ->
                     val active = id == selectedMatchId
+                    val isChipLive = feed.matches[id]?.status?.uppercase() in MatchStateMachine.LIVE_CODES
                     FilterChip(
                         selected = active,
                         onClick = { onSelectMatch(id) },
                         label = {
                             Text(
-                                if (spoilersHidden && id != "mun-sun" && id !in revealedIds) label.replace(Regex("\\d–\\d"), "?–?") else label,
+                                if (spoilersHidden && !isChipLive && feed.matches[id]?.status?.uppercase() in MatchStateMachine.FINISHED_CODES && id !in revealedIds) label.replace(Regex("\\d–\\d"), "?–?") else label,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold
                             )
                         },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = UtdColors.BlueBright,
+                            selectedContainerColor = if (isChipLive) Color(0xFFB91C1C) else UtdColors.BlueBright,
                             selectedLabelColor = Color.White,
                             containerColor = UtdColors.Card,
-                            labelColor = UtdColors.TextMuted
+                            labelColor = if (isChipLive) Color(0xFFFCA5A5) else UtdColors.TextMuted
                         )
                     )
                 }
@@ -168,7 +186,37 @@ fun HomeScreen(
 
         // Scoreboard Hero Glass Card
         item {
-            val matchOutcomeColor = if (match.status == "FT" && match.scoreH != null && match.scoreA != null) {
+            val statusUpper = match.status.uppercase()
+            val isFinished = statusUpper in MatchStateMachine.FINISHED_CODES
+            val isExplicitLive = statusUpper in MatchStateMachine.LIVE_CODES
+            val koMsForMatch = remember(match.id, feed.fixtures) {
+                feed.fixtures.firstOrNull { it.id == match.id || it.detailId == match.id }?.kickoffMillis
+                    ?: match.kickoffMillis.takeIf { it > 0L }
+                    ?: nextFixture?.kickoffMillis
+                    ?: MatchStateMachine.parseUtcIso("2026-12-30T19:30:00Z")!!
+            }
+            val isPreMatchFuture = (statusUpper == "NS" || statusUpper == "UPCOMING") && nowMillis < koMsForMatch
+            val isPastKickoffUnsynced = (statusUpper == "NS" || statusUpper == "UPCOMING") && nowMillis >= koMsForMatch
+            val showLiveScore = isExplicitLive
+            val clkLabel = match.liveClock?.takeIf { it.isNotBlank() }
+
+            val pillText = when {
+                isFinished -> when (statusUpper) {
+                    "AET" -> "FULL TIME (AET)"
+                    "PEN_FT" -> "FULL TIME (PEN)"
+                    else -> "FULL TIME"
+                }
+                statusUpper == "HT" -> if (clkLabel != null) "● HALFTIME · $clkLabel" else "● HALFTIME"
+                statusUpper == "1H" -> if (clkLabel != null) "● 1ST HALF · $clkLabel" else "● 1ST HALF"
+                statusUpper == "2H" -> if (clkLabel != null) "● 2ND HALF · $clkLabel" else "● 2ND HALF"
+                statusUpper == "ET" -> if (clkLabel != null) "● EXTRA TIME · $clkLabel" else "● EXTRA TIME"
+                statusUpper == "PEN" -> "● PENALTIES"
+                isExplicitLive -> if (clkLabel != null) "● LIVE · $clkLabel" else "● LIVE"
+                isPastKickoffUnsynced -> "● LIVE · SYNCING"
+                else -> "UPCOMING"
+            }
+
+            val matchOutcomeColor = if (isFinished && match.scoreH != null && match.scoreA != null) {
                 val isHome = match.home.contains("Manchester United", ignoreCase = true)
                 val our = if (isHome) match.scoreH else match.scoreA
                 val opp = if (isHome) match.scoreA else match.scoreH
@@ -179,6 +227,12 @@ fun HomeScreen(
                 }
             } else UtdColors.Gold
 
+            val pillColor = when {
+                isFinished -> if (spoiled) UtdColors.Gold else matchOutcomeColor
+                isExplicitLive || isPastKickoffUnsynced -> Color(0xFFFCA5A5)
+                else -> UtdColors.Gold
+            }
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -188,7 +242,7 @@ fun HomeScreen(
                             listOf(Color(0xFF3B0D14), Color(0xFF1D1117), Color(0xFF140D11))
                         )
                     )
-                    .border(1.dp, Color(0x38FFFFFF), RoundedCornerShape(22.dp))
+                    .border(1.dp, if (isExplicitLive) Color(0x88EF4444) else Color(0x38FFFFFF), RoundedCornerShape(22.dp))
                     .padding(16.dp)
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
@@ -203,10 +257,13 @@ fun HomeScreen(
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold
                         )
-                        Surface(shape = RoundedCornerShape(50), color = Color(0x28FFFFFF)) {
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = if (isExplicitLive || isPastKickoffUnsynced) Color(0x44EF4444) else Color(0x28FFFFFF)
+                        ) {
                             Text(
-                                if (match.status == "FT") "FULL TIME" else "UPCOMING",
-                                color = if (match.status == "FT") (if (spoiled) UtdColors.Gold else matchOutcomeColor) else UtdColors.Gold,
+                                pillText,
+                                color = pillColor,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 3.dp)
@@ -224,8 +281,7 @@ fun HomeScreen(
                         TeamCrestBlock(match.home, Modifier.weight(1f))
 
                         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(horizontal = 6.dp)) {
-                            if (match.status == "NS" || match.status == "UPCOMING") {
-                                val koMs = nextFixture?.kickoffMillis ?: MatchStateMachine.parseUtcIso("2026-12-30T19:30:00Z")!!
+                            if (isPreMatchFuture) {
                                 Text(
                                     "KICKOFF IN",
                                     color = UtdColors.TextMuted,
@@ -234,7 +290,7 @@ fun HomeScreen(
                                     letterSpacing = 1.sp
                                 )
                                 Text(
-                                    MatchStateMachine.formatCountdownWithSeconds(koMs - nowMillis),
+                                    MatchStateMachine.formatCountdownWithSeconds(koMsForMatch - nowMillis),
                                     color = Color.White,
                                     fontSize = 20.sp,
                                     fontWeight = FontWeight.Black,
@@ -245,6 +301,19 @@ fun HomeScreen(
                                     color = UtdColors.Gold,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold
+                                )
+                            } else if (isPastKickoffUnsynced) {
+                                Text(
+                                    "LIVE",
+                                    color = Color(0xFFFCA5A5),
+                                    fontSize = 26.sp,
+                                    fontWeight = FontWeight.Black,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                                Text(
+                                    "Fetching live feed…",
+                                    color = UtdColors.TextMuted,
+                                    fontSize = 11.sp
                                 )
                             } else if (spoiled) {
                                 Text("? – ?", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Black)
@@ -258,14 +327,28 @@ fun HomeScreen(
                                 }
                             } else {
                                 Text(
-                                    "${match.scoreH} – ${match.scoreA}",
+                                    "${match.scoreH ?: 0} – ${match.scoreA ?: 0}",
                                     color = Color.White,
                                     fontSize = 34.sp,
                                     fontWeight = FontWeight.Black,
                                     fontFamily = FontFamily.Monospace
                                 )
-                                match.ht?.let {
-                                    Text("HT $it · ${match.timeIST}", color = UtdColors.TextMuted, fontSize = 11.sp)
+                                when {
+                                    showLiveScore -> {
+                                        val syncedAgo = match.lastLiveSyncMillis?.let {
+                                            val secs = ((nowMillis - it) / 1000L).coerceAtLeast(0L)
+                                            if (secs < 60L) "Updated ${secs}s ago" else "Updated ${secs / 60L}m ago"
+                                        } ?: "Live via ESPN"
+                                        Text(
+                                            listOfNotNull(match.ht?.let { "HT $it" }, syncedAgo).joinToString(" · "),
+                                            color = Color(0xFFFCA5A5),
+                                            fontSize = 10.5.sp,
+                                            fontWeight = FontWeight.SemiBold
+                                        )
+                                    }
+                                    match.ht != null -> {
+                                        Text("HT ${match.ht} · ${match.timeIST}", color = UtdColors.TextMuted, fontSize = 11.sp)
+                                    }
                                 }
                             }
                         }
@@ -279,7 +362,7 @@ fun HomeScreen(
                             .filter { it.type == "goal" || it.type == "red" }
                             .sortedBy { it.min }
                     }
-                    if (match.status == "FT" && !spoiled && heroEvents.isNotEmpty()) {
+                    if ((isFinished || isExplicitLive) && !spoiled && heroEvents.isNotEmpty()) {
                         Spacer(Modifier.height(10.dp))
                         Box(
                             modifier = Modifier
@@ -296,6 +379,7 @@ fun HomeScreen(
                                 val isHomeEv = e.team.equals("home", ignoreCase = true)
                                 val icon = if (e.type == "red") "🟥" else "⚽"
                                 val cleanName = e.player.replace(" (C)", "").trim()
+                                val evClk = e.clockLabel ?: "${e.min}'"
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     verticalAlignment = Alignment.CenterVertically
@@ -306,7 +390,7 @@ fun HomeScreen(
                                     ) {
                                         if (isHomeEv) {
                                             Text(
-                                                text = "$icon $cleanName ${e.min}'",
+                                                text = "$icon $cleanName $evClk",
                                                 color = if (e.type == "red") Color(0xFFFCA5A5) else Color(0xFFF1F5F9),
                                                 fontSize = 11.sp,
                                                 fontWeight = FontWeight.SemiBold,
@@ -329,7 +413,7 @@ fun HomeScreen(
                                     ) {
                                         if (!isHomeEv) {
                                             Text(
-                                                text = "${e.min}' $cleanName $icon",
+                                                text = "$evClk $cleanName $icon",
                                                 color = if (e.type == "red") Color(0xFFFCA5A5) else Color(0xFFF1F5F9),
                                                 fontSize = 11.sp,
                                                 fontWeight = FontWeight.SemiBold,
@@ -354,7 +438,7 @@ fun HomeScreen(
                         maxLines = 2
                     )
 
-                    if (match.status == "NS" || match.status == "UPCOMING") {
+                    if (isPreMatchFuture) {
                         Spacer(Modifier.height(12.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             listOf("H" to match.home, "D" to "Draw", "A" to match.away).forEach { (k, label) ->
@@ -633,13 +717,13 @@ private fun OverviewSection(match: MatchDetail, onOpenFixtures: () -> Unit) {
                     ) {
                         Box(
                             modifier = Modifier
-                                .width(38.dp)
+                                .width(50.dp)
                                 .clip(RoundedCornerShape(6.dp))
                                 .background(UtdColors.CardElevated)
-                                .padding(vertical = 2.dp),
+                                .padding(vertical = 2.dp, horizontal = 2.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text("${e.min}'", color = UtdColors.Gold, fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace)
+                            Text(e.clockLabel ?: "${e.min}'", color = UtdColors.Gold, fontSize = 10.5.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace, maxLines = 1)
                         }
                         Spacer(Modifier.width(10.dp))
                         Column(Modifier.weight(1f)) {
@@ -1029,12 +1113,13 @@ private fun CommentarySection(match: MatchDetail, filter: String, onFilter: (Str
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    if (c.min < 0) "PRE" else "${c.min}'",
+                    c.clockLabel ?: if (c.min < 0) "PRE" else "${c.min}'",
                     color = UtdColors.BlueBright,
                     fontWeight = FontWeight.Black,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 12.sp,
-                    modifier = Modifier.width(34.dp)
+                    fontSize = 11.sp,
+                    maxLines = 1,
+                    modifier = Modifier.width(48.dp)
                 )
                 Text(c.text, color = UtdColors.TextPrimary, fontSize = 12.5.sp, lineHeight = 17.sp)
             }

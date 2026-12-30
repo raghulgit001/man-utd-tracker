@@ -9,9 +9,24 @@ object MatchStateMachine {
     const val DEFAULT_MATCH_DURATION_MS = 2L * 60L * 60L * 1000L
     const val HOLD_AFTER_FT_MS = 24L * 60L * 60L * 1000L
 
-    private val LIVE_CODES = setOf("1H", "HT", "2H", "ET", "PEN", "LIVE")
-    private val FINISHED_CODES = setOf("FT", "AET", "PEN_FT")
-    private val SKIP_CODES = setOf("POSTP", "CANC", "ABD")
+    val LIVE_CODES = setOf("1H", "HT", "2H", "ET", "PEN", "LIVE")
+    val FINISHED_CODES = setOf("FT", "AET", "PEN_FT")
+    val SKIP_CODES = setOf("POSTP", "CANC", "ABD")
+
+    fun resolveActiveMatchId(
+        fixtures: List<FixtureItem>,
+        nowMillis: Long,
+        availableMatchIds: Set<String>,
+        fallbackId: String
+    ): String {
+        val state = resolveWidgetState(fixtures, nowMillis, DemoPhase.REAL) ?: return fallbackId
+        val f = state.fixture
+        return when {
+            availableMatchIds.contains(f.id) -> f.id
+            f.detailId != null && availableMatchIds.contains(f.detailId) -> f.detailId
+            else -> fallbackId
+        }
+    }
 
     fun parseUtcIso(iso: String?): Long? {
         if (iso.isNullOrBlank()) return null
@@ -71,9 +86,10 @@ object MatchStateMachine {
     /**
      * Resolves the active widget display state:
      * 1. Supports DemoPhase overrides from the in-app Widget Lab.
-     * 2. Uses explicit match status codes (1H/HT/2H/ET/PEN, FT/AET, POSTP/CANC).
-     * 3. Anchors the 24-hour post-match result hold to ACTUAL finishedAtMillis when known,
-     *    so FA Cup / UCL extra time & penalties never cut the hold short.
+     * 2. Uses explicit match status codes (1H/HT/2H/ET/PEN, FT/AET/PEN_FT, POSTP/CANC)
+     *    and exact referee clock strings from ESPN (e.g. "45'+3'", "46'", "90'+7'").
+     * 3. Never fabricates minutes across halftime when offline — shows honest "● LIVE · SYNC".
+     * 4. Anchors the 24-hour post-match result hold to ACTUAL finishedAtMillis when known.
      */
     fun resolveWidgetState(
         fixtures: List<FixtureItem>,
@@ -88,7 +104,7 @@ object MatchStateMachine {
         if (demoPhase != DemoPhase.REAL) {
             val sampleNext = sorted.firstOrNull { it.status == "NS" } ?: sorted.first()
             val sampleNextAfter = sorted.firstOrNull { it.status == "NS" && it.id != sampleNext.id } ?: sampleNext
-            val sampleCompleted = sorted.lastOrNull { it.status == "FT" && it.hs != null } ?: sampleNext
+            val sampleCompleted = sorted.lastOrNull { it.status in FINISHED_CODES && it.hs != null } ?: sampleNext
             return when (demoPhase) {
                 DemoPhase.PRE -> WidgetDisplayState(
                     mode = WidgetMode.COUNTDOWN,
@@ -99,11 +115,12 @@ object MatchStateMachine {
                 )
                 DemoPhase.LIVE -> WidgetDisplayState(
                     mode = WidgetMode.LIVE,
-                    fixture = sampleCompleted.copy(hs = 2, `as` = 1, status = "2H"),
+                    fixture = sampleCompleted.copy(hs = 2, `as` = 1, status = "2H", liveClock = "78'"),
                     nextTransitionMillis = nowMillis + 15 * 60_000L,
                     liveMinute = 78,
                     statusText = "● LIVE 78'",
-                    isDemo = true
+                    isDemo = true,
+                    liveClock = "78'"
                 )
                 DemoPhase.HOLD -> {
                     val outcome = sampleCompleted.clubOutcome ?: "WIN"
@@ -131,45 +148,58 @@ object MatchStateMachine {
             val actualFinish = f.finishedAtMillis ?: (f.kickoffMillis + DEFAULT_MATCH_DURATION_MS)
             val holdEnd = actualFinish + HOLD_AFTER_FT_MS
 
-            // Explicit live override from API feed (covers ET/PEN cleanly!)
+            // Explicit live override from ESPN feed (tracks exact stoppage time & HT whistle!)
             if (status in LIVE_CODES) {
-                val estMin = when (status) {
-                    "HT" -> 45
-                    "ET" -> 105
-                    "PEN" -> 120
-                    else -> ((nowMillis - f.kickoffMillis) / 60_000L).toInt().coerceIn(1, 90)
+                val clk = f.liveClock?.takeIf { it.isNotBlank() }
+                val parsedMin = when {
+                    status == "HT" -> 45
+                    status == "ET" -> clk?.let { LiveMatchClient.parseClockMinute(it).coerceIn(90, 120) } ?: 105
+                    status == "PEN" -> 120
+                    clk != null -> LiveMatchClient.parseClockMinute(clk).coerceIn(1, 120)
+                    else -> null
                 }
-                val label = when (status) {
-                    "HT" -> "● HT"
-                    "ET" -> "● ET"
-                    "PEN" -> "● PEN"
-                    else -> "● LIVE $estMin'"
+                val label = when {
+                    status == "HT" && clk != null -> "● HT · $clk"
+                    status == "HT" -> "● HT"
+                    status == "ET" && clk != null -> "● ET · $clk"
+                    status == "ET" -> "● ET"
+                    status == "PEN" -> "● PEN"
+                    clk != null -> "● LIVE $clk"
+                    else -> "● LIVE"
                 }
-                return WidgetDisplayState(WidgetMode.LIVE, f, actualFinish, estMin, label)
+                return WidgetDisplayState(WidgetMode.LIVE, f, nowMillis + 60_000L, parsedMin, label, liveClock = clk)
             }
 
             // Explicit finished override with actual finishedAt anchor
             if (status in FINISHED_CODES) {
                 if (nowMillis < holdEnd) {
                     val out = f.clubOutcome ?: "FT"
-                    val label = if (status == "AET") "AET · $out" else "FT · $out"
+                    val label = when (status) {
+                        "AET" -> "AET · $out"
+                        "PEN_FT" -> "PEN · $out"
+                        else -> "FT · $out"
+                    }
                     return WidgetDisplayState(WidgetMode.RESULT_HOLD, f, holdEnd, statusText = label)
                 }
                 continue
             }
 
-            // Scheduled (NS) fallback based on wall clock
+            // Scheduled (NS) fallback when offline or before first live sync
+            val hasScore = f.hs != null && f.`as` != null
             when {
                 nowMillis < f.kickoffMillis -> {
                     return WidgetDisplayState(WidgetMode.COUNTDOWN, f, f.kickoffMillis, statusText = "NEXT")
                 }
                 nowMillis < actualFinish -> {
-                    val min = ((nowMillis - f.kickoffMillis) / 60_000L).toInt().coerceIn(1, 90)
-                    return WidgetDisplayState(WidgetMode.LIVE, f, actualFinish, min, "● LIVE $min'")
+                    return WidgetDisplayState(WidgetMode.LIVE, f, nowMillis + 60_000L, null, "● LIVE · SYNC")
+                }
+                !hasScore && nowMillis < actualFinish + 30L * 60_000L -> {
+                    return WidgetDisplayState(WidgetMode.LIVE, f, nowMillis + 60_000L, null, "● AWAITING FT")
                 }
                 nowMillis < holdEnd -> {
-                    val out = f.clubOutcome ?: "FT"
-                    return WidgetDisplayState(WidgetMode.RESULT_HOLD, f, holdEnd, statusText = "FT · $out")
+                    val out = f.clubOutcome
+                    val label = if (out != null) "FT · $out" else "FT · TBC"
+                    return WidgetDisplayState(WidgetMode.RESULT_HOLD, f, holdEnd, statusText = label)
                 }
             }
         }

@@ -296,12 +296,14 @@ object BarcelonaWidgetUpdater {
                 val left = evs.filter { it.team.equals("home", true) }
                     .joinToString("\n") { e ->
                         val icon = if (e.type == "red") "🟥" else "⚽"
-                        "$icon ${e.player.substringAfterLast(' ')} ${e.min}'"
+                        val clk = e.clockLabel ?: "${e.min}'"
+                        "$icon ${e.player.substringAfterLast(' ')} $clk"
                     }
                 val right = evs.filter { !it.team.equals("home", true) }
                     .joinToString("\n") { e ->
                         val icon = if (e.type == "red") "🟥" else "⚽"
-                        "${e.min}' ${e.player.substringAfterLast(' ')} $icon"
+                        val clk = e.clockLabel ?: "${e.min}'"
+                        "$clk ${e.player.substringAfterLast(' ')} $icon"
                     }
                 return left to right
             }
@@ -423,17 +425,30 @@ object BarcelonaWidgetUpdater {
                 views.setTextViewText(R.id.tv_countdown, MatchStateMachine.formatCountdown(rem, settings.compactCountdown))
             }
             WidgetMode.LIVE -> {
-                val liveMin = (state.liveMinute ?: 45).coerceIn(1, 120)
+                val liveMin = state.liveMinute?.coerceIn(1, 120)
                 views.setTextViewText(R.id.tv_status_pill, state.statusText)
                 views.setTextColor(R.id.tv_status_pill, liveRed)
                 views.setTextViewText(R.id.tv_countdown_label, f.comp.uppercase(Locale.ENGLISH))
                 views.setViewVisibility(R.id.tv_countdown, View.GONE)
                 views.setViewVisibility(R.id.tv_result_score, View.VISIBLE)
                 views.setTextColor(R.id.tv_result_score, primaryText)
-                views.setTextViewText(R.id.tv_result_score, if (settings.spoilerBlur) "? – ?" else f.scoreText)
-                views.setViewVisibility(R.id.progress_live, View.VISIBLE)
-                views.setProgressBar(R.id.progress_live, 90, liveMin.coerceAtMost(90), false)
-                views.setViewVisibility(R.id.ll_scorers_split, View.GONE)
+                val liveScore = if (f.hs != null && f.`as` != null) f.scoreText else "LIVE"
+                views.setTextViewText(R.id.tv_result_score, if (settings.spoilerBlur) "? – ?" else liveScore)
+                if (liveMin != null) {
+                    views.setViewVisibility(R.id.progress_live, View.VISIBLE)
+                    views.setProgressBar(R.id.progress_live, 90, liveMin.coerceAtMost(90), false)
+                } else {
+                    views.setViewVisibility(R.id.progress_live, View.GONE)
+                }
+                val (leftEv, rightEv) = splitHeroEvents(feed, f)
+                val showSc = settings.showScorers && !settings.spoilerBlur && (leftEv.isNotBlank() || rightEv.isNotBlank())
+                views.setViewVisibility(R.id.ll_scorers_split, if (showSc) View.VISIBLE else View.GONE)
+                if (showSc) {
+                    views.setTextViewText(R.id.tv_scorers_home, leftEv)
+                    views.setTextViewText(R.id.tv_scorers_away, rightEv)
+                    views.setTextColor(R.id.tv_scorers_home, secondaryText)
+                    views.setTextColor(R.id.tv_scorers_away, secondaryText)
+                }
             }
             WidgetMode.RESULT_HOLD -> {
                 val hoursLeft = ((state.nextTransitionMillis - now) / 3_600_000L).coerceAtLeast(1L)
@@ -558,7 +573,8 @@ object BarcelonaWidgetUpdater {
                 views.setTextViewText(R.id.tv_compact_pill, state.statusText)
                 views.setTextColor(R.id.tv_compact_pill, Color.parseColor("#0F172A"))
                 views.setTextColor(R.id.tv_compact_value, liveRed)
-                views.setTextViewText(R.id.tv_compact_value, if (settings.spoilerBlur) "LIVE" else f.scoreText)
+                val liveScore = if (f.hs != null && f.`as` != null) f.scoreText else "LIVE"
+                views.setTextViewText(R.id.tv_compact_value, if (settings.spoilerBlur) "LIVE" else liveScore)
             }
             WidgetMode.RESULT_HOLD -> {
                 views.setTextViewText(R.id.tv_compact_pill, if (settings.spoilerBlur) "FT" else state.statusText)
@@ -653,9 +669,14 @@ object BarcelonaWidgetUpdater {
                 WidgetMode.LIVE -> {
                     views.setTextViewText(R.id.tv_mini_match_pill, "$compShort · ${state.statusText}")
                     views.setTextViewText(R.id.tv_mini_cd_label, "LIVE SCORE")
-                    views.setTextViewText(R.id.tv_mini_next_value, if (settings.spoilerBlur) "? – ?" else f.scoreText)
+                    val liveScore = if (f.hs != null && f.`as` != null) f.scoreText else "LIVE"
+                    views.setTextViewText(R.id.tv_mini_next_value, if (settings.spoilerBlur) "? – ?" else liveScore)
                     views.setTextColor(R.id.tv_mini_next_value, liveRed)
-                    views.setViewVisibility(R.id.tv_mini_scorers, View.GONE)
+                    val (lEv, rEv) = splitHeroEvents(feed, f)
+                    val combined = listOf(lEv.replace("\n", " · "), rEv.replace("\n", " · ")).filter { it.isNotBlank() }.joinToString(" | ")
+                    val showSc = settings.showScorers && !settings.spoilerBlur && combined.isNotBlank()
+                    views.setViewVisibility(R.id.tv_mini_scorers, if (showSc) View.VISIBLE else View.GONE)
+                    if (showSc) views.setTextViewText(R.id.tv_mini_scorers, combined)
                 }
                 WidgetMode.RESULT_HOLD -> {
                     val outColor = outcomeColor(f.clubOutcome, light)

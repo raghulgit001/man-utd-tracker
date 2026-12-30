@@ -193,15 +193,21 @@ private fun FixtureRowCard(
     onClick: () -> Unit,
     onAddCalendar: () -> Unit
 ) {
+    val isLive = f.status.uppercase() in com.manutd.tracker.data.MatchStateMachine.LIVE_CODES
+    val isFinished = f.status.uppercase() in com.manutd.tracker.data.MatchStateMachine.FINISHED_CODES
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = hasFullReport || f.status == "FT") { onClick() },
+            .clickable(enabled = hasFullReport || isFinished || isLive) { onClick() },
         shape = RoundedCornerShape(16.dp),
         color = UtdColors.Card,
         border = BorderStroke(
             width = 1.dp,
-            color = if (!spoilersHidden && f.status != "NS" && f.res != null) UtdColors.formColor(f.res).copy(alpha = 0.55f) else UtdColors.Border
+            color = when {
+                isLive -> Color(0xAAEF4444)
+                !spoilersHidden && f.status != "NS" && f.res != null -> UtdColors.formColor(f.res).copy(alpha = 0.55f)
+                else -> UtdColors.Border
+            }
         )
     ) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -209,7 +215,12 @@ private fun FixtureRowCard(
                 Text("${f.dateIST} · ${f.timeIST}", color = UtdColors.TextMuted, fontSize = 11.sp, fontWeight = FontWeight.Medium)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("${f.comp} · ${f.round}", color = UtdColors.TextMuted, fontSize = 10.5.sp)
-                    if (hasFullReport) {
+                    if (isLive) {
+                        val liveBadge = if (f.status.equals("HT", true)) "● HT ${f.liveClock.orEmpty()}".trim() else "● LIVE ${f.liveClock.orEmpty()}".trim()
+                        Surface(shape = RoundedCornerShape(50), color = Color(0x44EF4444)) {
+                            Text(liveBadge, color = Color(0xFFFCA5A5), fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                        }
+                    } else if (hasFullReport) {
                         Surface(shape = RoundedCornerShape(50), color = UtdColors.BlueBright.copy(alpha = 0.25f)) {
                             Text("Full Report ›", color = Color(0xFFFCA5A5), fontSize = 9.5.sp, fontWeight = FontWeight.ExtraBold, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                         }
@@ -229,11 +240,16 @@ private fun FixtureRowCard(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(UtdColors.Bg)
+                        .background(if (isLive) Color(0x33EF4444) else UtdColors.Bg)
                         .padding(horizontal = 10.dp, vertical = 4.dp)
                 ) {
-                    val label = if (f.status == "NS") "VS" else if (spoilersHidden) "? – ?" else f.scoreText
-                    Text(label, color = if (f.status == "NS") UtdColors.Gold else Color.White, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace, fontSize = 12.5.sp)
+                    val label = when {
+                        f.status == "NS" -> "VS"
+                        isLive && (f.hs == null || f.`as` == null) -> "LIVE"
+                        spoilersHidden && !isLive -> "? – ?"
+                        else -> f.scoreText
+                    }
+                    Text(label, color = if (isLive) Color(0xFFFCA5A5) else if (f.status == "NS") UtdColors.Gold else Color.White, fontWeight = FontWeight.Black, fontFamily = FontFamily.Monospace, fontSize = 12.5.sp)
                 }
 
                 Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
@@ -247,8 +263,8 @@ private fun FixtureRowCard(
                     Text(f.venue, color = UtdColors.TextMuted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
                     Text("📅 Add to Calendar", color = UtdColors.BlueBright, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.clickable { onAddCalendar() })
                 } else {
-                    Text(if (spoilersHidden) "Result hidden (Spoiler-Free)" else (f.scorers ?: "Tap for match summary"), color = UtdColors.TextMuted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
-                    f.res?.takeIf { !spoilersHidden }?.let { r ->
+                    Text(if (spoilersHidden && !isLive) "Result hidden (Spoiler-Free)" else (f.scorers ?: if (isLive) "Tap for live commentary & stats" else "Tap for match summary"), color = UtdColors.TextMuted, fontSize = 11.sp, maxLines = 1, modifier = Modifier.weight(1f))
+                    f.res?.takeIf { !spoilersHidden && !isLive }?.let { r ->
                         Box(
                             modifier = Modifier.size(20.dp).clip(RoundedCornerShape(5.dp)).background(UtdColors.formColor(r)),
                             contentAlignment = Alignment.Center

@@ -156,4 +156,56 @@ class MatchStateMachineTest {
         assertEquals(com.manutd.tracker.data.TransferWindowPhase.HIDDEN, after.phase)
         assertEquals("Summer 2027", after.window.name)
     }
+
+    @Test
+    fun liveClockAndStoppageTimeTrackedAccurately() {
+        val htFixtures = listOf(
+            sampleFixtures()[0].copy(status = "HT", hs = 1, `as` = 0, liveClock = "45'+3'"),
+            sampleFixtures()[1]
+        )
+        val htState = MatchStateMachine.resolveWidgetState(htFixtures, sunKo + 50L * 60_000L)!!
+        assertEquals(WidgetMode.LIVE, htState.mode)
+        assertEquals("● HT · 45'+3'", htState.statusText)
+        assertEquals(45, htState.liveMinute)
+
+        val stoppageFixtures = listOf(
+            sampleFixtures()[0].copy(status = "1H", hs = 1, `as` = 0, liveClock = "45'+11'"),
+            sampleFixtures()[1]
+        )
+        val stopState = MatchStateMachine.resolveWidgetState(stoppageFixtures, sunKo + 56L * 60_000L)!!
+        assertEquals("● LIVE 45'+11'", stopState.statusText)
+
+        val h2Fixtures = listOf(
+            sampleFixtures()[0].copy(status = "2H", hs = 1, `as` = 0, liveClock = "46'"),
+            sampleFixtures()[1]
+        )
+        val h2State = MatchStateMachine.resolveWidgetState(h2Fixtures, sunKo + 62L * 60_000L)!!
+        assertEquals("● LIVE 46'", h2State.statusText)
+        assertEquals(46, h2State.liveMinute)
+
+        val offlineState = MatchStateMachine.resolveWidgetState(sampleFixtures(), sunKo + 58L * 60_000L)!!
+        assertEquals(WidgetMode.LIVE, offlineState.mode)
+        assertEquals("● LIVE · SYNC", offlineState.statusText)
+        assertEquals(null, offlineState.liveMinute)
+
+        val waitFt = MatchStateMachine.resolveWidgetState(sampleFixtures(), sunKo + 125L * 60_000L)!!
+        assertEquals("● AWAITING FT", waitFt.statusText)
+
+        assertNotNull(com.manutd.tracker.data.LiveMatchClient.parseEspnUtc("2026-12-30T19:30Z"))
+        assertEquals("HT", com.manutd.tracker.data.LiveMatchClient.mapEspnStatus("STATUS_HALFTIME", 1, false))
+        assertEquals("2H", com.manutd.tracker.data.LiveMatchClient.mapEspnStatus("STATUS_SECOND_HALF", 2, false))
+        assertEquals("FT", com.manutd.tracker.data.LiveMatchClient.mapEspnStatus("STATUS_FULL_TIME", 2, true))
+    }
+
+    @Test
+    fun autoSelectActiveMatchWorks() {
+        val fixtures = listOf(
+            sampleFixtures()[0].copy(status = "FT", hs = 2, `as` = 0, finishedAtMillis = sunKo + 110L * 60_000L),
+            sampleFixtures()[1].copy(status = "2H", hs = 1, `as` = 1, liveClock = "52'")
+        )
+        val picked = MatchStateMachine.resolveActiveMatchId(
+            fixtures, sunKo + 180L * 60_000L, setOf("mun-sun", "bha-mun"), "mun-sun"
+        )
+        assertEquals("bha-mun", picked)
+    }
 }

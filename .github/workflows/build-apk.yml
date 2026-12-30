@@ -50,15 +50,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Man Utd FC v1.4.0 (Latest Build)
+          name: Man Utd FC v1.5.0 (Latest Build)
           make_latest: "true"
           body: |
-            ## Man Utd FC v1.4.0 — Live Transfer Window 100h Countdown
-            - **Automatic 4-State Premier League Transfer Window Banner (`News` tab)**:
-              - `> 100h` before open: hidden on widgets; next window date shown inside News tab
-              - `≤ 100h` before open (**LIVE NOW** — Opens `Fri, 01 Jan 2027 · 5:30 AM IST`): glowing amber **`OPENS IN XXh XXm XXs`** countdown
-              - Open (`> 100h` left): green **`WINDOW OPEN · Closes Tue, 02 Feb · 4:30 AM IST`**
-              - Final `100h`: red/amber **`ENDING IN 99h → 00h`** shrinking countdown bar, then auto-switches to **Summer 2027**
-            - **Auto-Hiding Widget Strips (`2×2`, `4×2`, `4×1`)**: Appear starting 100h before open, turn red/amber in the final 100h, and auto-hide once closed until 100h before Summer 2027
-            - **Off-Window Tier 1 Filter + Controls**: Keeps **Tier 1 journalist transfer rumours** (Romano, Ornstein, Whitwell, Stone, beat writers) live year-round; manual **Transfer Window Countdown**, **Tier 1 Transfers Only (Off-Window)** toggles, and **Preview chips** in Widget Lab
+            ## Man Utd FC v1.5.0 — Real Live Match Tracking & Stoppage-Time Clock
+            - **Real ESPN Live Match Feed (no API key needed)**: Pulls live score, exact referee clock (including stoppage time like `45'+3'`, `45'+11'`, `90'+7'`), `1H`/`HT`/`2H`/`ET`/`PEN`/`FT` status, goals, red/yellow cards, substitutions, play-by-play commentary, Starting XI/bench, and boxscore stats across **Premier League, Champions League, FA Cup & EFL Cup**
+            - **No More Fake Halftime Clock**: Widgets and Match Center display the real referee-driven clock & halftime whistle — and fall back honestly to `● LIVE · SYNC` / `● AWAITING FT` if offline instead of counting straight through HT to `90'`
+            - **30s Matchday Auto-Polling + Background Widget Refresh**: Auto-refreshes every 30s inside the app and every 60s via widget refresh during live games
+            - **Auto-Select Active/Next Match**: App now opens automatically to the live match, or a match finished in the last 24h, or the next upcoming fixture (never stuck on an old hardcoded match)
+            - **Includes v1.4.0 Transfer Window 100h Countdown**: 4-state Premier League window banner, auto-hiding `2×2`/`4×2`/`4×1` widget strips, and off-window Tier 1 rumour filter
           files: man-utd-tracker.apk

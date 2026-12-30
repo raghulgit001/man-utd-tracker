@@ -22,24 +22,27 @@ object ClubRepository {
     private var cachedFeed: BarcelonaFeed? = null
 
     fun loadFeed(context: Context, forceReload: Boolean = false): BarcelonaFeed {
-        if (!forceReload) {
-            cachedFeed?.let { return it }
-        }
         val appContext = context.applicationContext
-        val cacheFile = File(appContext.filesDir, CACHE_FILE)
-        val raw = try {
-            if (cacheFile.exists() && cacheFile.length() > 100) {
-                cacheFile.readText()
-            } else {
+        val base = if (!forceReload && cachedFeed != null) {
+            cachedFeed!!
+        } else {
+            val cacheFile = File(appContext.filesDir, CACHE_FILE)
+            val raw = try {
+                if (cacheFile.exists() && cacheFile.length() > 100) {
+                    cacheFile.readText()
+                } else {
+                    appContext.assets.open("club_data.json").bufferedReader().use { it.readText() }
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Reading cache failed, falling back to asset", e)
                 appContext.assets.open("club_data.json").bufferedReader().use { it.readText() }
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "Reading cache failed, falling back to asset", e)
-            appContext.assets.open("club_data.json").bufferedReader().use { it.readText() }
+            val parsed = parseFeed(raw)
+            cachedFeed = parsed
+            parsed
         }
-        val parsed = parseFeed(raw)
-        cachedFeed = parsed
-        return parsed
+        val overlay = LiveMatchClient.loadCachedOverlay(appContext)
+        return LiveMatchClient.applyOverlay(base, overlay)
     }
 
     suspend fun refreshFromRemote(context: Context): Result<String> = withContext(Dispatchers.IO) {

@@ -5,17 +5,47 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import com.manutd.tracker.data.ClubRepository
+import com.manutd.tracker.data.LiveMatchClient
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class MatchCardWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         BarcelonaWidgetUpdater.updateAll(context)
+        maybeFetchLiveInBackground(context)
     }
+
     override fun onAppWidgetOptionsChanged(context: Context, appWidgetManager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle?) {
         super.onAppWidgetOptionsChanged(context, appWidgetManager, appWidgetId, newOptions)
         BarcelonaWidgetUpdater.updateAll(context)
     }
+
     override fun onReceive(context: Context, intent: Intent) {
         runCatching { super.onReceive(context, intent) }
         BarcelonaWidgetUpdater.updateAll(context)
+        if (intent.action == BarcelonaWidgetUpdater.ACTION_WIDGET_REFRESH) {
+            maybeFetchLiveInBackground(context)
+        }
+    }
+
+    private fun maybeFetchLiveInBackground(context: Context) {
+        val appCtx = context.applicationContext ?: context
+        val feed = runCatching { ClubRepository.loadFeed(appCtx) }.getOrNull() ?: return
+        val overlay = LiveMatchClient.loadCachedOverlay(appCtx)
+        if (!LiveMatchClient.isInActiveWindow(feed.fixtures, overlay, System.currentTimeMillis())) return
+
+        val pending = runCatching { goAsync() }.getOrNull()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val res = LiveMatchClient.refreshFromEspn(appCtx, minIntervalMs = 25_000L)
+                if (res.isSuccess && res.getOrNull() != null) {
+                    BarcelonaWidgetUpdater.updateAll(appCtx)
+                }
+            } finally {
+                runCatching { pending?.finish() }
+            }
+        }
     }
 }

@@ -34,6 +34,7 @@ import java.util.Locale
 object BarcelonaWidgetUpdater {
     private const val TAG = "ManUtdWidgets"
     const val ACTION_WIDGET_REFRESH = "com.manutd.tracker.ACTION_WIDGET_REFRESH"
+    const val ACTION_WIDGET_MANUAL_REFRESH = "com.manutd.tracker.ACTION_WIDGET_MANUAL_REFRESH"
     const val EXTRA_MATCH_ID = "extra_match_id"
     const val EXTRA_TAB = "extra_tab"
     const val EXTRA_NEWS_ID = "extra_news_id"
@@ -371,6 +372,15 @@ object BarcelonaWidgetUpdater {
         views.setTextColor(R.id.tv_card_pts, accentGold)
         views.setTextViewText(R.id.tv_card_form, buildColoredFormText(feed.streakText, feed.leagueForm, light))
         views.setImageViewResource(R.id.iv_card_corner_crest, R.drawable.crest_man_utd)
+        views.setOnClickPendingIntent(
+            R.id.iv_card_corner_crest,
+            PendingIntent.getBroadcast(
+                context,
+                9100 + appWidgetId,
+                Intent(context, MatchCardWidgetProvider::class.java).apply { action = ACTION_WIDGET_MANUAL_REFRESH },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        )
 
         // Active competition pills (exited competitions auto-hidden 24h after elimination!)
         val showUcl = feed.isCompVisibleInWidget(feed.uclExitedAtUtc, now)
@@ -632,6 +642,15 @@ object BarcelonaWidgetUpdater {
         bindTransferWindowStrip(context, views, feed, settings, now, 7500 + appWidgetId, includeCountdownColumn = false)
 
         views.setImageViewResource(R.id.iv_mini_crest, R.drawable.crest_man_utd)
+        views.setOnClickPendingIntent(
+            R.id.iv_mini_crest,
+            PendingIntent.getBroadcast(
+                context,
+                9200 + appWidgetId,
+                Intent(context, FormRankWidgetProvider::class.java).apply { action = ACTION_WIDGET_MANUAL_REFRESH },
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+        )
         views.setTextViewText(R.id.tv_mini_rank, "#${feed.leaguePos} PREMIER LG")
         views.setTextColor(R.id.tv_mini_rank, primaryText)
         views.setTextViewText(R.id.tv_mini_pts, "${feed.leaguePts} pts (${feed.leagueGap})")

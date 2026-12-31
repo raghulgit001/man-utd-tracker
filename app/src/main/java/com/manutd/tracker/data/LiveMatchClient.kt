@@ -41,7 +41,9 @@ data class LiveMatchOverlay(
     val homeXI: List<LineupPlayer>,
     val awayXI: List<LineupPlayer>,
     val homeSubs: List<BenchPlayer>,
-    val awaySubs: List<BenchPlayer>
+    val awaySubs: List<BenchPlayer>,
+    val penH: Int? = null,
+    val penA: Int? = null
 )
 
 data class LiveStandingsOverlay(
@@ -60,6 +62,8 @@ object LiveMatchClient {
     private const val TAG = "LiveMatchClient"
     private const val CACHE_FILE = "live_match_overlay.json"
     private const val STANDINGS_CACHE_FILE = "live_standings_overlay.json"
+    private const val SCHEDULE_CACHE_FILE = "live_schedule_overlay.json"
+    private const val HISTORY_CACHE_FILE = "live_match_history.json"
     private const val TEAM_ID = "360" // Manchester United ESPN team ID
     private const val CLUB_KEYWORD = "manchester united"
     private const val DOMESTIC_SLUG = "eng.1"
@@ -79,10 +83,46 @@ object LiveMatchClient {
     private var cachedStandings: LiveStandingsOverlay? = null
 
     @Volatile
+    private var cachedSchedule: List<FixtureItem>? = null
+
+    @Volatile
+    private var cachedHistory: Map<String, FixtureItem>? = null
+
+    @Volatile
     private var lastAttemptMillis: Long = 0L
 
     @Volatile
     private var lastStandingsAttemptMillis: Long = 0L
+
+    @Volatile
+    private var lastScheduleAttemptMillis: Long = 0L
+
+    @Volatile
+    var isOfflineError: Boolean = false
+        private set
+
+    fun estimateFinishedAt(
+        statusCode: String,
+        kickoffMillis: Long,
+        fetchedAtMillis: Long,
+        existingFinishedAtMillis: Long?
+    ): Long? {
+        if (statusCode !in MatchStateMachine.FINISHED_CODES) return null
+        val expectedDurationMs = when (statusCode) {
+            "PEN_FT" -> 180L * 60_000L
+            "AET" -> 165L * 60_000L
+            else -> 120L * 60_000L
+        }
+        val minReasonable = kickoffMillis + 90L * 60_000L
+        val maxReasonable = kickoffMillis + expectedDurationMs + 40L * 60_000L
+        if (existingFinishedAtMillis != null && existingFinishedAtMillis in minReasonable..maxReasonable) {
+            return existingFinishedAtMillis
+        }
+        if (fetchedAtMillis in minReasonable..(kickoffMillis + expectedDurationMs + 30L * 60_000L)) {
+            return fetchedAtMillis
+        }
+        return kickoffMillis + expectedDurationMs
+    }
 
     fun loadCachedOverlay(context: Context): LiveMatchOverlay? {
         cachedOverlay?.let { return it }
@@ -91,8 +131,8 @@ object LiveMatchClient {
             if (!f.exists() || f.length() < 40) return null
             val wrapper = JSONObject(f.readText())
             val summaryJson = wrapper.optString("summaryJson")
-            val leagueSlug = wrapper.optString("leagueSlug", "eng.1")
-            val compName = wrapper.optString("compName", "Premier League")
+            val leagueSlug = wrapper.optString("leagueSlug", DOMESTIC_SLUG)
+            val compName = wrapper.optString("compName", DOMESTIC_LEAGUE)
             val eventId = wrapper.optString("eventId")
             val fetchedAt = wrapper.optLong("fetchedAtMillis", 0L)
             val prevFinished = if (wrapper.isNull("finishedAtMillis")) null else wrapper.optLong("finishedAtMillis")
@@ -105,6 +145,76 @@ object LiveMatchClient {
         }.getOrNull()
     }
 
+    fun loadCachedSchedule(context: Context): List<FixtureItem> {
+        cachedSchedule?.let { return it }
+        return runCatching {
+            val f = File(context.applicationContext.filesDir, SCHEDULE_CACHE_FILE)
+            if (!f.exists() || f.length() < 10) return emptyList()
+            val arr = JSONArray(f.readText())
+            val out = mutableListOf<FixtureItem>()
+            for (i in 0 until arr.length()) {
+                arr.optJSONObject(i)?.let { out.add(fixtureFromCacheJson(it)) }
+            }
+            cachedSchedule = out
+            out
+        }.getOrDefault(emptyList())
+    }
+
+    fun loadCachedHistory(context: Context): Map<String, FixtureItem> {
+        cachedHistory?.let { return it }
+        return runCatching {
+            val f = File(context.applicationContext.filesDir, HISTORY_CACHE_FILE)
+            if (!f.exists() || f.length() < 10) return emptyMap()
+            val obj = JSONObject(f.readText())
+            val out = mutableMapOf<String, FixtureItem>()
+            obj.keys().forEach { k ->
+                obj.optJSONObject(k)?.let { out[k] = fixtureFromCacheJson(it) }
+            }
+            cachedHistory = out
+            out
+        }.getOrDefault(emptyMap())
+    }
+
+    private fun saveHistoryItem(context: Context, overlay: LiveMatchOverlay) {
+        if (overlay.statusCode !in MatchStateMachine.FINISHED_CODES && overlay.statusCode !in MatchStateMachine.SKIP_CODES) return
+        runCatching {
+            val map = loadCachedHistory(context).toMutableMap()
+            val scorerSummary = overlay.events
+                .filter { it.type == "goal" }
+                .joinToString(", ") { e -> "${e.player.substringAfterLast(' ')} ${e.clockLabel ?: "${e.min}'"}" }
+                .ifBlank { null }
+            val fix = FixtureItem(
+                id = "espn-${overlay.espnEventId}",
+                month = monthLabel(overlay.kickoffMillis),
+                status = overlay.statusCode,
+                comp = overlay.compName,
+                round = overlay.statusDetail ?: "FT",
+                dateIST = MatchStateMachine.formatIstKickoff(overlay.kickoffMillis).substringBefore(" ·"),
+                timeIST = MatchStateMachine.formatIstKickoff(overlay.kickoffMillis).substringAfter(" · "),
+                timeTbc = false,
+                home = overlay.home,
+                away = overlay.away,
+                hs = overlay.scoreH,
+                `as` = overlay.scoreA,
+                res = computeRes(overlay.home, overlay.away, overlay.scoreH, overlay.scoreA, overlay.statusCode, overlay.penH, overlay.penA),
+                venue = overlay.venue,
+                scorers = scorerSummary,
+                kickoffMillis = overlay.kickoffMillis,
+                finishedAtMillis = overlay.finishedAtMillis,
+                detailId = "espn-${overlay.espnEventId}",
+                liveClock = overlay.displayClock,
+                statusDetail = overlay.statusDetail,
+                penH = overlay.penH,
+                penA = overlay.penA
+            )
+            map[overlay.espnEventId] = fix
+            val obj = JSONObject()
+            map.forEach { (k, v) -> obj.put(k, fixtureToCacheJson(v)) }
+            File(context.applicationContext.filesDir, HISTORY_CACHE_FILE).writeText(obj.toString())
+            cachedHistory = map
+        }
+    }
+
     fun isInActiveWindow(fixtures: List<FixtureItem>, overlay: LiveMatchOverlay?, nowMillis: Long): Boolean {
         if (overlay != null && overlay.statusCode in MatchStateMachine.LIVE_CODES) return true
         return fixtures.any { f ->
@@ -112,8 +222,17 @@ object LiveMatchClient {
             if (st in MatchStateMachine.LIVE_CODES) return@any true
             if (st in MatchStateMachine.SKIP_CODES) return@any false
             val delta = nowMillis - f.kickoffMillis
-            delta in (-20L * 60_000L)..(160L * 60_000L)
+            delta in (-20L * 60_000L)..(210L * 60_000L)
         }
+    }
+
+    suspend fun refreshAll(context: Context, force: Boolean = false): Boolean = withContext(Dispatchers.IO) {
+        val mRes = refreshFromEspn(context, minIntervalMs = if (force) 0L else 20_000L)
+        val sRes = refreshStandings(context, minIntervalMs = if (force) 0L else 60_000L)
+        val scRes = refreshSchedule(context, minIntervalMs = if (force) 0L else 30L * 60_000L)
+        val anyOk = mRes.isSuccess || sRes.isSuccess || scRes.isSuccess
+        if (anyOk) isOfflineError = false
+        anyOk
     }
 
     suspend fun refreshFromEspn(
@@ -129,11 +248,13 @@ object LiveMatchClient {
         runCatching {
             val prev = loadCachedOverlay(context)
             val candidates = mutableListOf<CandidateEvent>()
+            var networkHits = 0
 
             for ((slug, compName) in LEAGUES) {
                 runCatching {
                     val url = "https://site.api.espn.com/apis/site/v2/sports/soccer/$slug/scoreboard"
                     val body = httpGet(url)
+                    networkHits++
                     val evs = JSONObject(body).optJSONArray("events") ?: return@runCatching
                     for (i in 0 until evs.length()) {
                         val ev = evs.optJSONObject(i) ?: continue
@@ -149,8 +270,12 @@ object LiveMatchClient {
                         val koMs = parseEspnUtc(ev.optString("date")) ?: continue
                         val stType = ev.optJSONObject("status")?.optJSONObject("type")
                         val state = stType?.optString("state", "pre") ?: "pre"
+                        val stName = stType?.optString("name", "") ?: ""
+                        val completed = stType?.optBoolean("completed", false) ?: false
+                        val mappedStatus = mapEspnStatus(stName, 0, completed)
+                        if (mappedStatus in MatchStateMachine.SKIP_CODES) continue
                         if (evId.isNotBlank()) {
-                            candidates.add(CandidateEvent(evId, slug, compName, state, koMs))
+                            candidates.add(CandidateEvent(evId, slug, compName, state, mappedStatus, koMs))
                         }
                     }
                 }.onFailure {
@@ -158,13 +283,20 @@ object LiveMatchClient {
                 }
             }
 
-            // Priority: live ("in") > finished within 24h ("post") > next upcoming ("pre")
+            if (networkHits == 0) {
+                isOfflineError = true
+                error("No network connection")
+            }
+            isOfflineError = false
+
             val chosen = candidates.firstOrNull { it.state == "in" }
-                ?: candidates.filter { it.state == "post" && now - it.kickoffMillis <= 28L * 3_600_000L }
-                    .maxByOrNull { it.kickoffMillis }
+                ?: candidates.filter { c ->
+                    if (c.state != "post") return@filter false
+                    val estFin = estimateFinishedAt(c.mappedStatus, c.kickoffMillis, now, null) ?: c.kickoffMillis
+                    now < estFin + MatchStateMachine.HOLD_AFTER_FT_MS
+                }.maxByOrNull { it.kickoffMillis }
                 ?: candidates.filter { it.state == "pre" && it.kickoffMillis >= now - 3_600_000L }
                     .minByOrNull { it.kickoffMillis }
-                ?: prev?.let { CandidateEvent(it.espnEventId, it.leagueSlug, it.compName, "in", it.kickoffMillis) }
                 ?: return@runCatching null
 
             val summaryUrl = "https://site.api.espn.com/apis/site/v2/sports/soccer/${chosen.leagueSlug}/summary?event=${chosen.eventId}"
@@ -190,8 +322,144 @@ object LiveMatchClient {
             }
             File(context.applicationContext.filesDir, CACHE_FILE).writeText(wrapper.toString())
             cachedOverlay = overlay
+            saveHistoryItem(context, overlay)
+            runCatching { MatchAlertsNotifier.maybeNotify(context, prev, overlay) }
             overlay
+        }.onFailure {
+            isOfflineError = true
         }
+    }
+
+    suspend fun refreshSchedule(
+        context: Context,
+        minIntervalMs: Long = 30L * 60_000L
+    ): Result<List<FixtureItem>> = withContext(Dispatchers.IO) {
+        val now = System.currentTimeMillis()
+        if (now - lastScheduleAttemptMillis < minIntervalMs && !cachedSchedule.isNullOrEmpty()) {
+            return@withContext Result.success(cachedSchedule!!)
+        }
+        lastScheduleAttemptMillis = now
+
+        runCatching {
+            val outById = mutableMapOf<String, FixtureItem>()
+            var networkHits = 0
+            for ((slug, compName) in LEAGUES) {
+                for (suffix in listOf("", "?fixture=true")) {
+                    runCatching {
+                        val url = "https://site.api.espn.com/apis/site/v2/sports/soccer/$slug/teams/$TEAM_ID/schedule$suffix"
+                        val body = httpGet(url)
+                        networkHits++
+                        val evs = JSONObject(body).optJSONArray("events") ?: return@runCatching
+                        for (i in 0 until evs.length()) {
+                            val ev = evs.optJSONObject(i) ?: continue
+                            val parsed = parseScheduleEvent(ev, compName) ?: continue
+                            outById[parsed.id] = parsed
+                        }
+                    }.onFailure {
+                        Log.w(TAG, "Schedule sync skipped for $slug$suffix: ${it.message}")
+                    }
+                }
+            }
+            if (networkHits == 0) {
+                isOfflineError = true
+                error("No network connection")
+            }
+            isOfflineError = false
+            val sorted = outById.values.sortedBy { it.kickoffMillis }
+            if (sorted.isNotEmpty()) {
+                val arr = JSONArray()
+                sorted.forEach { arr.put(fixtureToCacheJson(it)) }
+                File(context.applicationContext.filesDir, SCHEDULE_CACHE_FILE).writeText(arr.toString())
+                cachedSchedule = sorted
+            }
+            sorted
+        }
+    }
+
+    private fun parseScheduleEvent(ev: JSONObject, compName: String): FixtureItem? {
+        val evId = ev.optString("id").takeIf { it.isNotBlank() } ?: return null
+        val comp = ev.optJSONArray("competitions")?.optJSONObject(0) ?: return null
+        val koMs = parseEspnUtc(ev.optString("date").ifBlank { comp.optString("date") }) ?: return null
+        val stType = comp.optJSONObject("status")?.optJSONObject("type")
+        val stName = stType?.optString("name", "")
+        val completed = stType?.optBoolean("completed", false) ?: false
+        val period = comp.optJSONObject("status")?.optInt("period", 0) ?: 0
+        val statusCode = mapEspnStatus(stName, period, completed)
+        val displayClock = comp.optJSONObject("status")?.optString("displayClock", "")?.trim()?.ifBlank { null }
+        val statusDetail = stType?.optString("shortDetail", "")?.trim()?.ifBlank { null }
+        val venueObj = comp.optJSONObject("venue")
+        val venue = listOfNotNull(
+            venueObj?.optString("fullName")?.takeIf { it.isNotBlank() },
+            venueObj?.optJSONObject("address")?.optString("city")?.takeIf { it.isNotBlank() }
+        ).joinToString(", ")
+
+        val competitors = comp.optJSONArray("competitors") ?: return null
+        var home = "Home"
+        var away = "Away"
+        var hs: Int? = null
+        var `as`: Int? = null
+        var penH: Int? = null
+        var penA: Int? = null
+        for (j in 0 until competitors.length()) {
+            val c = competitors.optJSONObject(j) ?: continue
+            val isHome = c.optString("homeAway").equals("home", true)
+            val name = c.optJSONObject("team")?.optString("displayName") ?: continue
+            val sc = parseFlexibleScore(c.opt("score"))
+            val pen = parseFlexibleScore(c.opt("shootoutScore"))
+            if (isHome) {
+                home = name
+                hs = if (statusCode == "NS") null else sc
+                penH = pen
+            } else {
+                away = name
+                `as` = if (statusCode == "NS") null else sc
+                penA = pen
+            }
+        }
+        val estFin = estimateFinishedAt(statusCode, koMs, koMs + 180L * 60_000L, null)
+        val res = computeRes(home, away, hs, `as`, statusCode, penH, penA)
+        val ist = MatchStateMachine.formatIstKickoff(koMs)
+        return FixtureItem(
+            id = "espn-$evId",
+            month = monthLabel(koMs),
+            status = statusCode,
+            comp = compName,
+            round = ev.optJSONObject("seasonType")?.optString("name")?.takeIf { it.isNotBlank() } ?: statusDetail.orEmpty(),
+            dateIST = ist.substringBefore(" ·"),
+            timeIST = ist.substringAfter(" · "),
+            timeTbc = false,
+            home = home,
+            away = away,
+            hs = hs,
+            `as` = `as`,
+            res = res,
+            venue = venue,
+            scorers = null,
+            kickoffMillis = koMs,
+            finishedAtMillis = estFin,
+            detailId = null,
+            liveClock = displayClock,
+            statusDetail = statusDetail,
+            penH = penH,
+            penA = penA
+        )
+    }
+
+    private fun parseFlexibleScore(raw: Any?): Int? {
+        return when (raw) {
+            is Number -> raw.toInt()
+            is String -> raw.trim().toIntOrNull()
+            is JSONObject -> raw.optString("displayValue").toIntOrNull()
+                ?: raw.optDouble("value", Double.NaN).takeIf { !it.isNaN() }?.toInt()
+            else -> null
+        }
+    }
+
+    private fun monthLabel(millis: Long): String {
+        val fmt = SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).apply {
+            timeZone = TimeZone.getTimeZone("Asia/Kolkata")
+        }
+        return fmt.format(java.util.Date(millis))
     }
 
     private data class CandidateEvent(
@@ -199,6 +467,7 @@ object LiveMatchClient {
         val leagueSlug: String,
         val compName: String,
         val state: String,
+        val mappedStatus: String,
         val kickoffMillis: Long
     )
 
@@ -206,7 +475,7 @@ object LiveMatchClient {
         val conn = (URL(url).openConnection() as HttpURLConnection).apply {
             connectTimeout = 6000
             readTimeout = 7000
-            setRequestProperty("User-Agent", "ManUtdTracker-Android/1.5")
+            setRequestProperty("User-Agent", "ManUtdTracker-Android/1.6")
         }
         return try {
             if (conn.responseCode != 200) error("HTTP ${conn.responseCode}")
@@ -246,9 +515,9 @@ object LiveMatchClient {
             name == "STATUS_SHOOTOUT" || name == "STATUS_PENALTIES" -> "PEN"
             name == "STATUS_FINAL_AET" -> "AET"
             name == "STATUS_FINAL_PEN" -> "PEN_FT"
-            name == "STATUS_FULL_TIME" || name.startsWith("STATUS_FINAL") || completed -> "FT"
             name == "STATUS_POSTPONED" -> "POSTP"
             name == "STATUS_CANCELED" || name == "STATUS_ABANDONED" -> "CANC"
+            name == "STATUS_FULL_TIME" || name.startsWith("STATUS_FINAL") || completed -> "FT"
             name == "STATUS_IN_PROGRESS" -> if (period >= 2) "2H" else "1H"
             else -> "NS"
         }
@@ -288,33 +557,34 @@ object LiveMatchClient {
             var awayName = "Away"
             var homeScore: Int? = null
             var awayScore: Int? = null
+            var penH: Int? = null
+            var penA: Int? = null
             var htH: Int? = null
             var htA: Int? = null
             for (i in 0 until competitors.length()) {
                 val c = competitors.optJSONObject(i) ?: continue
                 val isHome = c.optString("homeAway").equals("home", true)
                 val teamName = c.optJSONObject("team")?.optString("displayName") ?: if (isHome) "Home" else "Away"
-                val scStr = c.optString("score", "")
-                val sc = scStr.toIntOrNull()
+                val sc = parseFlexibleScore(c.opt("score"))
+                val pen = parseFlexibleScore(c.opt("shootoutScore"))
                 val ls = c.optJSONArray("linescores")
                 val firstHalf = ls?.optJSONObject(0)?.optDouble("value", Double.NaN)?.takeIf { !it.isNaN() }?.toInt()
                 if (isHome) {
                     homeName = teamName
                     homeScore = if (statusCode == "NS" && sc == 0) null else sc
+                    penH = pen
                     htH = firstHalf
                 } else {
                     awayName = teamName
                     awayScore = if (statusCode == "NS" && sc == 0) null else sc
+                    penA = pen
                     htA = firstHalf
                 }
             }
             val htScore = if (htH != null && htA != null && statusCode != "NS" && statusCode != "1H") "$htH–$htA" else null
 
             val koMs = parseEspnUtc(comp.optString("date")) ?: fetchedAtMillis
-            val finishedAt = when {
-                statusCode in setOf("FT", "AET", "PEN_FT") -> existingFinishedAtMillis ?: fetchedAtMillis
-                else -> null
-            }
+            val finishedAt = estimateFinishedAt(statusCode, koMs, fetchedAtMillis, existingFinishedAtMillis)
 
             val gameInfo = root.optJSONObject("gameInfo")
             val venueObj = gameInfo?.optJSONObject("venue")
@@ -489,7 +759,9 @@ object LiveMatchClient {
                 homeXI = homeXI,
                 awayXI = awayXI,
                 homeSubs = homeSubs,
-                awaySubs = awaySubs
+                awaySubs = awaySubs,
+                penH = penH,
+                penA = penA
             )
         }.onFailure {
             Log.w(TAG, "Failed parsing ESPN summary", it)
@@ -514,13 +786,88 @@ object LiveMatchClient {
         }
     }
 
+    private fun opponentMatches(fHome: String, fAway: String, oHome: String, oAway: String): Boolean {
+        val fOpp = if (fHome.contains(CLUB_KEYWORD, true)) fAway else fHome
+        val oOpp = if (oHome.contains(CLUB_KEYWORD, true)) oAway else oHome
+        val fKey = fOpp.lowercase(Locale.ENGLISH).replace(Regex("^(fc|cf|afc|rb|nottm)\\s+"), "").substringBefore(" ").take(5)
+        val oKey = oOpp.lowercase(Locale.ENGLISH).replace(Regex("^(fc|cf|afc|rb|nottm)\\s+"), "").substringBefore(" ").take(5)
+        if (fKey.length < 3 || oKey.length < 3) return false
+        return fOpp.contains(oKey, true) || oOpp.contains(fKey, true)
+    }
+
+    fun applySchedule(feed: BarcelonaFeed, schedule: List<FixtureItem>): BarcelonaFeed {
+        if (schedule.isEmpty()) return feed
+        val merged = feed.fixtures.toMutableList()
+        for (sf in schedule) {
+            val idx = merged.indexOfFirst { f ->
+                abs(f.kickoffMillis - sf.kickoffMillis) <= 48L * 3_600_000L &&
+                    opponentMatches(f.home, f.away, sf.home, sf.away)
+            }
+            if (idx >= 0) {
+                val orig = merged[idx]
+                merged[idx] = orig.copy(
+                    status = if (sf.status != "NS" || orig.status == "NS") sf.status else orig.status,
+                    kickoffMillis = sf.kickoffMillis,
+                    dateIST = sf.dateIST,
+                    timeIST = sf.timeIST,
+                    timeTbc = false,
+                    month = sf.month,
+                    hs = sf.hs ?: orig.hs,
+                    `as` = sf.`as` ?: orig.`as`,
+                    res = sf.res ?: orig.res,
+                    venue = sf.venue.ifBlank { orig.venue },
+                    finishedAtMillis = sf.finishedAtMillis ?: orig.finishedAtMillis,
+                    penH = sf.penH ?: orig.penH,
+                    penA = sf.penA ?: orig.penA
+                )
+            } else if (sf.kickoffMillis >= (MatchStateMachine.parseUtcIso("2026-12-01T00:00:00Z") ?: 0L)) {
+                merged.add(sf)
+            }
+        }
+        val sorted = merged.sortedBy { it.kickoffMillis }
+        val liveForm = computeLastFiveLeagueForm(sorted)
+        return feed.copy(
+            fixtures = sorted,
+            leagueForm = if (liveForm.isNotEmpty()) liveForm else feed.leagueForm
+        )
+    }
+
+    fun applyHistory(feed: BarcelonaFeed, history: Map<String, FixtureItem>): BarcelonaFeed {
+        if (history.isEmpty()) return feed
+        val merged = feed.fixtures.toMutableList()
+        for (hf in history.values) {
+            val idx = merged.indexOfFirst { f ->
+                abs(f.kickoffMillis - hf.kickoffMillis) <= 24L * 3_600_000L &&
+                    opponentMatches(f.home, f.away, hf.home, hf.away)
+            }
+            if (idx >= 0) {
+                val orig = merged[idx]
+                merged[idx] = orig.copy(
+                    status = hf.status,
+                    hs = hf.hs ?: orig.hs,
+                    `as` = hf.`as` ?: orig.`as`,
+                    res = hf.res ?: orig.res,
+                    scorers = hf.scorers ?: orig.scorers,
+                    finishedAtMillis = hf.finishedAtMillis ?: orig.finishedAtMillis,
+                    penH = hf.penH ?: orig.penH,
+                    penA = hf.penA ?: orig.penA
+                )
+            }
+        }
+        val sorted = merged.sortedBy { it.kickoffMillis }
+        val liveForm = computeLastFiveLeagueForm(sorted)
+        return feed.copy(
+            fixtures = sorted,
+            leagueForm = if (liveForm.isNotEmpty()) liveForm else feed.leagueForm
+        )
+    }
+
     fun applyOverlay(feed: BarcelonaFeed, overlay: LiveMatchOverlay?): BarcelonaFeed {
         if (overlay == null) return feed
 
         val matchIdx = feed.fixtures.indexOfFirst { f ->
-            abs(f.kickoffMillis - overlay.kickoffMillis) <= 18L * 3_600_000L &&
-                (f.home.contains(overlay.home.substringBefore(" "), ignoreCase = true) ||
-                    f.away.contains(overlay.away.substringBefore(" "), ignoreCase = true))
+            abs(f.kickoffMillis - overlay.kickoffMillis) <= 24L * 3_600_000L &&
+                opponentMatches(f.home, f.away, overlay.home, overlay.away)
         }
 
         val scorerSummary = overlay.events
@@ -537,19 +884,21 @@ object LiveMatchClient {
                 status = overlay.statusCode,
                 hs = overlay.scoreH ?: orig.hs,
                 `as` = overlay.scoreA ?: orig.`as`,
-                res = computeRes(overlay.home, overlay.away, overlay.scoreH, overlay.scoreA, overlay.statusCode) ?: orig.res,
+                res = computeRes(overlay.home, overlay.away, overlay.scoreH, overlay.scoreA, overlay.statusCode, overlay.penH, overlay.penA) ?: orig.res,
                 scorers = scorerSummary ?: orig.scorers,
                 finishedAtMillis = overlay.finishedAtMillis ?: orig.finishedAtMillis,
                 detailId = targetId,
                 liveClock = overlay.displayClock,
-                statusDetail = overlay.statusDetail
+                statusDetail = overlay.statusDetail,
+                penH = overlay.penH ?: orig.penH,
+                penA = overlay.penA ?: orig.penA
             )
             updatedFixtures = feed.fixtures.toMutableList().also { it[matchIdx] = merged }
         } else {
             targetId = "espn-${overlay.espnEventId}"
             val synthesized = FixtureItem(
                 id = targetId,
-                month = "Live",
+                month = monthLabel(overlay.kickoffMillis),
                 status = overlay.statusCode,
                 comp = overlay.compName,
                 round = overlay.statusDetail ?: "LIVE",
@@ -560,23 +909,26 @@ object LiveMatchClient {
                 away = overlay.away,
                 hs = overlay.scoreH,
                 `as` = overlay.scoreA,
-                res = computeRes(overlay.home, overlay.away, overlay.scoreH, overlay.scoreA, overlay.statusCode),
+                res = computeRes(overlay.home, overlay.away, overlay.scoreH, overlay.scoreA, overlay.statusCode, overlay.penH, overlay.penA),
                 venue = overlay.venue,
                 scorers = scorerSummary,
                 kickoffMillis = overlay.kickoffMillis,
                 finishedAtMillis = overlay.finishedAtMillis,
                 detailId = targetId,
                 liveClock = overlay.displayClock,
-                statusDetail = overlay.statusDetail
+                statusDetail = overlay.statusDetail,
+                penH = overlay.penH,
+                penA = overlay.penA
             )
             updatedFixtures = feed.fixtures + synthesized
         }
 
         val existingDetail = feed.matches[targetId]
+        val penSuffix = if (overlay.penH != null && overlay.penA != null) " (${overlay.penH}–${overlay.penA} pen)" else ""
         val liveSummary = when (overlay.statusCode) {
             "HT" -> "Half-time (${overlay.displayClock ?: "HT"}): ${overlay.home} ${overlay.scoreH ?: 0}–${overlay.scoreA ?: 0} ${overlay.away}."
-            "1H", "2H", "ET", "PEN", "LIVE" -> "Live (${overlay.displayClock ?: overlay.statusCode}): ${overlay.home} ${overlay.scoreH ?: 0}–${overlay.scoreA ?: 0} ${overlay.away}."
-            "FT", "AET", "PEN_FT" -> "Full-time: ${overlay.home} ${overlay.scoreH ?: 0}–${overlay.scoreA ?: 0} ${overlay.away}."
+            "1H", "2H", "ET", "PEN", "LIVE" -> "Live (${overlay.displayClock ?: overlay.statusCode}): ${overlay.home} ${overlay.scoreH ?: 0}–${overlay.scoreA ?: 0} ${overlay.away}$penSuffix."
+            "FT", "AET", "PEN_FT" -> "Full-time: ${overlay.home} ${overlay.scoreH ?: 0}–${overlay.scoreA ?: 0} ${overlay.away}$penSuffix."
             else -> existingDetail?.summary ?: "Live feed connected via ESPN."
         }
         val mergedDetail = MatchDetail(
@@ -615,13 +967,15 @@ object LiveMatchClient {
             liveClock = overlay.displayClock,
             statusDetail = overlay.statusDetail,
             lastLiveSyncMillis = overlay.fetchedAtMillis,
-            kickoffMillis = overlay.kickoffMillis
+            kickoffMillis = overlay.kickoffMillis,
+            penH = overlay.penH ?: existingDetail?.penH,
+            penA = overlay.penA ?: existingDetail?.penA
         )
 
         val updatedMatches = feed.matches.toMutableMap().also { it[targetId] = mergedDetail }
         val liveForm = computeLastFiveLeagueForm(updatedFixtures)
         return feed.copy(
-            fixtures = updatedFixtures,
+            fixtures = updatedFixtures.sortedBy { it.kickoffMillis },
             matches = updatedMatches,
             leagueForm = if (liveForm.isNotEmpty()) liveForm else feed.leagueForm
         )
@@ -642,7 +996,7 @@ object LiveMatchClient {
     fun computeGapText(pos: Int, pts: Int, sortedRows: List<StandingRow>): String {
         if (sortedRows.size < 2) return ""
         return when {
-            pos == 1 -> "+${pts - sortedRows[1].pts}"
+            pos == 1 -> "+${pts - sortedRows[1].pts} lead"
             pos >= 14 && sortedRows.size >= 18 -> {
                 val safeLine = if (pos <= 17) sortedRows[17] else sortedRows[16]
                 val diff = pts - safeLine.pts
@@ -699,7 +1053,10 @@ object LiveMatchClient {
             }
             File(context.applicationContext.filesDir, STANDINGS_CACHE_FILE).writeText(wrapper.toString())
             cachedStandings = parsed
+            isOfflineError = false
             parsed
+        }.onFailure {
+            isOfflineError = true
         }
     }
 
@@ -743,19 +1100,9 @@ object LiveMatchClient {
                 }
                 rows.add(
                     StandingRow(
-                        pos = pos,
-                        team = teamName,
-                        p = p,
-                        w = w,
-                        d = d,
-                        l = l,
-                        gf = if (includeGoals) gf else null,
-                        ga = if (includeGoals) ga else null,
-                        gd = gd,
-                        pts = pts,
-                        form = emptyList(),
-                        zone = zone,
-                        note = noteDesc
+                        pos = pos, team = teamName, p = p, w = w, d = d, l = l,
+                        gf = if (includeGoals) gf else null, ga = if (includeGoals) ga else null,
+                        gd = gd, pts = pts, form = emptyList(), zone = zone, note = noteDesc
                     )
                 )
                 if (tid == TEAM_ID || teamName.contains(CLUB_KEYWORD, ignoreCase = true)) {
@@ -812,11 +1159,67 @@ object LiveMatchClient {
         )
     }
 
-    private fun computeRes(home: String, away: String, hs: Int?, `as`: Int?, status: String): String? {
+    private fun fixtureToCacheJson(f: FixtureItem): JSONObject = JSONObject().apply {
+        put("id", f.id); put("month", f.month); put("status", f.status); put("comp", f.comp)
+        put("round", f.round); put("dateIST", f.dateIST); put("timeIST", f.timeIST); put("timeTbc", f.timeTbc)
+        put("home", f.home); put("away", f.away)
+        if (f.hs != null) put("hs", f.hs)
+        if (f.`as` != null) put("as", f.`as`)
+        if (f.res != null) put("res", f.res)
+        put("venue", f.venue)
+        if (f.scorers != null) put("scorers", f.scorers)
+        put("kickoffMillis", f.kickoffMillis)
+        if (f.finishedAtMillis != null) put("finishedAtMillis", f.finishedAtMillis)
+        if (f.detailId != null) put("detailId", f.detailId)
+        if (f.liveClock != null) put("liveClock", f.liveClock)
+        if (f.statusDetail != null) put("statusDetail", f.statusDetail)
+        if (f.penH != null) put("penH", f.penH)
+        if (f.penA != null) put("penA", f.penA)
+    }
+
+    private fun fixtureFromCacheJson(o: JSONObject): FixtureItem = FixtureItem(
+        id = o.optString("id"),
+        month = o.optString("month"),
+        status = o.optString("status", "NS"),
+        comp = o.optString("comp"),
+        round = o.optString("round"),
+        dateIST = o.optString("dateIST"),
+        timeIST = o.optString("timeIST"),
+        timeTbc = o.optBoolean("timeTbc", false),
+        home = o.optString("home"),
+        away = o.optString("away"),
+        hs = if (o.has("hs") && !o.isNull("hs")) o.optInt("hs") else null,
+        `as` = if (o.has("as") && !o.isNull("as")) o.optInt("as") else null,
+        res = if (o.has("res") && !o.isNull("res")) o.optString("res") else null,
+        venue = o.optString("venue"),
+        scorers = if (o.has("scorers") && !o.isNull("scorers")) o.optString("scorers") else null,
+        kickoffMillis = o.optLong("kickoffMillis", 0L),
+        finishedAtMillis = if (o.has("finishedAtMillis") && !o.isNull("finishedAtMillis")) o.optLong("finishedAtMillis") else null,
+        detailId = if (o.has("detailId") && !o.isNull("detailId")) o.optString("detailId") else null,
+        liveClock = if (o.has("liveClock") && !o.isNull("liveClock")) o.optString("liveClock") else null,
+        statusDetail = if (o.has("statusDetail") && !o.isNull("statusDetail")) o.optString("statusDetail") else null,
+        penH = if (o.has("penH") && !o.isNull("penH")) o.optInt("penH") else null,
+        penA = if (o.has("penA") && !o.isNull("penA")) o.optInt("penA") else null
+    )
+
+    private fun computeRes(
+        home: String,
+        away: String,
+        hs: Int?,
+        `as`: Int?,
+        status: String,
+        penH: Int? = null,
+        penA: Int? = null
+    ): String? {
         if (hs == null || `as` == null || status !in MatchStateMachine.FINISHED_CODES) return null
         val isHome = home.contains(CLUB_KEYWORD, ignoreCase = true)
         val our = if (isHome) hs else `as`
         val opp = if (isHome) `as` else hs
+        if (our == opp && status == "PEN_FT" && penH != null && penA != null) {
+            val op = if (isHome) penH else penA
+            val tp = if (isHome) penA else penH
+            if (op != tp) return if (op > tp) "W" else "L"
+        }
         return when {
             our > opp -> "W"
             our == opp -> "D"

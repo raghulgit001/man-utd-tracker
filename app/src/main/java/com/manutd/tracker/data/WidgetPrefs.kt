@@ -18,6 +18,11 @@ object WidgetPrefs {
     private const val KEY_TIER1_CLOSED_ONLY = "w_tier1_closed_only"
     private const val KEY_TW_DEMO = "w_tw_demo"
     private const val KEY_LAST_NOTIFIED = "w_last_notified_story_id"
+    private const val KEY_LAST_MATCH_ALERT = "w_last_match_alert_key"
+    private const val KEY_ALERT_KO = "w_alert_ko"
+    private const val KEY_ALERT_GOALS = "w_alert_goals"
+    private const val KEY_ALERT_CARDS = "w_alert_cards"
+    private const val KEY_ALERT_HTFT = "w_alert_htft"
     private const val KEY_DEMO_PHASE = "w_demo_phase"
     private const val KEY_LAST_SYNC = "last_sync_label"
 
@@ -45,7 +50,11 @@ object WidgetPrefs {
             showTransferWindow = p.getBoolean(KEY_SHOW_TW, true),
             tier1OnlyWhenClosed = p.getBoolean(KEY_TIER1_CLOSED_ONLY, true),
             transferWindowDemo = twDemo,
-            demoPhase = demo
+            demoPhase = demo,
+            matchAlertsKickoff = p.getBoolean(KEY_ALERT_KO, false),
+            matchAlertsGoals = p.getBoolean(KEY_ALERT_GOALS, false),
+            matchAlertsCards = p.getBoolean(KEY_ALERT_CARDS, false),
+            matchAlertsHalfFull = p.getBoolean(KEY_ALERT_HTFT, false)
         )
     }
 
@@ -64,6 +73,10 @@ object WidgetPrefs {
             .putBoolean(KEY_TIER1_CLOSED_ONLY, s.tier1OnlyWhenClosed)
             .putString(KEY_TW_DEMO, s.transferWindowDemo.name)
             .putString(KEY_DEMO_PHASE, s.demoPhase.name)
+            .putBoolean(KEY_ALERT_KO, s.matchAlertsKickoff)
+            .putBoolean(KEY_ALERT_GOALS, s.matchAlertsGoals)
+            .putBoolean(KEY_ALERT_CARDS, s.matchAlertsCards)
+            .putBoolean(KEY_ALERT_HTFT, s.matchAlertsHalfFull)
             .apply()
     }
 
@@ -91,5 +104,12 @@ object WidgetPrefs {
 
     fun setLastNotifiedStoryId(context: Context, id: String) {
         prefs(context).edit().putString(KEY_LAST_NOTIFIED, id).apply()
+    }
+
+    fun getLastMatchAlertKey(context: Context): String? =
+        prefs(context).getString(KEY_LAST_MATCH_ALERT, null)
+
+    fun setLastMatchAlertKey(context: Context, key: String) {
+        prefs(context).edit().putString(KEY_LAST_MATCH_ALERT, key).apply()
     }
 }

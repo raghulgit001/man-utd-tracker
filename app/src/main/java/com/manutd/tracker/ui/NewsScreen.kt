@@ -139,13 +139,15 @@ fun NewsScreen(
                             isSyncing = true
                             scope.launch {
                                 val res = ClubRepository.refreshFromRemote(context)
+                                val liveOk = runCatching { com.manutd.tracker.data.LiveMatchClient.refreshAll(context, force = true) }.getOrDefault(false)
                                 isSyncing = false
-                                res.onSuccess {
+                                if (res.isSuccess || liveOk) {
                                     BarcelonaWidgetUpdater.updateAll(context)
                                     onFeedReloaded()
-                                    Toast.makeText(context, "News synced & widgets updated", Toast.LENGTH_SHORT).show()
-                                }.onFailure { err ->
-                                    Toast.makeText(context, "Sync failed: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
+                                    Toast.makeText(context, "Synced live match, table, news & widgets", Toast.LENGTH_SHORT).show()
+                                } else {
+                                    val msg = res.exceptionOrNull()?.localizedMessage ?: "No connection"
+                                    Toast.makeText(context, "Sync failed: $msg", Toast.LENGTH_LONG).show()
                                 }
                             }
                         },

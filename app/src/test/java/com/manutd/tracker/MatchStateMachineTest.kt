@@ -248,4 +248,44 @@ class MatchStateMachineTest {
         assertEquals(listOf("W", "L", "L", "W", "W"), updated.leagueForm)
         assertEquals(listOf("W", "L", "L", "W", "W"), updated.leagueTable.first { it.pos == 15 }.form)
     }
+
+    @Test
+    fun finishedAtClampingAndShootoutAndScheduleWork() {
+        val ko = sunKo
+        // Fetched 6 hours late (e.g. after updating the app) -> clamped to ko + 120m (NOT ko + 6h!)
+        val lateFt = com.manutd.tracker.data.LiveMatchClient.estimateFinishedAt("FT", ko, ko + 6L * 3_600_000L, null)
+        assertEquals(ko + 120L * 60_000L, lateFt)
+
+        // Bogus cached finishedAt from v1.5.1 (ko + 5h) -> clamped cleanly so widget flips immediately to Brighton!
+        val clamped = com.manutd.tracker.data.LiveMatchClient.estimateFinishedAt("FT", ko, ko + 27L * 3_600_000L, ko + 5L * 3_600_000L)
+        assertEquals(ko + 120L * 60_000L, clamped)
+
+        // After 24h from clamped real FT -> widget rolls over cleanly to Brighton!
+        val rolled = MatchStateMachine.resolveWidgetState(
+            listOf(sampleFixtures()[0].copy(status = "FT", hs = 2, `as` = 0, finishedAtMillis = clamped), sampleFixtures()[1]),
+            ko + 26L * 3_600_000L + 60_000L
+        )!!
+        assertEquals(WidgetMode.COUNTDOWN, rolled.mode)
+        assertEquals("bha-mun", rolled.fixture.id)
+
+        // Penalty shootout winner is WIN (not DRAW!) and formats scoreText cleanly
+        val penWin = sampleFixtures()[0].copy(status = "PEN_FT", hs = 1, `as` = 1, penH = 5, penA = 4)
+        assertEquals("WIN", penWin.clubOutcome)
+        assertEquals("1 – 1 (5–4 pen)", penWin.scoreText)
+
+        // Schedule sync updates rescheduled Brighton kickoff
+        val movedKo = MatchStateMachine.parseUtcIso("2027-01-02T12:30:00Z")!!
+        val reschedFeed = com.manutd.tracker.data.LiveMatchClient.applySchedule(
+            BarcelonaFeed(
+                version = "2026-12-28", season = "2026–27", coach = "Mauricio Pochettino", streakText = "4W 5D 9L",
+                leaguePos = 15, leaguePts = 17, leagueGap = "+4 vs 18th", leagueForm = listOf("W", "L", "L", "W", "W"),
+                uclPos = 20, uclPts = 8, broadcastIndia = emptyMap(), availability = emptyList(), matches = emptyMap(),
+                fixtures = sampleFixtures(), leagueTable = emptyList(), uclTable = emptyList(),
+                squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+            ),
+            listOf(sampleFixtures()[1].copy(id = "espn-401878728", kickoffMillis = movedKo, timeIST = "6:00 PM IST"))
+        )
+        assertEquals(movedKo, reschedFeed.fixtures.first { it.id == "bha-mun" }.kickoffMillis)
+        assertEquals("6:00 PM IST", reschedFeed.fixtures.first { it.id == "bha-mun" }.timeIST)
+    }
 }

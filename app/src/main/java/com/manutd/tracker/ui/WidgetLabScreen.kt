@@ -364,6 +364,46 @@ fun WidgetLabScreen(
                     }
                 }
                 SettingToggleRow(
+                    title = "Match Alert: Kickoff",
+                    subtitle = "Notify when match kicks off (respects Spoiler Blur)",
+                    checked = settings.matchAlertsKickoff
+                ) { enable ->
+                    if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    updateSettings(settings.copy(matchAlertsKickoff = enable))
+                }
+                SettingToggleRow(
+                    title = "Match Alert: Goals",
+                    subtitle = "Notify on live goals scored",
+                    checked = settings.matchAlertsGoals
+                ) { enable ->
+                    if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    updateSettings(settings.copy(matchAlertsGoals = enable))
+                }
+                SettingToggleRow(
+                    title = "Match Alert: Red Cards",
+                    subtitle = "Notify on sendings-off",
+                    checked = settings.matchAlertsCards
+                ) { enable ->
+                    if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    updateSettings(settings.copy(matchAlertsCards = enable))
+                }
+                SettingToggleRow(
+                    title = "Match Alert: HT / FT",
+                    subtitle = "Notify at halftime & full time",
+                    checked = settings.matchAlertsHalfFull
+                ) { enable ->
+                    if (enable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) notifLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    updateSettings(settings.copy(matchAlertsHalfFull = enable))
+                }
+                SettingToggleRow(
                     title = "Transfer Window Countdown",
                     subtitle = "Auto-shows 100h before open, final 100h & hides when closed",
                     checked = settings.showTransferWindow
@@ -450,14 +490,15 @@ fun WidgetLabScreen(
                             isSyncing = true
                             scope.launch {
                                 val res = ClubRepository.refreshFromRemote(context)
+                                val liveOk = runCatching { com.manutd.tracker.data.LiveMatchClient.refreshAll(context, force = true) }.getOrDefault(false)
                                 isSyncing = false
-                                res.onSuccess { stamp ->
-                                    syncLabel = stamp
+                                if (res.isSuccess || liveOk) {
+                                    syncLabel = res.getOrNull() ?: "Live ESPN synced"
                                     BarcelonaWidgetUpdater.updateAll(context)
                                     onFeedReloaded()
-                                    Toast.makeText(context, "Feed synced & widgets updated", Toast.LENGTH_SHORT).show()
-                                }.onFailure { err ->
-                                    Toast.makeText(context, "Sync failed: ${err.localizedMessage}", Toast.LENGTH_LONG).show()
+                                    Toast.makeText(context, "Live match, table, news & widgets synced", Toast.LENGTH_SHORT).show()
+                                } else {
+                                    Toast.makeText(context, "Sync failed: ${res.exceptionOrNull()?.localizedMessage ?: "No connection"}", Toast.LENGTH_LONG).show()
                                 }
                             }
                         },

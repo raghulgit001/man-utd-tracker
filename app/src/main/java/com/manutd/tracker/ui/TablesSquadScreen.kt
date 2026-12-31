@@ -81,7 +81,7 @@ fun TablesSquadScreen(feed: BarcelonaFeed) {
                 RoadmapCard(
                     title = "PREMIER LG",
                     main = "#${feed.leaguePos} · ${feed.leaguePts} pts",
-                    sub = "${feed.leagueGap} lead",
+                    sub = feed.leagueGap,
                     accent = UtdColors.BlueBright,
                     modifier = Modifier.weight(1f)
                 )
@@ -103,7 +103,7 @@ fun TablesSquadScreen(feed: BarcelonaFeed) {
                     modifier = Modifier.weight(1f)
                 )
                 RoadmapCard(
-                    title = "SUPERFA CUP",
+                    title = "EFL CUP",
                     main = feed.cup2Status,
                     sub = feed.cup2Note,
                     accent = UtdColors.GarnetBright,

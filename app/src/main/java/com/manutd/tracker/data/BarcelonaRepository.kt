@@ -41,9 +41,20 @@ object ClubRepository {
             cachedFeed = parsed
             parsed
         }
+        val schedule = LiveMatchClient.loadCachedSchedule(appContext)
+        val history = LiveMatchClient.loadCachedHistory(appContext)
         val overlay = LiveMatchClient.loadCachedOverlay(appContext)
         val standings = LiveMatchClient.loadCachedStandings(appContext)
-        return LiveMatchClient.applyStandings(LiveMatchClient.applyOverlay(base, overlay), standings)
+        return LiveMatchClient.applyStandings(
+            LiveMatchClient.applyOverlay(
+                LiveMatchClient.applyHistory(
+                    LiveMatchClient.applySchedule(base, schedule),
+                    history
+                ),
+                overlay
+            ),
+            standings
+        )
     }
 
     suspend fun refreshFromRemote(context: Context): Result<String> = withContext(Dispatchers.IO) {

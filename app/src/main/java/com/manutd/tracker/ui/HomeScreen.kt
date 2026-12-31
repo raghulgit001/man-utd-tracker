@@ -333,6 +333,14 @@ fun HomeScreen(
                                     fontWeight = FontWeight.Black,
                                     fontFamily = FontFamily.Monospace
                                 )
+                                if (match.penH != null && match.penA != null) {
+                                    Text(
+                                        "(${match.penH}–${match.penA} pen)",
+                                        color = UtdColors.Gold,
+                                        fontSize = 11.5.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                }
                                 when {
                                     showLiveScore -> {
                                         val syncedAgo = match.lastLiveSyncMillis?.let {

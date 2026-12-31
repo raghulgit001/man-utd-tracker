@@ -32,8 +32,8 @@ class NewsSyncWorker(
     override suspend fun doWork(): Result {
         val ctx = applicationContext
         val syncResult = ClubRepository.refreshFromRemote(ctx)
-        val stResult = runCatching { LiveMatchClient.refreshStandings(ctx, minIntervalMs = 0L) }.getOrNull()
-        if (syncResult.isSuccess || stResult?.isSuccess == true) {
+        val liveOk = runCatching { LiveMatchClient.refreshAll(ctx, force = true) }.getOrDefault(false)
+        if (syncResult.isSuccess || liveOk) {
             runCatching { BarcelonaWidgetUpdater.updateAll(ctx) }
             val settings = WidgetPrefs.loadWidgetSettings(ctx)
             if (settings.tier1Notifications) {

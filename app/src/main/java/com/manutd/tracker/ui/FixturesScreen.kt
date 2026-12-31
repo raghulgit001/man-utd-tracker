@@ -62,8 +62,11 @@ fun FixturesScreen(
     var summaryFixture by remember { mutableStateOf<FixtureItem?>(null) }
 
     val filtered = feed.fixtures.filter { f ->
+        val st = f.status.uppercase()
         (compFilter == "ALL" || f.comp == compFilter) &&
-            (statusFilter == "ALL" || (statusFilter == "UP" && f.status == "NS") || (statusFilter == "FT" && f.status == "FT"))
+            (statusFilter == "ALL" ||
+                (statusFilter == "UP" && st == "NS") ||
+                (statusFilter == "FT" && st in com.manutd.tracker.data.MatchStateMachine.FINISHED_CODES))
     }
     val grouped = filtered.groupBy { it.month }
 
@@ -93,13 +96,14 @@ fun FixturesScreen(
             }
             items(list, key = { it.id }) { f ->
                 val hasFullReport = f.detailId == f.id && feed.matches.containsKey(f.id)
+                val isFin = f.status.uppercase() in com.manutd.tracker.data.MatchStateMachine.FINISHED_CODES
                 FixtureRowCard(
                     f = f,
                     hasFullReport = hasFullReport,
                     spoilersHidden = spoilersHidden,
                     onClick = {
                         if (hasFullReport) onOpenMatch(f.id)
-                        else if (f.status == "FT") summaryFixture = f
+                        else if (isFin) summaryFixture = f
                     },
                     onAddCalendar = {
                         runCatching {
@@ -245,6 +249,8 @@ private fun FixtureRowCard(
                 ) {
                     val label = when {
                         f.status == "NS" -> "VS"
+                        f.status == "POSTP" -> "POSTP"
+                        f.status == "CANC" || f.status == "ABD" -> "CANC"
                         isLive && (f.hs == null || f.`as` == null) -> "LIVE"
                         spoilersHidden && !isLive -> "? – ?"
                         else -> f.scoreText

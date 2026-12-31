@@ -125,7 +125,9 @@ data class FixtureItem(
     val finishedAtMillis: Long?,
     val detailId: String?,
     val liveClock: String? = null,
-    val statusDetail: String? = null
+    val statusDetail: String? = null,
+    val penH: Int? = null,
+    val penA: Int? = null
 ) {
     val clubOutcome: String?
         get() {
@@ -134,6 +136,11 @@ data class FixtureItem(
             val clubHome = home.contains("Manchester United", ignoreCase = true)
             val bs = if (clubHome) h else a
             val os = if (clubHome) a else h
+            if (bs == os && status.equals("PEN_FT", ignoreCase = true) && penH != null && penA != null) {
+                val bp = if (clubHome) penH else penA
+                val op = if (clubHome) penA else penH
+                if (bp != op) return if (bp > op) "WIN" else "LOSS"
+            }
             return when {
                 bs > os -> "WIN"
                 bs == os -> "DRAW"
@@ -142,7 +149,11 @@ data class FixtureItem(
         }
 
     val scoreText: String
-        get() = if (hs != null && `as` != null) "$hs – ${`as`}" else "–"
+        get() = when {
+            hs == null || `as` == null -> "–"
+            penH != null && penA != null -> "$hs – ${`as`} ($penH–$penA pen)"
+            else -> "$hs – ${`as`}"
+        }
 }
 
 data class MatchDetail(
@@ -181,7 +192,9 @@ data class MatchDetail(
     val liveClock: String? = null,
     val statusDetail: String? = null,
     val lastLiveSyncMillis: Long? = null,
-    val kickoffMillis: Long = 0L
+    val kickoffMillis: Long = 0L,
+    val penH: Int? = null,
+    val penA: Int? = null
 )
 
 data class PotmInfo(val num: Int, val name: String, val team: String, val rating: Double, val note: String)
@@ -268,7 +281,11 @@ data class WidgetSettings(
     val showTransferWindow: Boolean = true,
     val tier1OnlyWhenClosed: Boolean = true,
     val transferWindowDemo: TransferWindowDemo = TransferWindowDemo.AUTO,
-    val demoPhase: DemoPhase = DemoPhase.REAL
+    val demoPhase: DemoPhase = DemoPhase.REAL,
+    val matchAlertsKickoff: Boolean = false,
+    val matchAlertsGoals: Boolean = false,
+    val matchAlertsCards: Boolean = false,
+    val matchAlertsHalfFull: Boolean = false
 )
 
 data class WidgetDisplayState(

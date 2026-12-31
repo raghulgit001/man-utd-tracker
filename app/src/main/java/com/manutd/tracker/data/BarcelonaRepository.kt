@@ -42,7 +42,8 @@ object ClubRepository {
             parsed
         }
         val overlay = LiveMatchClient.loadCachedOverlay(appContext)
-        return LiveMatchClient.applyOverlay(base, overlay)
+        val standings = LiveMatchClient.loadCachedStandings(appContext)
+        return LiveMatchClient.applyStandings(LiveMatchClient.applyOverlay(base, overlay), standings)
     }
 
     suspend fun refreshFromRemote(context: Context): Result<String> = withContext(Dispatchers.IO) {

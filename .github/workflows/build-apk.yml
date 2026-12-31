@@ -50,13 +50,11 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Man Utd FC v1.5.0 (Latest Build)
+          name: Man Utd FC v1.5.1 (Latest Build)
           make_latest: "true"
           body: |
-            ## Man Utd FC v1.5.0 — Real Live Match Tracking & Stoppage-Time Clock
-            - **Real ESPN Live Match Feed (no API key needed)**: Pulls live score, exact referee clock (including stoppage time like `45'+3'`, `45'+11'`, `90'+7'`), `1H`/`HT`/`2H`/`ET`/`PEN`/`FT` status, goals, red/yellow cards, substitutions, play-by-play commentary, Starting XI/bench, and boxscore stats across **Premier League, Champions League, FA Cup & EFL Cup**
-            - **No More Fake Halftime Clock**: Widgets and Match Center display the real referee-driven clock & halftime whistle — and fall back honestly to `● LIVE · SYNC` / `● AWAITING FT` if offline instead of counting straight through HT to `90'`
-            - **30s Matchday Auto-Polling + Background Widget Refresh**: Auto-refreshes every 30s inside the app and every 60s via widget refresh during live games
-            - **Auto-Select Active/Next Match**: App now opens automatically to the live match, or a match finished in the last 24h, or the next upcoming fixture (never stuck on an old hardcoded match)
-            - **Includes v1.4.0 Transfer Window 100h Countdown**: 4-state Premier League window banner, auto-hiding `2×2`/`4×2`/`4×1` widget strips, and off-window Tier 1 rumour filter
+            ## Man Utd FC v1.5.1 — Instant Live Standings, Points & Last-5 Form
+            - **Live ESPN Standings Sync**: Automatically updates **Premier League & UCL rank, points, gap, W-D-L record, and full Tables** right at full time, on app open, and via widget/background refresh (cached locally — e.g. `#15 · 17 pts · 4W 5D 9L · +4 vs 18th` right after Sunderland 2–0!)
+            - **Live Last-5 Form Strip**: Recomputes the top-bar last 5 league results immediately when a match hits `FT` (`W L L W W`)
+            - **Includes v1.5.0 Real Live Tracking**: Exact referee clock & stoppage time (`45'+3'`, `90'+7'`), `HT`/`2H`/`FT` status, 30s matchday polling, and auto-select active/next match
           files: man-utd-tracker.apk

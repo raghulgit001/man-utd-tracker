@@ -208,4 +208,44 @@ class MatchStateMachineTest {
         )
         assertEquals("bha-mun", picked)
     }
+
+    @Test
+    fun liveStandingsAndFormUpdateCleanly() {
+        val baseFeed = BarcelonaFeed(
+            version = "2026-12-28", season = "2026–27", coach = "Mauricio Pochettino", streakText = "3W 5D 9L",
+            leaguePos = 17, leaguePts = 14, leagueGap = "+1 vs 18th", leagueForm = listOf("L", "W", "L", "L", "W"),
+            uclPos = 20, uclPts = 8,
+            broadcastIndia = emptyMap(), availability = emptyList(), matches = emptyMap(),
+            fixtures = listOf(
+                sampleFixtures()[0].copy(id = "f1", kickoffMillis = sunKo - 20L * 86_400_000L, status = "FT", res = "L"),
+                sampleFixtures()[0].copy(id = "f2", kickoffMillis = sunKo - 16L * 86_400_000L, status = "FT", res = "W"),
+                sampleFixtures()[0].copy(id = "f3", kickoffMillis = sunKo - 12L * 86_400_000L, status = "FT", res = "L"),
+                sampleFixtures()[0].copy(id = "f4", kickoffMillis = sunKo - 8L * 86_400_000L, status = "FT", res = "L"),
+                sampleFixtures()[0].copy(id = "f5", kickoffMillis = sunKo - 3L * 86_400_000L, status = "FT", res = "W"),
+                sampleFixtures()[0].copy(id = "mun-sun", kickoffMillis = sunKo, status = "FT", hs = 2, `as` = 0, res = "W")
+            ),
+            leagueTable = emptyList(), uclTable = emptyList(),
+            squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+        )
+        val table = (1..18).map { rank ->
+            when (rank) {
+                15 -> com.manutd.tracker.data.StandingRow(15, "Manchester United", 18, 4, 5, 9, 25, 35, "-10", 17, emptyList(), null, null)
+                18 -> com.manutd.tracker.data.StandingRow(18, "Fulham", 18, 2, 7, 9, 16, 29, "-13", 13, emptyList(), "rel", "Relegation")
+                else -> com.manutd.tracker.data.StandingRow(rank, "Team $rank", 18, 6, 4, 8, 20, 20, "0", 22, emptyList(), null, null)
+            }
+        }
+        val overlay = com.manutd.tracker.data.LiveStandingsOverlay(
+            leagueTable = table, leaguePos = 15, leaguePts = 17,
+            leagueGap = com.manutd.tracker.data.LiveMatchClient.computeGapText(15, 17, table),
+            streakText = "4W 5D 9L", uclTable = emptyList(), uclPos = null, uclPts = null,
+            fetchedAtMillis = sunKo + 7200_000L
+        )
+        val updated = com.manutd.tracker.data.LiveMatchClient.applyStandings(baseFeed, overlay)
+        assertEquals(15, updated.leaguePos)
+        assertEquals(17, updated.leaguePts)
+        assertEquals("+4 vs 18th", updated.leagueGap)
+        assertEquals("4W 5D 9L", updated.streakText)
+        assertEquals(listOf("W", "L", "L", "W", "W"), updated.leagueForm)
+        assertEquals(listOf("W", "L", "L", "W", "W"), updated.leagueTable.first { it.pos == 15 }.form)
+    }
 }

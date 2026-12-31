@@ -44,11 +44,26 @@ data class LiveMatchOverlay(
     val awaySubs: List<BenchPlayer>
 )
 
+data class LiveStandingsOverlay(
+    val leagueTable: List<StandingRow>,
+    val leaguePos: Int?,
+    val leaguePts: Int?,
+    val leagueGap: String?,
+    val streakText: String?,
+    val uclTable: List<StandingRow>,
+    val uclPos: Int?,
+    val uclPts: Int?,
+    val fetchedAtMillis: Long
+)
+
 object LiveMatchClient {
     private const val TAG = "LiveMatchClient"
     private const val CACHE_FILE = "live_match_overlay.json"
+    private const val STANDINGS_CACHE_FILE = "live_standings_overlay.json"
     private const val TEAM_ID = "360" // Manchester United ESPN team ID
     private const val CLUB_KEYWORD = "manchester united"
+    private const val DOMESTIC_SLUG = "eng.1"
+    private const val DOMESTIC_LEAGUE = "Premier League"
 
     private val LEAGUES = listOf(
         "eng.1" to "Premier League",
@@ -61,7 +76,13 @@ object LiveMatchClient {
     private var cachedOverlay: LiveMatchOverlay? = null
 
     @Volatile
+    private var cachedStandings: LiveStandingsOverlay? = null
+
+    @Volatile
     private var lastAttemptMillis: Long = 0L
+
+    @Volatile
+    private var lastStandingsAttemptMillis: Long = 0L
 
     fun loadCachedOverlay(context: Context): LiveMatchOverlay? {
         cachedOverlay?.let { return it }
@@ -598,7 +619,197 @@ object LiveMatchClient {
         )
 
         val updatedMatches = feed.matches.toMutableMap().also { it[targetId] = mergedDetail }
-        return feed.copy(fixtures = updatedFixtures, matches = updatedMatches)
+        val liveForm = computeLastFiveLeagueForm(updatedFixtures)
+        return feed.copy(
+            fixtures = updatedFixtures,
+            matches = updatedMatches,
+            leagueForm = if (liveForm.isNotEmpty()) liveForm else feed.leagueForm
+        )
+    }
+
+    fun computeLastFiveLeagueForm(fixtures: List<FixtureItem>): List<String> {
+        return fixtures
+            .filter {
+                it.comp.equals(DOMESTIC_LEAGUE, ignoreCase = true) &&
+                    it.status.uppercase(Locale.ENGLISH) in MatchStateMachine.FINISHED_CODES &&
+                    !it.res.isNullOrBlank()
+            }
+            .sortedBy { it.kickoffMillis }
+            .takeLast(5)
+            .map { it.res!!.uppercase(Locale.ENGLISH) }
+    }
+
+    fun computeGapText(pos: Int, pts: Int, sortedRows: List<StandingRow>): String {
+        if (sortedRows.size < 2) return ""
+        return when {
+            pos == 1 -> "+${pts - sortedRows[1].pts}"
+            pos >= 14 && sortedRows.size >= 18 -> {
+                val safeLine = if (pos <= 17) sortedRows[17] else sortedRows[16]
+                val diff = pts - safeLine.pts
+                val target = if (pos <= 17) "18th" else "17th"
+                val sign = if (diff >= 0) "+" else ""
+                "$sign$diff vs $target"
+            }
+            else -> {
+                val diff = pts - sortedRows[0].pts
+                "$diff vs 1st"
+            }
+        }
+    }
+
+    fun loadCachedStandings(context: Context): LiveStandingsOverlay? {
+        cachedStandings?.let { return it }
+        return runCatching {
+            val f = File(context.applicationContext.filesDir, STANDINGS_CACHE_FILE)
+            if (!f.exists() || f.length() < 40) return null
+            val wrapper = JSONObject(f.readText())
+            val leagueJson = wrapper.optString("leagueJson")
+            val uclJson = wrapper.optString("uclJson").ifBlank { null }
+            val fetchedAt = wrapper.optLong("fetchedAtMillis", 0L)
+            if (leagueJson.isBlank()) return null
+            val parsed = parseStandingsJson(leagueJson, uclJson, fetchedAt)
+            cachedStandings = parsed
+            parsed
+        }.onFailure {
+            Log.w(TAG, "Failed reading cached standings overlay", it)
+        }.getOrNull()
+    }
+
+    suspend fun refreshStandings(
+        context: Context,
+        minIntervalMs: Long = 120_000L
+    ): Result<LiveStandingsOverlay?> = withContext(Dispatchers.IO) {
+        val now = System.currentTimeMillis()
+        if (now - lastStandingsAttemptMillis < minIntervalMs && cachedStandings != null) {
+            return@withContext Result.success(cachedStandings)
+        }
+        lastStandingsAttemptMillis = now
+
+        runCatching {
+            val leagueJson = httpGet("https://site.api.espn.com/apis/v2/sports/soccer/$DOMESTIC_SLUG/standings")
+            val uclJson = runCatching {
+                httpGet("https://site.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings")
+            }.getOrNull()
+            val fetchedNow = System.currentTimeMillis()
+            val parsed = parseStandingsJson(leagueJson, uclJson, fetchedNow) ?: return@runCatching cachedStandings
+            val wrapper = JSONObject().apply {
+                put("fetchedAtMillis", fetchedNow)
+                put("leagueJson", leagueJson)
+                if (uclJson != null) put("uclJson", uclJson)
+            }
+            File(context.applicationContext.filesDir, STANDINGS_CACHE_FILE).writeText(wrapper.toString())
+            cachedStandings = parsed
+            parsed
+        }
+    }
+
+    private fun parseStandingsTable(rawJson: String?, includeGoals: Boolean): Triple<List<StandingRow>, JSONObject?, String?> {
+        if (rawJson.isNullOrBlank()) return Triple(emptyList(), null, null)
+        return runCatching {
+            val root = JSONObject(rawJson)
+            val entries = root.optJSONArray("children")
+                ?.optJSONObject(0)
+                ?.optJSONObject("standings")
+                ?.optJSONArray("entries") ?: return Triple(emptyList(), null, null)
+            val rows = mutableListOf<StandingRow>()
+            var clubStats: JSONObject? = null
+            var clubStreak: String? = null
+            for (i in 0 until entries.length()) {
+                val e = entries.optJSONObject(i) ?: continue
+                val teamObj = e.optJSONObject("team") ?: continue
+                val tid = teamObj.optString("id")
+                val teamName = teamObj.optString("displayName")
+                val statsMap = mutableMapOf<String, String>()
+                val statsArr = e.optJSONArray("stats") ?: JSONArray()
+                for (j in 0 until statsArr.length()) {
+                    val s = statsArr.optJSONObject(j) ?: continue
+                    statsMap[s.optString("name")] = s.optString("displayValue")
+                }
+                val pos = statsMap["rank"]?.toIntOrNull() ?: (i + 1)
+                val p = statsMap["gamesPlayed"]?.toIntOrNull() ?: 0
+                val w = statsMap["wins"]?.toIntOrNull() ?: 0
+                val d = statsMap["ties"]?.toIntOrNull() ?: 0
+                val l = statsMap["losses"]?.toIntOrNull() ?: 0
+                val gf = statsMap["pointsFor"]?.toIntOrNull()
+                val ga = statsMap["pointsAgainst"]?.toIntOrNull()
+                val gd = statsMap["pointDifferential"] ?: "0"
+                val pts = statsMap["points"]?.toIntOrNull() ?: 0
+                val noteDesc = e.optJSONObject("note")?.optString("description")?.takeIf { it.isNotBlank() }
+                val zone = when {
+                    noteDesc?.contains("Champions League", true) == true -> "ucl"
+                    noteDesc?.contains("Europa", true) == true -> "uel"
+                    noteDesc?.contains("Relegation", true) == true -> "rel"
+                    else -> null
+                }
+                rows.add(
+                    StandingRow(
+                        pos = pos,
+                        team = teamName,
+                        p = p,
+                        w = w,
+                        d = d,
+                        l = l,
+                        gf = if (includeGoals) gf else null,
+                        ga = if (includeGoals) ga else null,
+                        gd = gd,
+                        pts = pts,
+                        form = emptyList(),
+                        zone = zone,
+                        note = noteDesc
+                    )
+                )
+                if (tid == TEAM_ID || teamName.contains(CLUB_KEYWORD, ignoreCase = true)) {
+                    clubStats = JSONObject().apply {
+                        put("pos", pos)
+                        put("pts", pts)
+                    }
+                    clubStreak = "${w}W ${d}D ${l}L"
+                }
+            }
+            Triple(rows.sortedBy { it.pos }, clubStats, clubStreak)
+        }.getOrDefault(Triple(emptyList(), null, null))
+    }
+
+    fun parseStandingsJson(leagueJson: String, uclJson: String?, fetchedAtMillis: Long): LiveStandingsOverlay? {
+        val (leagueRows, clubLeague, streak) = parseStandingsTable(leagueJson, includeGoals = true)
+        if (leagueRows.isEmpty()) return null
+        val (uclRows, clubUcl, _) = parseStandingsTable(uclJson, includeGoals = false)
+        val lPos = clubLeague?.optInt("pos")
+        val lPts = clubLeague?.optInt("pts")
+        val gap = if (lPos != null && lPts != null) computeGapText(lPos, lPts, leagueRows) else null
+        return LiveStandingsOverlay(
+            leagueTable = leagueRows,
+            leaguePos = lPos,
+            leaguePts = lPts,
+            leagueGap = gap?.ifBlank { null },
+            streakText = streak,
+            uclTable = uclRows,
+            uclPos = clubUcl?.optInt("pos"),
+            uclPts = clubUcl?.optInt("pts"),
+            fetchedAtMillis = fetchedAtMillis
+        )
+    }
+
+    fun applyStandings(feed: BarcelonaFeed, standings: LiveStandingsOverlay?): BarcelonaFeed {
+        if (standings == null) return feed
+        val form = computeLastFiveLeagueForm(feed.fixtures).ifEmpty { feed.leagueForm }
+        val updatedLeagueTable = if (standings.leagueTable.isNotEmpty()) {
+            standings.leagueTable.map { row ->
+                if (row.team.contains(CLUB_KEYWORD, ignoreCase = true)) row.copy(form = form) else row
+            }
+        } else feed.leagueTable
+        val updatedUclTable = if (standings.uclTable.isNotEmpty()) standings.uclTable else feed.uclTable
+        return feed.copy(
+            leaguePos = standings.leaguePos ?: feed.leaguePos,
+            leaguePts = standings.leaguePts ?: feed.leaguePts,
+            leagueGap = standings.leagueGap ?: feed.leagueGap,
+            leagueForm = form,
+            streakText = standings.streakText ?: feed.streakText,
+            leagueTable = updatedLeagueTable,
+            uclPos = standings.uclPos ?: feed.uclPos,
+            uclPts = standings.uclPts ?: feed.uclPts,
+            uclTable = updatedUclTable
+        )
     }
 
     private fun computeRes(home: String, away: String, hs: Int?, `as`: Int?, status: String): String? {

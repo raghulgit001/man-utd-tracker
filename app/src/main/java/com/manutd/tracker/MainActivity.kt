@@ -188,7 +188,13 @@ private fun ManUtdApp(
                     context,
                     minIntervalMs = if (firstPass) 0L else 25_000L
                 )
-                if (res.isSuccess) {
+                val freshOverlay = res.getOrNull()
+                val shouldSyncStandings = firstPass ||
+                    (freshOverlay != null && freshOverlay.statusCode in MatchStateMachine.FINISHED_CODES)
+                val stRes = if (shouldSyncStandings) {
+                    LiveMatchClient.refreshStandings(context, minIntervalMs = if (firstPass) 0L else 60_000L)
+                } else null
+                if (res.isSuccess || (stRes?.isSuccess == true)) {
                     val refreshed = onReloadFeed()
                     feed = refreshed
                     if (!userManuallyPickedMatch && deepLinkMatchId.isNullOrBlank()) {

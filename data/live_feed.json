@@ -23,14 +23,58 @@
   "cup2Note": "Lost at home after 2–0 lead",
   "newsTicker": [
     {
-      "id": "mun-8adb5dd6bd",
+      "id": "mun-2ac26c4922",
       "tag": "TRANSFER",
-      "headline": "Fabrizio Romano reveals Real Madrid decision on selling ex-Chelsea star to Man Utd after 'surprise talks'",
+      "headline": "Fabrizio Romano confirms Man Utd star is joining Real Madrid – ‘here we go’",
+      "source": "TEAMtalk",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYWh0WHBMSENfbEJDaUVBOTU5U2VsSWlZZkNWSkkyWGc4eHFIMzdCSUE0ZHRzTDNwTmZhcHduaWxOOWt6M0w0MVE2eTRFSjcxZTBsNzlScnJDMklSTC1xMHRRWGN0QWpiazBybjlUMjFBbDNrbmFiYl9EamRQMTBQbEZqaHk4R0NYWlh2aWZXYndrMzNBLWtKb19SUWxhdGtUbU15UkRiSlY2WUJ3Y09JS3U1R1U?oc=5",
+      "publishedAtUtc": "2026-12-31T16:33:41Z",
+      "isBreaking": true
+    },
+    {
+      "id": "mun-97aac55418",
+      "tag": "TRANSFER",
+      "headline": "Man Utd: Romano reveals 'here we go' for first 2027 transfer as Real Madrid deal 'signed and sealed'",
       "source": "Football365",
       "journalist": "Fabrizio Romano",
       "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOelVsOTBuSzRkSF9lbEctT3pCSGFkM3JPdC1scmljak50aU5hN0tFaEl4SkxXWFp4dGR5ODlIZ05pX3RjLVVFVW45YnlZY2dSbDJiaGQyU25CWE9MOXdaRjU1T05XSlJXdThDcG1pT0dOVVJMTXQwYUI2cGpka2U2QXdVQ2UxbTR3andKMS1yNEpfRjVZQ3NuX2lya21kZTh2alRhOXZwR3hXMms?oc=5",
-      "publishedAtUtc": "2026-12-30T23:28:42Z",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSTFyaTJwVkFjYkpBRWJjS2pya0ktcFF1TUFPVlo4TS1wenRPM1NGWDV6WTFHbzViaF94WFZ2cVJXOWNoNXJfQWdjZE1XZzNnNENWdjUxYng3RXJqSktGeUdCcEJNQ1VyX3dnOUVhN0hvelpWVGUzSWtDVk5kRlNobTNRMlZ4WE1nbzFFY0NJUXlCUllVb0tMNF9ILUw0VGE1RzhOcjVNWlU1cl9udzFz?oc=5",
+      "publishedAtUtc": "2026-12-31T16:26:07Z",
+      "isBreaking": true
+    },
+    {
+      "id": "mun-1dacd2bbab",
+      "tag": "TRANSFER",
+      "headline": "Romano drops stunning Lukaku to Man Utd transfer update after green light to leave Fenerbahce",
+      "source": "Football365",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQXzBPZmh1ZE54ZEsxRVNoVnhUUkwtNjBJUlFhUzNRdWNmMVBQU1NFakQ1aGFUcG53cXpPM3VFb2l6c2l0LU9TSlFUYTJLb3JSaGNLc3JFSDE3NDNNZ3lJV1NiQU40NVlxYW04Z1JIbmhNdmozYjR3RjZ2NnpkUmppWHc4d2h3Qk1FN2l1R0ltczZ0dUxack1zdW1rX0lNSHlJOE9vNEdydDlEMDFPb01xMlh4LS1seXlKTV9yNlVjc29vS0xO?oc=5",
+      "publishedAtUtc": "2026-12-31T15:09:08Z",
+      "isBreaking": true
+    },
+    {
+      "id": "mun-bec48b3bbe",
+      "tag": "CLUB",
+      "headline": "David Ornstein: Paul Pogba, 33, issues big Man Utd warning",
+      "source": "Dave.Sport",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE15ajdyWVlNcFV1eVd6aFI2V3JGd1M3Um9FMUNuaE5seFVuenlLNkRjbXVlNnQ0VGFGdVFwcE5mUmRvZVQ0NVg4Z1lmeVdnY1RYRkJJZ241WlVRLWpzTS1JU3ZwZURVeHZjTXpGaDFZaUZER3A2?oc=5",
+      "publishedAtUtc": "2026-12-31T13:22:03Z",
+      "isBreaking": true
+    },
+    {
+      "id": "mun-069a55aaa5",
+      "tag": "TRANSFER",
+      "headline": "Manchester United \"will not make it easy\" to sign Bayern-linked Rashford",
+      "source": "Yahoo Sports",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWjFISkZ4a2hJUWRVcndpTlJ4WjVxaHdlMWpUcDVWSFdNRXJqZC13cmFjQ01tN3N4VElBZWJmcG1TMHBpUDdlSVdFX3ZZX1Bsb3ZtXzRnVGtVM28tUTZpZ0lodlBuVDBaalp1YS1sY3c2X0MtQnN0VU1rV1NrQ1VjdHJzNG9GZk1GUHlIMzBoaWM?oc=5",
+      "publishedAtUtc": "2026-12-31T11:11:00Z",
       "isBreaking": true
     },
     {
@@ -67,28 +111,6 @@
       "isBreaking": true
     },
     {
-      "id": "mun-9bcbfb5a16",
-      "tag": "TRANSFER",
-      "headline": "Man Utd ‘Offered’ Former Chelsea Center Back in Avalanche of Transfer Contacts",
-      "source": "Sports Illustrated",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNN1Ftc1haZ1h4M3F4UjBJSlNJeE9iNWdjd2NQLXhZOU9oenM1RlpQMVJENUFLYXh6bUpzbWlBWkhFRHRCcEhwNGd5aVhtYzVPclJHY3ZqWHNaalhodGNIUktjYjJBOHBheFd3bnBwLXNmNXdfY1Fzak5PbnBJRlRrSl96X2w0OE9DSVhiemdPTHowUXRnS3ZDZGRKR2w?oc=5",
-      "publishedAtUtc": "2026-12-30T14:30:00Z",
-      "isBreaking": true
-    },
-    {
-      "id": "mun-2673e3edd3",
-      "tag": "CLUB",
-      "headline": "Man Utd: Romano reveals 'reality' on Watkins joining Red Devils in January as 'very clear' decision reached",
-      "source": "TEAMtalk",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONGV2UFpNOE15eDdDSGtpaDRXQkc5dFdTYVByeXJ4Ni1qLTVHdkJka3U1LWtsbC1qUXNaQ3lHWTRhWVBKMHJMZ2dTR1BSaVIzZDNlYkU1dC1LMGx5d1B1RWRJMm9KRDFXZVlVa0tjUko0Q2RQY3d4RG8xenRnUlZ1cjk5d1lZQ1RfWGxEVFgxc0FPakJWbS1IU2I4aWU4SkdtVUtxUkdDWE1WRk9TTnVQZmc1amM1MDNmZGxac0FNU0I?oc=5",
-      "publishedAtUtc": "2026-12-30T12:52:51Z",
-      "isBreaking": true
-    },
-    {
       "id": "mun-cb5ab3efd6",
       "tag": "TRANSFER",
       "headline": "Fabrizio Romano: Man Utd Offered Chance to Sign English Defender In 'Very Cheap' Deal",
@@ -97,17 +119,6 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQblNuU1pJLWRfZ3dPalpaNlVNOW1DRVJ2WmlDcDZYR0xjZnA4Q25Edm9RTzZTOWZkNkJESWItN0tfQ3RVSUxGYWdGWVROVzdaeDQ4bG5ESl9HVGdxMmphNzdJSXBjZHZmMU9MVXdDNjIxbnhJNmJSUVdSY1JFZWVvWHp3aHVJeTVG?oc=5",
       "publishedAtUtc": "2026-12-30T07:15:19Z",
-      "isBreaking": true
-    },
-    {
-      "id": "mun-4f80059141",
-      "tag": "TRANSFER",
-      "headline": "Man Utd’s transfer targets must fix one major weakness",
-      "source": "The Telegraph",
-      "journalist": "Tier 1 Beat",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQb0dubmpxVDNSYjF3bnFieXp3MVladUxZLUJKSldORm5sa253WEl2NlFuWVEzOUtsMUJDRDNpVTBfNmFjcGRWc21QQ1ZWODF5TmF6c2xKSTVKWV8tbFBPVGo4dzJwb3c3Z3prdE9XcHd2d3A3X3NqVmQ4Q3QwRWFKRlVfRW53VUtCV2ttQkJBNFJXRVBIRFQwYURMcDJIQ29xblhMMzBfNng?oc=5",
-      "publishedAtUtc": "2026-12-29T12:26:00Z",
       "isBreaking": true
     },
     {
@@ -130,17 +141,6 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5jVEdqTEd0X3UtZ3FkeHdNWnNXZjdteWJhWE1aNWtMbXNGbjlsYk5wWHRBQzNYTXRXS3FIVHczMHdRdHQzZ2NQTnFIbVFtUVhEVF8wc0U3RDR3czU2OHdPeFA3NjZ6QlBw?oc=5",
       "publishedAtUtc": "2026-12-28T17:25:57Z",
-      "isBreaking": false
-    },
-    {
-      "id": "mun-8369d7bc08",
-      "tag": "TRANSFER",
-      "headline": "Fabrizio Romano confirms Manchester United interest in Borussia Dortmund star",
-      "source": "BVB Buzz",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOYmFLaDVMX3kxTmJTZUt2T1R2N2JkMkNIX002WkJCbWRlOEgxOEFMWEM0Y1BCeURCNzVEMy1hZzh3ZWJLME05a09LQUtfVlZwOXJQazQ1SjlRSExtcVVzeUFSQ19faV80ckppRWRBTGRhUTdpc1BpeXNLdHNjdWFpMm95dkRkaWVkNFYwVnJuOFluT01KV2VVckxRZWQ1TFlhb2d3ZGhJenoxeWJWa0FF?oc=5",
-      "publishedAtUtc": "2026-12-28T16:35:20Z",
       "isBreaking": false
     },
     {
@@ -188,6 +188,17 @@
       "isBreaking": false
     },
     {
+      "id": "mun-89c694685c",
+      "tag": "CLUB",
+      "headline": "Manchester United ‘always attractive’ for potential transfers, says Mauricio Pochettino - The Athletic",
+      "source": "The New York Times",
+      "journalist": "Laurie Whitwell",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZ0dyRDJUQ0Z6ekJZQU05Zk1idjVfS0c4OHJlX3FjSXNnT0dBVEI5UVpiYkduaUhON2pRX2kyeHlrMUwwYlhzcm1ENjBHeFE3R05za1ZvanJGT2xrOTgtaDVwbzUwakJ1aEdBVHNtOWZxVWRCYkFxM01ubzhNVUtfcjNQM2pCYjFBWHI5akpjeUpIc09HLTctTm5yTV9iUHhMY3c?oc=5",
+      "publishedAtUtc": "2026-12-28T08:00:00Z",
+      "isBreaking": false
+    },
+    {
       "id": "mun-acddae664a",
       "tag": "TRANSFER",
       "headline": "Man Utd January Transfer DealSheet: Latest on Quansah and Mateta interest ahead of window - The Athletic",
@@ -195,6 +206,17 @@
       "journalist": "Laurie Whitwell",
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUEpuVlZ2aGRnUG1BMGJkeHdpb3RrWG5ienpFMnFsWXBkN0FlZDVQcFpubDhobzdkd0dEX01XdmFScDV1XzB1aUdTbUgtN1EzTFBQT1NDOTRtOXFkY3BSOXlfZndwZy1jVXhGb1VOTnhobGc1UEhqTkROaTdZYTBTUWF4aWVMRzI4UktsekxiUDJXb0g4bnotMUtzNTViRXNuTjBhdjVwOEgyazI3?oc=5",
+      "publishedAtUtc": "2026-12-28T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "mun-7993bc43bd",
+      "tag": "CLUB",
+      "headline": "Manchester United expected to receive seven-figure fee for JJ Gabriel from Real Madrid - The Athletic",
+      "source": "The New York Times",
+      "journalist": "Laurie Whitwell",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNDlNSGdUSTJGcVVPMEw1b1BqZkx1a1VqbkozTmJvUkZvN1paLWpwaDc5ZE9UbENLZlo2YU1SR2FWSmVnUDd5am45T3U2MzlBUXJhckNmM2l1YnZrak5JWWxRdUNRQlFzVkpIWkxZTFJWQUV4VG1JV2s1Vl92b1BZNENFYm1jWWcyZlUtSkRtM1U3azl6bTBWalpGWGxEZw?oc=5",
       "publishedAtUtc": "2026-12-28T08:00:00Z",
       "isBreaking": false
     },
@@ -262,28 +284,6 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yQVQtOUFzSGh1UFRqRzQ2Ykc3bmVIMHcwVGp2d1Q3SFZBLVZsUkJuTXZFeXdJbmpuYlIxX0p4OGI2cmVOV1V5LWh2b21lSG5UMFNxVWdwUlM0LS00Y1ZnSUNOLW0wTFI4?oc=5",
       "publishedAtUtc": "2026-12-22T08:00:00Z",
-      "isBreaking": false
-    },
-    {
-      "id": "mun-ad8bafaa0d",
-      "tag": "TRANSFER",
-      "headline": "Man United’s January budget: David Ornstein issues major update",
-      "source": "Yahoo Sports",
-      "journalist": "David Ornstein",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPT2NNOGhIdERUV1lNNDYwUlEta01zRkVldDAzYjUtdnBCQnlRTklndktaRkU2WE1NQzRnY1dGV2ZxVDhFeTlka0ZIVDFIc2hnN21fSHl6QUVjVjFpakI2WlNKM0hOcFR1ZjFCUlFMX2lQOWhHQ3JjRVUtRS1vOXZJU2lTSENvRmctNVJ3VXRzTk8?oc=5",
-      "publishedAtUtc": "2026-12-21T10:17:00Z",
-      "isBreaking": false
-    },
-    {
-      "id": "mun-d842e2458c",
-      "tag": "CLUB",
-      "headline": "Man Utd won't make signings for sake of it",
-      "source": "Yahoo Sports",
-      "journalist": "Simon Stone",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxObHVXLThJSEVzS2hNREN1TkdfX0RINjVuRHRta0IySXl3akJNTlhsVXVJMDVXblNoZmVBeTVZM1p3SDE4QUw4cDVpVjktMTdNa05KSWlKX2xXeGw3RFpQZndJYy13dEtXZGdUemhLTF92TGtTeWptRHFpNVBvblRocGtnSVBDbU1ob2c?oc=5",
-      "publishedAtUtc": "2026-12-21T08:00:00Z",
       "isBreaking": false
     }
   ],
@@ -4864,7 +4864,7 @@
       "value": "1"
     }
   ],
-  "newsUpdatedAtUtc": "2026-12-31T06:39:11Z",
+  "newsUpdatedAtUtc": "2026-12-31T17:17:43Z",
   "uclExitedAtUtc": null,
   "cup1ExitedAtUtc": null,
   "cup2ExitedAtUtc": "2026-09-16T20:58:00Z",

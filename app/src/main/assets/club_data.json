@@ -23,6 +23,61 @@
   "cup2Note": "Lost at home after 2–0 lead",
   "newsTicker": [
     {
+      "id": "mun-c8c8511bdd",
+      "tag": "CLUB",
+      "headline": "Fabrizio Romano announces two Man Utd transfers",
+      "source": "FootballTransfers.com",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUkpzTzdrY1NRRDgyNFpxaWJUUWpNdWpuX0UwYV9fMy1GdG0xQkVaazAtbEd6YmlINllpajYzYXNuTmJVdUFSUmRnVlp4dnUwMUgxRktTbk9OTDdmMTlPU0cxTzhlNE1TZGh1czBRVmt4VWRONk9QTGRMZlVqTWZ1ekZ4eklVdGctd2oyVXZOd3o4cURNSUxPNjBDclk3YjAyRWNPREMyaW9ScFJwWldXejk1UHp4cWtXUUg3UE13Nk9POVVZ?oc=5",
+      "publishedAtUtc": "2027-01-01T17:01:00Z",
+      "isBreaking": true
+    },
+    {
+      "id": "mun-c5c0454d9b",
+      "tag": "TRANSFER",
+      "headline": "Man Utd in ‘danger’ with ‘massive’ transfer story brewing – Fabrizio Romano",
+      "source": "Football365",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcGpyTGRKNHRDZDMtTFdVeE16SFJkYUU0UEc1UkptQUdJRXRuanFGSU5lNHhuOWlwNVFnU2ZfYTlCMDhiRVVpR2M3cEhzbzBaeEp6dzVReGpLQ2kzMHNxWVk3VW1sdGZDTFdiNEZIT2RMRml5X3JYQnZPY0g3dzdBM0RJOW50OTJkZENNYThSTXZuTElwSkduMDR3?oc=5",
+      "publishedAtUtc": "2027-01-01T11:46:09Z",
+      "isBreaking": true
+    },
+    {
+      "id": "mun-0108c12399",
+      "tag": "CLUB",
+      "headline": "Man Utd: Fabrizio Romano reveals ‘massive story’ about to engulf United",
+      "source": "TEAMtalk",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOTJKTVR6R0U0dzRYRktFNGpRVk1Rd3NIZ3paSWI5QVNOcjhSQjZ6eUYyb1o0T1NMTzR5Z0lFMU1xUTR2d2puTndSXzNMOXJ4eVptMWFDSHRBOWtMV2J3aXB0WnpyV1V3QU50TE5LVGZ3Nzl5UnZENDRyYUNKRHkzMFV3ODJCdEM2dllBZEtGeEdma2RnR0ZRdkwxVHJZUUhjYTh2YlBVYUx5Tlg4Zi1vbUlicG9NeFcwY0E?oc=5",
+      "publishedAtUtc": "2027-01-01T11:03:41Z",
+      "isBreaking": true
+    },
+    {
+      "id": "mun-5a62e62d2a",
+      "tag": "TRANSFER",
+      "headline": "Romano: Man Utd Hold Talks With Agent of Champions League Captain Over January Move",
+      "source": "GiveMeSport",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOX0xaWTk4VnJLdFRVckNFTldRWEd3NUtNV0YzUjFZZmFPSnVnbVpNU1dLekhZMGNUWlJUZ3drM3ZCX3paVXhIVXlRQmZScXNMUHJDcmNXRktjaVE4RmtvN21DMDVKQk82a1hmNTQ3QXo3OU0wN1ZJa0ZLY1F6LTNYQWhnWVZhcWU0ZHBWVHpZd1VOUQ?oc=5",
+      "publishedAtUtc": "2027-01-01T09:16:09Z",
+      "isBreaking": true
+    },
+    {
+      "id": "mun-a7f1473a76",
+      "tag": "TRANSFER",
+      "headline": "Everton offer to pay Roberto Fernandez release clause as Man Utd, Arsenal chances of hijack revealed",
+      "source": "Football365",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQRDdSY2RjN19nS21tOGE3UXl2c2pNSFJBVldXU0s0bW81NDJiZFJTeU5XQTlRZlVFRk9mY0VXVGJMNWNlMlNOUldTY29Vdm5obm5iTHVTcXQ2TmRTR2drUktHWEtxd3RESlI3OGlsVFNxWXBkRUlEa3RFdGljeDRqa2JlQktjX1VnX3dER3lSaWIyR1cwTjl6dU9ENmNqZXpsR3hDblFxVlYyTmV0Z2tIVmxSYTR4QQ?oc=5",
+      "publishedAtUtc": "2026-12-31T19:13:20Z",
+      "isBreaking": true
+    },
+    {
       "id": "mun-dedf5864e3",
       "tag": "TRANSFER",
       "headline": "Real Madrid sign JJ Gabriel from Manchester United",
@@ -78,39 +133,6 @@
       "isBreaking": true
     },
     {
-      "id": "mun-127b6c674c",
-      "tag": "TRANSFER",
-      "headline": "Man Utd transfer: Romano gives stunning double exit update – ‘It’s a difficult situation’",
-      "source": "Football365",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbXRTR3NCSHdvM0N6Qlk3SFAwd1Z0cWMzeU9tTkNTMmxkRnltd19sejlZNmFqSFhtSEx5dEhPcU5EV3d3X0tqZHNlOWw5N1JpX2I3XzhGczE5S2d2dl9pZElMclVPajVheGRRWTF2RkF5TG9uMXRRNmFZdUxTcE1lWUFIZ3NZNU9s?oc=5",
-      "publishedAtUtc": "2026-12-31T08:38:20Z",
-      "isBreaking": true
-    },
-    {
-      "id": "mun-ead9fc4581",
-      "tag": "TRANSFER",
-      "headline": "Man Utd told how to sign Nico Schlotterbeck in January as Fabrizio Romano reveals 'crazy' update",
-      "source": "Football365",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQM1k2cUUzU291NWhlRjR4MDZ2eXBMLWt6R3JtY3VqWWtvbkp6elFzbGc3R2VTcnktRmJXUXJBT2JhLUxrV281dzFRd3AyUHd1TzZFUENtTndYZWdwLTFvUmVyWThJS2Q0cHY2ZmRtQS0tSV81RWlsYjU4RVJVVFJvdlV5SHZSYWFSMGFCS185OHR2OG82WjJGTkE1bDNndWZScGpUUWNQQ2RFVEJYeEtEZm50eFdHWFF3eFE?oc=5",
-      "publishedAtUtc": "2026-12-31T07:08:31Z",
-      "isBreaking": true
-    },
-    {
-      "id": "mun-8adb5dd6bd",
-      "tag": "TRANSFER",
-      "headline": "Fabrizio Romano reveals Real Madrid decision on selling ex-Chelsea star to Man Utd after 'surprise talks'",
-      "source": "Football365",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOelVsOTBuSzRkSF9lbEctT3pCSGFkM3JPdC1scmljak50aU5hN0tFaEl4SkxXWFp4dGR5ODlIZ05pX3RjLVVFVW45YnlZY2dSbDJiaGQyU25CWE9MOXdaRjU1T05XSlJXdThDcG1pT0dOVVJMTXQwYUI2cGpka2U2QXdVQ2UxbTR3andKMS1yNEpfRjVZQ3NuX2lya21kZTh2alRhOXZwR3hXMms?oc=5",
-      "publishedAtUtc": "2026-12-30T18:27:18Z",
-      "isBreaking": true
-    },
-    {
       "id": "mun-b38836c6ad",
       "tag": "TRANSFER",
       "headline": "Romano: Man Utd Hold 'Surprise' Talks With Real Madrid About Signing Two Stars",
@@ -119,28 +141,6 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTWhOUHNKSFg4NUMwTWJCdl9SREhURWtOSFNPck55MVVfTlhxd0VkM2ZUZzlNNXpoSTFUUVJsZ2szeElibE8xZ0xhbXJuQXpDbXN3SEVjTTRqTE9ES1d0TXZtUGFGSVFPMzVJYXVKNm05cVQzU0dCcUJNQzFicXNzclRZZzZzcWhRTHg0UVBMbUtyUQ?oc=5",
       "publishedAtUtc": "2026-12-30T17:16:28Z",
-      "isBreaking": true
-    },
-    {
-      "id": "mun-cb5ab3efd6",
-      "tag": "TRANSFER",
-      "headline": "Fabrizio Romano: Man Utd Offered Chance to Sign English Defender In 'Very Cheap' Deal",
-      "source": "GiveMeSport",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQblNuU1pJLWRfZ3dPalpaNlVNOW1DRVJ2WmlDcDZYR0xjZnA4Q25Edm9RTzZTOWZkNkJESWItN0tfQ3RVSUxGYWdGWVROVzdaeDQ4bG5ESl9HVGdxMmphNzdJSXBjZHZmMU9MVXdDNjIxbnhJNmJSUVdSY1JFZWVvWHp3aHVJeTVG?oc=5",
-      "publishedAtUtc": "2026-12-30T07:15:19Z",
-      "isBreaking": true
-    },
-    {
-      "id": "mun-50039cbf65",
-      "tag": "TRANSFER",
-      "headline": "Man Utd dealt huge January blow as Fabrizio Romano confirms official transfer u-turn",
-      "source": "FootballTransfers.com",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOMEplZ1ZvRHQxZkg2ekY5ZEdNeW0tN0xhRlM4VEwzUGZqRWNJdmhOMXZSNF9ONlNFMGpJV1I2ekR0emt1d3JFcjFVeXV6YjRNZy15SUkwVWdiOEJKbl9RbGdJNWdpQVJ4TUIxWE5YUXViX3plY3hiVF9heVR3dmxaamtZbkdlQzJMZFlZT0o3SkVzRS03NFRpQzM4TWZOVU1keks3ZmVvLWlxLTZ1TldMNnlrYWtmbnhMSmRXZk5pZ0U3ekhfWXg0ZjBjbGNnMVRxd3FqM1hoaXMwWllPTjRpSGZ5UW1RbVRoakFaRlJGdk9HdHpvU3ZsbF9oSQ?oc=5",
-      "publishedAtUtc": "2026-12-28T18:01:00Z",
       "isBreaking": false
     },
     {
@@ -155,6 +155,17 @@
       "isBreaking": false
     },
     {
+      "id": "mun-13fb438016",
+      "tag": "TRANSFER",
+      "headline": "Romano reveals Man Utd, PSG 'calls' for shock transfer as January deal will be sealed on one condition",
+      "source": "Football365",
+      "journalist": "Fabrizio Romano",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPLXluOFZ4N2ptVDBBc252YzQ3eVNmSlp6eTItYkRPNHFjUWliVXF1c0VpZ1BTazFfTWdKdGxTMGdfdjdSdkhKVEZ6YldZcjFueHp0VUZVSGNENmYwWkp1WFBCbFM3VW1WYmJ3Wm85SVp4UXFXMTdtd0dVOTBQdWl3MGsweWhwQ0E?oc=5",
+      "publishedAtUtc": "2026-12-28T12:32:47Z",
+      "isBreaking": false
+    },
+    {
       "id": "mun-d37768683a",
       "tag": "CLUB",
       "headline": "Tielemans backing Rashford to extend Man Utd scoring run",
@@ -163,17 +174,6 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPcFNEN1I0N0dhV1E5a09YNXo4VDIwSld6eW53MXpvVjBhZ2V1ZlNFYVhES2x1TnJZNjFUblAtcXZ6dmZBNXQtSjZySHR0MUFUWkRaR1JMZE96d0F6Wkk2Qy1WRmQ5ZGNGTjkzQ1o1djAtSFpBQnVpdmhQV1Zsd3JONzdDLWpzc3pMOEJvdkZNMUNqaFJIbFlxSg?oc=5",
       "publishedAtUtc": "2026-12-28T12:09:21Z",
-      "isBreaking": false
-    },
-    {
-      "id": "mun-104c68e9b2",
-      "tag": "TRANSFER",
-      "headline": "Manchester United activate option to extend Bruno Fernandes contract - The Athletic",
-      "source": "The New York Times",
-      "journalist": "David Ornstein",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLXBMY2VBeWU4NXp3MzdVVl82MDdLWjN2MlVmUzNNYUlHX2VCQ3lWRDZpZ1dLXzVKOUI3dWpqMzhfOXFxaWctdF9QNE95WThVM3NFLUdSa1pOQUhhQ3pIOWhQaV9jYXBkVEMyRURTZXhMV3p1T29UeWpLRkFwekxpNzl3VjAwY1hWTjA1U0xRRkQwTlJNdEh0YVhWT2hteUZQRkx0cw?oc=5",
-      "publishedAtUtc": "2026-12-28T08:00:00Z",
       "isBreaking": false
     },
     {
@@ -254,28 +254,6 @@
       "isBreaking": false
     },
     {
-      "id": "mun-05bb867dab",
-      "tag": "TRANSFER",
-      "headline": "Man Utd reach decision on selling Rashford to Bayern in January after Ornstein confirms interest",
-      "source": "Football365",
-      "journalist": "David Ornstein",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMnI0SjdJUHZZMWljeGdzeTRlLXp6M05wb0dFSWpkTDJfV1huTHFmMi12bGdWRlRiRzByWkxXN1pvR3dGc0lwRnNlYUZXaTRzSm5aT25RQ3FiN1RaMXc3cFFhM1pDbHpsMTZPdTMtczM0Ty1RbjBqQ1dFbFlqRlM3NUZRVER1U2dHRXdWQnlRMTZXSV9QSkpZdm1EaVhrMUx2?oc=5",
-      "publishedAtUtc": "2026-12-26T18:43:01Z",
-      "isBreaking": false
-    },
-    {
-      "id": "mun-d70cebaeb9",
-      "tag": "TRANSFER",
-      "headline": "David Ornstein: Bayern Munich Make Contact to Sign 'Unbelievable' Man Utd Star in January",
-      "source": "GiveMeSport",
-      "journalist": "David Ornstein",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOY29kandCYUg3U0NvOElGQkozcTJOMV9wX1paQ0R1dUUxTGtIQmFUczJKQ2ltZEpfZGxwS2QtMUpQaFBRUHUwcmVYNFVTSkNsZXpDTjRvd3JTQnBGN3V6VTJYZmdZQnBNWURRQ0RndkxBY3FPSmRHTnBJakl6ZkVrVC1wc2ZqUUQwSHlUVTBPYkgzZEhtT3VVWA?oc=5",
-      "publishedAtUtc": "2026-12-26T18:03:57Z",
-      "isBreaking": false
-    },
-    {
       "id": "mun-d95fa4e579",
       "tag": "CLUB",
       "headline": "‘Conversations Are Taking Place’ - David Ornstein Shares Behind-The-Scenes Update Out of Man Utd",
@@ -284,6 +262,28 @@
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQaEM2QTI2SmE4dFZCSmJmb3ZRalRDcElZOTk0ZDBqdEs0Z3AwR01XU09waFl2T3VNeTVLaThYbWRkc0dWd1V3OGFtVHo3djVuUXJHOU9XMzQyTkxjYllQYlVzQTd3NzVXQ0hQTkk3UXo4aEJsRXlnTWxZdFFWMlQ4cUh3ZG92UUl5TlE?oc=5",
       "publishedAtUtc": "2026-12-22T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "mun-01590cf2f1",
+      "tag": "TRANSFER",
+      "headline": "Ivan Toney: Man Utd consider move for Al-Ahli's England striker",
+      "source": "BBC",
+      "journalist": "Simon Stone",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yQVQtOUFzSGh1UFRqRzQ2Ykc3bmVIMHcwVGp2d1Q3SFZBLVZsUkJuTXZFeXdJbmpuYlIxX0p4OGI2cmVOV1V5LWh2b21lSG5UMFNxVWdwUlM0LS00Y1ZnSUNOLW0wTFI4?oc=5",
+      "publishedAtUtc": "2026-12-22T08:00:00Z",
+      "isBreaking": false
+    },
+    {
+      "id": "mun-d842e2458c",
+      "tag": "CLUB",
+      "headline": "Man Utd won't make signings for sake of it",
+      "source": "Yahoo Sports",
+      "journalist": "Simon Stone",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxObHVXLThJSEVzS2hNREN1TkdfX0RINjVuRHRta0IySXl3akJNTlhsVXVJMDVXblNoZmVBeTVZM1p3SDE4QUw4cDVpVjktMTdNa05KSWlKX2xXeGw3RFpQZndJYy13dEtXZGdUemhLTF92TGtTeWptRHFpNVBvblRocGtnSVBDbU1ob2c?oc=5",
+      "publishedAtUtc": "2026-12-21T08:00:00Z",
       "isBreaking": false
     }
   ],
@@ -4864,7 +4864,7 @@
       "value": "1"
     }
   ],
-  "newsUpdatedAtUtc": "2027-01-01T07:06:25Z",
+  "newsUpdatedAtUtc": "2027-01-01T17:32:33Z",
   "uclExitedAtUtc": null,
   "cup1ExitedAtUtc": null,
   "cup2ExitedAtUtc": "2026-09-16T20:58:00Z",

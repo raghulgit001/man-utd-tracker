@@ -23,6 +23,17 @@
   "cup2Note": "Lost at home after 2–0 lead",
   "newsTicker": [
     {
+      "id": "mun-96380e744b",
+      "tag": "TRANSFER",
+      "headline": "Chido Obi returns to Manchester United from Willem II after loan terminated early",
+      "source": "The New York Times",
+      "journalist": "Laurie Whitwell",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNelc0SUFYc0l5NHFiZUd1LUY5eDJ3ZWxpZDFhZmdNT21LSXBZZ1U2NWg1RjVWYmsxSHFXWnZmTVFhRktmT3ZZWjdPaVNIdVNaUVY4NE1fVGpQcDk1YVNWUnBlWm9JbDUyd2g1S2VpbUxnVGZqajNCUHhzNll0WFlCN0ZRS1lablk0TTItZWpFWUtrcEtxN3VnalA0UjhFX0FKZDhqNw?oc=5",
+      "publishedAtUtc": "2027-01-01T21:34:10Z",
+      "isBreaking": true
+    },
+    {
       "id": "mun-c8c8511bdd",
       "tag": "CLUB",
       "headline": "Fabrizio Romano announces two Man Utd transfers",
@@ -89,6 +100,17 @@
       "isBreaking": true
     },
     {
+      "id": "mun-d9094bfc0e",
+      "tag": "TRANSFER",
+      "headline": "JJ Gabriel transfer: Real Madrid agree deal to sign 16-year-old from Manchester United",
+      "source": "BBC",
+      "journalist": "Simon Stone",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1iMTBvSXVDbGM1RE43cnVYRThQX2ZzSGZvX3ZOa043VzgtTTZlZVpKbFVOVmI1U1R1ZW80cDFQbHVUNWJuZHhLeGUxODlvMWpwQkxENFQ5V21oLUFpdUJCS2kyQUNCVjli?oc=5",
+      "publishedAtUtc": "2026-12-31T16:28:02Z",
+      "isBreaking": true
+    },
+    {
       "id": "mun-97aac55418",
       "tag": "TRANSFER",
       "headline": "Man Utd: Romano reveals 'here we go' for first 2027 transfer as Real Madrid deal 'signed and sealed'",
@@ -122,26 +144,15 @@
       "isBreaking": true
     },
     {
-      "id": "mun-934cd8c0ad",
+      "id": "mun-069a55aaa5",
       "tag": "TRANSFER",
-      "headline": "Romano drops bombshell on Man Utd signing Lukaku after transfer greenlit",
-      "source": "TEAMtalk",
+      "headline": "Manchester United \"will not make it easy\" to sign Bayern-linked Rashford",
+      "source": "Yahoo Sports",
       "journalist": "Fabrizio Romano",
       "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOd0U0eXJjSjlOMzhlRkY1WlIyaVdFLU9LQ2RSMHVydXZ1dXNVVzNNNnFjVDl2OUNfM3N3WFdCYkpNbDZhbDFjTjZ4T05FSE5YcTViLUtCbFhQMFNfSkxoZDNNQUtXcVVUS1hrOGsxM1Fiem9NVWZYSHV2NlE5WWhJb3Vzd01qU0lPc1ZOczNicU5nd2hkWU0zUU5VcE1WTFVGR0JaZ0xhQk5XN084ZjhFN3RzZEhEUHE5emt2dWZnWGNfMmFBSUVFUXhuSUU4SUk?oc=5",
-      "publishedAtUtc": "2026-12-31T12:09:41Z",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWjFISkZ4a2hJUWRVcndpTlJ4WjVxaHdlMWpUcDVWSFdNRXJqZC13cmFjQ01tN3N4VElBZWJmcG1TMHBpUDdlSVdFX3ZZX1Bsb3ZtXzRnVGtVM28tUTZpZ0lodlBuVDBaalp1YS1sY3c2X0MtQnN0VU1rV1NrQ1VjdHJzNG9GZk1GUHlIMzBoaWM?oc=5",
+      "publishedAtUtc": "2026-12-31T11:11:00Z",
       "isBreaking": true
-    },
-    {
-      "id": "mun-b38836c6ad",
-      "tag": "TRANSFER",
-      "headline": "Romano: Man Utd Hold 'Surprise' Talks With Real Madrid About Signing Two Stars",
-      "source": "GiveMeSport",
-      "journalist": "Fabrizio Romano",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPTWhOUHNKSFg4NUMwTWJCdl9SREhURWtOSFNPck55MVVfTlhxd0VkM2ZUZzlNNXpoSTFUUVJsZ2szeElibE8xZ0xhbXJuQXpDbXN3SEVjTTRqTE9ES1d0TXZtUGFGSVFPMzVJYXVKNm05cVQzU0dCcUJNQzFicXNzclRZZzZzcWhRTHg0UVBMbUtyUQ?oc=5",
-      "publishedAtUtc": "2026-12-30T17:16:28Z",
-      "isBreaking": false
     },
     {
       "id": "mun-edaddee6b5",
@@ -177,35 +188,13 @@
       "isBreaking": false
     },
     {
-      "id": "mun-c0689287fe",
+      "id": "mun-104c68e9b2",
       "tag": "TRANSFER",
-      "headline": "Bayern Munich weighing up move for Marcus Rashford from Manchester United",
+      "headline": "Manchester United activate option to extend Bruno Fernandes contract - The Athletic",
       "source": "The New York Times",
       "journalist": "David Ornstein",
       "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQeklTYkFZb3B0bXZXbkIzUEtEUkRnRURjZFlqeW9ZX0hRb05xb0FMYUpyRDFRcWphWDhHVF8xU0lNbXgybjNEd2FIMFFwUmRjYjFZTnA2VnJsMHV0NjZuaDdUWDhiVktBS0pTNjVkZXNmWGZwZDkxRmljV2IydVVWYjlCbnI4bE9kM0gyRkFOQ0ZRYnVfS0s0LVBpa1hPNFl1QXc?oc=5",
-      "publishedAtUtc": "2026-12-28T08:00:00Z",
-      "isBreaking": false
-    },
-    {
-      "id": "mun-7b0bcbbff2",
-      "tag": "CLUB",
-      "headline": "Manchester United. Bottom. But better - The Athletic",
-      "source": "The New York Times",
-      "journalist": "Laurie Whitwell",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOWlDalFlWlN1ZldYUFJwWjlRSmxhZmU4MW5fNWE5bVpEM1REb0xBb29iT2hBVjZjTWtYVjF2bTRVQnUwQXAzY0xBSjhnM015VHhVTjRMaWd2bFc5VldRZWpvMW9Rb1BtZG9XVzNqZjgyVS1DWFJQQU40WUNDZlFIWk1nbllWOXBkTTE3WDQtMlJ6QXZuY05zaHJrdXZSMDFuOUhtRzZpYWJXT0tMSF9xLThENlEwNk1TWnp6SGl2eUc?oc=5",
-      "publishedAtUtc": "2026-12-28T08:00:00Z",
-      "isBreaking": false
-    },
-    {
-      "id": "mun-47448d69ce",
-      "tag": "CLUB",
-      "headline": "Inside Man Utd’s annual staff meeting: Berrada channeling Churchill, pin badges and pay concerns - The Athletic",
-      "source": "The New York Times",
-      "journalist": "Laurie Whitwell",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPMk5iamZYakQ4bWxBR2RrenNkMHZITlFsNWtsVTNBaEFMbi1kRDA2SElhMVVHRW4wa242WHpjRjI1S2NLRzFQNVZoc1d5TXQyMkdFb2gyUW9xRVJzdjZQUy1WZmxpRGFZWDIwdnNyYUIxMncxTVlURWpQWGFFZzRQN016VU80c3lfTUZFTEJsOHZyTjVuc3l1VFhNWUZ6dzdGOEozaUNVTnBIOTFR?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQLXBMY2VBeWU4NXp3MzdVVl82MDdLWjN2MlVmUzNNYUlHX2VCQ3lWRDZpZ1dLXzVKOUI3dWpqMzhfOXFxaWctdF9QNE95WThVM3NFLUdSa1pOQUhhQ3pIOWhQaV9jYXBkVEMyRURTZXhMV3p1T29UeWpLRkFwekxpNzl3VjAwY1hWTjA1U0xRRkQwTlJNdEh0YVhWT2hteUZQRkx0cw?oc=5",
       "publishedAtUtc": "2026-12-28T08:00:00Z",
       "isBreaking": false
     },
@@ -217,17 +206,6 @@
       "journalist": "Laurie Whitwell",
       "tier": 1,
       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUEpuVlZ2aGRnUG1BMGJkeHdpb3RrWG5ienpFMnFsWXBkN0FlZDVQcFpubDhobzdkd0dEX01XdmFScDV1XzB1aUdTbUgtN1EzTFBQT1NDOTRtOXFkY3BSOXlfZndwZy1jVXhGb1VOTnhobGc1UEhqTkROaTdZYTBTUWF4aWVMRzI4UktsekxiUDJXb0g4bnotMUtzNTViRXNuTjBhdjVwOEgyazI3?oc=5",
-      "publishedAtUtc": "2026-12-28T08:00:00Z",
-      "isBreaking": false
-    },
-    {
-      "id": "mun-7993bc43bd",
-      "tag": "CLUB",
-      "headline": "Manchester United expected to receive seven-figure fee for JJ Gabriel from Real Madrid - The Athletic",
-      "source": "The New York Times",
-      "journalist": "Laurie Whitwell",
-      "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNDlNSGdUSTJGcVVPMEw1b1BqZkx1a1VqbkozTmJvUkZvN1paLWpwaDc5ZE9UbENLZlo2YU1SR2FWSmVnUDd5am45T3U2MzlBUXJhckNmM2l1YnZrak5JWWxRdUNRQlFzVkpIWkxZTFJWQUV4VG1JV2s1Vl92b1BZNENFYm1jWWcyZlUtSkRtM1U3azl6bTBWalpGWGxEZw?oc=5",
       "publishedAtUtc": "2026-12-28T08:00:00Z",
       "isBreaking": false
     },
@@ -254,6 +232,28 @@
       "isBreaking": false
     },
     {
+      "id": "mun-05bb867dab",
+      "tag": "TRANSFER",
+      "headline": "Man Utd reach decision on selling Rashford to Bayern in January after Ornstein confirms interest",
+      "source": "Football365",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMnI0SjdJUHZZMWljeGdzeTRlLXp6M05wb0dFSWpkTDJfV1huTHFmMi12bGdWRlRiRzByWkxXN1pvR3dGc0lwRnNlYUZXaTRzSm5aT25RQ3FiN1RaMXc3cFFhM1pDbHpsMTZPdTMtczM0Ty1RbjBqQ1dFbFlqRlM3NUZRVER1U2dHRXdWQnlRMTZXSV9QSkpZdm1EaVhrMUx2?oc=5",
+      "publishedAtUtc": "2026-12-26T18:43:01Z",
+      "isBreaking": false
+    },
+    {
+      "id": "mun-d70cebaeb9",
+      "tag": "TRANSFER",
+      "headline": "David Ornstein: Bayern Munich Make Contact to Sign 'Unbelievable' Man Utd Star in January",
+      "source": "GiveMeSport",
+      "journalist": "David Ornstein",
+      "tier": 1,
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOY29kandCYUg3U0NvOElGQkozcTJOMV9wX1paQ0R1dUUxTGtIQmFUczJKQ2ltZEpfZGxwS2QtMUpQaFBRUHUwcmVYNFVTSkNsZXpDTjRvd3JTQnBGN3V6VTJYZmdZQnBNWURRQ0RndkxBY3FPSmRHTnBJakl6ZkVrVC1wc2ZqUUQwSHlUVTBPYkgzZEhtT3VVWA?oc=5",
+      "publishedAtUtc": "2026-12-26T18:03:57Z",
+      "isBreaking": false
+    },
+    {
       "id": "mun-d95fa4e579",
       "tag": "CLUB",
       "headline": "‘Conversations Are Taking Place’ - David Ornstein Shares Behind-The-Scenes Update Out of Man Utd",
@@ -276,13 +276,13 @@
       "isBreaking": false
     },
     {
-      "id": "mun-d842e2458c",
+      "id": "mun-7b0bcbbff2",
       "tag": "CLUB",
-      "headline": "Man Utd won't make signings for sake of it",
-      "source": "Yahoo Sports",
-      "journalist": "Simon Stone",
+      "headline": "Manchester United. Bottom. But better - The Athletic",
+      "source": "The New York Times",
+      "journalist": "Laurie Whitwell",
       "tier": 1,
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxObHVXLThJSEVzS2hNREN1TkdfX0RINjVuRHRta0IySXl3akJNTlhsVXVJMDVXblNoZmVBeTVZM1p3SDE4QUw4cDVpVjktMTdNa05KSWlKX2xXeGw3RFpQZndJYy13dEtXZGdUemhLTF92TGtTeWptRHFpNVBvblRocGtnSVBDbU1ob2c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOOWlDalFlWlN1ZldYUFJwWjlRSmxhZmU4MW5fNWE5bVpEM1REb0xBb29iT2hBVjZjTWtYVjF2bTRVQnUwQXAzY0xBSjhnM015VHhVTjRMaWd2bFc5VldRZWpvMW9Rb1BtZG9XVzNqZjgyVS1DWFJQQU40WUNDZlFIWk1nbllWOXBkTTE3WDQtMlJ6QXZuY05zaHJrdXZSMDFuOUhtRzZpYWJXT0tMSF9xLThENlEwNk1TWnp6SGl2eUc?oc=5",
       "publishedAtUtc": "2026-12-21T08:00:00Z",
       "isBreaking": false
     }
@@ -4864,7 +4864,7 @@
       "value": "1"
     }
   ],
-  "newsUpdatedAtUtc": "2027-01-01T17:32:33Z",
+  "newsUpdatedAtUtc": "2027-01-01T23:47:48Z",
   "uclExitedAtUtc": null,
   "cup1ExitedAtUtc": null,
   "cup2ExitedAtUtc": "2026-09-16T20:58:00Z",

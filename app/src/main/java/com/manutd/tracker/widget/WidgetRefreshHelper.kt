@@ -28,6 +28,10 @@ object WidgetRefreshHelper {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 var changed = false
+                if (force || standingsStale) {
+                    val scRes = LiveMatchClient.refreshSchedule(appCtx, minIntervalMs = if (force) 0L else 30L * 60_000L)
+                    if (scRes.isSuccess) changed = true
+                }
                 if (force || inMatchWindow) {
                     val res = LiveMatchClient.refreshFromEspn(appCtx, minIntervalMs = if (force) 0L else 25_000L)
                     if (res.isSuccess && res.getOrNull() != null) {
@@ -41,10 +45,6 @@ object WidgetRefreshHelper {
                 if (force || standingsStale) {
                     val stRes = LiveMatchClient.refreshStandings(appCtx, minIntervalMs = if (force) 0L else 60_000L)
                     if (stRes.isSuccess && stRes.getOrNull() != null) changed = true
-                }
-                if (force || standingsStale) {
-                    val scRes = LiveMatchClient.refreshSchedule(appCtx, minIntervalMs = if (force) 0L else 30L * 60_000L)
-                    if (scRes.isSuccess) changed = true
                 }
                 if (changed || force) {
                     BarcelonaWidgetUpdater.updateAll(appCtx)

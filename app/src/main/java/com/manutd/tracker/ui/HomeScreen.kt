@@ -81,7 +81,7 @@ fun HomeScreen(
     var selectedPlayer by remember { mutableStateOf<Pair<String, LineupPlayer>?>(null) }
     var pollPick by remember(selectedMatchId) { mutableStateOf(WidgetPrefs.getPollPick(context, selectedMatchId)) }
 
-    val match = feed.matches[selectedMatchId] ?: feed.matches["mun-sun"] ?: feed.matches.values.first()
+    val match = feed.matches[selectedMatchId] ?: feed.matches.values.first()
     val spoiled = spoilersHidden && match.status.uppercase() in MatchStateMachine.FINISHED_CODES && match.id !in revealedIds
     val nextFixture = feed.fixtures.firstOrNull { it.status == "NS" }
     val broadcast = feed.broadcastIndia[match.comp] ?: "Check India broadcaster"
@@ -132,19 +132,30 @@ fun HomeScreen(
 
         // Quick Match Switcher (Man Utd fixtures only)
         item {
-            val baseSwitcher = listOf(
-                "mun-sun" to "NEXT · Sunderland",
-                "mun-nfo" to "MUN 2–0 NFO",
-                "ars-mun" to "ARS 3–2 MUN",
-                "mun-rbl" to "UCL · MUN 1–1 RBL"
-            ).filter { feed.matches.containsKey(it.first) }.map { (id, label) ->
-                val dm = feed.matches[id]
-                val st = dm?.status?.uppercase() ?: ""
-                when {
-                    st in MatchStateMachine.LIVE_CODES -> id to "● ${dm?.liveClock ?: st} · ${CrestResolver.compactName(dm?.home ?: "")} ${dm?.scoreH ?: 0}–${dm?.scoreA ?: 0} ${CrestResolver.compactName(dm?.away ?: "")}"
-                    st in MatchStateMachine.FINISHED_CODES && dm?.scoreH != null && dm.scoreA != null -> id to "${CrestResolver.compactName(dm.home)} ${dm.scoreH}–${dm.scoreA} ${CrestResolver.compactName(dm.away)}"
-                    else -> id to label
+            val activeWidgetState = remember(feed.fixtures, nowMillis) {
+                MatchStateMachine.resolveWidgetState(feed.fixtures, nowMillis)
+            }
+            val activeFixtureId = activeWidgetState?.fixture?.id
+            val baseSwitcher = listOfNotNull(
+                activeFixtureId,
+                nextFixture?.id,
+                "mun-sun",
+                "mun-nfo",
+                "ars-mun",
+                "mun-rbl"
+            ).distinct().filter { feed.matches.containsKey(it) }.map { id ->
+                val dm = feed.matches[id]!!
+                val st = dm.status.uppercase()
+                val oppShort = CrestResolver.compactName(
+                    if (dm.home.contains("Manchester United", true)) dm.away else dm.home
+                )
+                val label = when {
+                    st in MatchStateMachine.LIVE_CODES -> "● ${dm.liveClock ?: st} · ${CrestResolver.compactName(dm.home)} ${dm.scoreH ?: 0}–${dm.scoreA ?: 0} ${CrestResolver.compactName(dm.away)}"
+                    st in MatchStateMachine.FINISHED_CODES && dm.scoreH != null && dm.scoreA != null -> "${CrestResolver.compactName(dm.home)} ${dm.scoreH}–${dm.scoreA} ${CrestResolver.compactName(dm.away)}"
+                    id == activeFixtureId || id == nextFixture?.id -> "NEXT · $oppShort"
+                    else -> "${CrestResolver.compactName(dm.home)} vs ${CrestResolver.compactName(dm.away)}"
                 }
+                id to label
             }.toMutableList()
             if (baseSwitcher.none { it.first == selectedMatchId }) {
                 val activeLabel = if (match.status in MatchStateMachine.LIVE_CODES) {
@@ -187,20 +198,23 @@ fun HomeScreen(
         // Scoreboard Hero Glass Card
         item {
             val statusUpper = match.status.uppercase()
+            val isSkipped = statusUpper in MatchStateMachine.SKIP_CODES
             val isFinished = statusUpper in MatchStateMachine.FINISHED_CODES
             val isExplicitLive = statusUpper in MatchStateMachine.LIVE_CODES
             val koMsForMatch = remember(match.id, feed.fixtures) {
                 feed.fixtures.firstOrNull { it.id == match.id || it.detailId == match.id }?.kickoffMillis
                     ?: match.kickoffMillis.takeIf { it > 0L }
                     ?: nextFixture?.kickoffMillis
-                    ?: MatchStateMachine.parseUtcIso("2026-12-30T19:30:00Z")!!
+                    ?: nowMillis
             }
-            val isPreMatchFuture = (statusUpper == "NS" || statusUpper == "UPCOMING") && nowMillis < koMsForMatch
-            val isPastKickoffUnsynced = (statusUpper == "NS" || statusUpper == "UPCOMING") && nowMillis >= koMsForMatch
+            val isPreMatchFuture = !isSkipped && (statusUpper == "NS" || statusUpper == "UPCOMING") && nowMillis < koMsForMatch
+            val isPastKickoffUnsynced = !isSkipped && (statusUpper == "NS" || statusUpper == "UPCOMING") && nowMillis >= koMsForMatch
             val showLiveScore = isExplicitLive
             val clkLabel = match.liveClock?.takeIf { it.isNotBlank() }
 
             val pillText = when {
+                statusUpper == "POSTP" -> "POSTPONED"
+                statusUpper == "CANC" || statusUpper == "ABD" -> "CANCELLED"
                 isFinished -> when (statusUpper) {
                     "AET" -> "FULL TIME (AET)"
                     "PEN_FT" -> "FULL TIME (PEN)"
@@ -220,14 +234,21 @@ fun HomeScreen(
                 val isHome = match.home.contains("Manchester United", ignoreCase = true)
                 val our = if (isHome) match.scoreH else match.scoreA
                 val opp = if (isHome) match.scoreA else match.scoreH
-                when {
-                    our > opp -> Color(0xFF4ADE80)
-                    our == opp -> Color(0xFFCBD5E1)
-                    else -> Color(0xFFF87171)
+                if (our == opp && statusUpper == "PEN_FT" && match.penH != null && match.penA != null) {
+                    val ourPen = if (isHome) match.penH else match.penA
+                    val oppPen = if (isHome) match.penA else match.penH
+                    if (ourPen > oppPen) Color(0xFF4ADE80) else if (ourPen < oppPen) Color(0xFFF87171) else Color(0xFFCBD5E1)
+                } else {
+                    when {
+                        our > opp -> Color(0xFF4ADE80)
+                        our == opp -> Color(0xFFCBD5E1)
+                        else -> Color(0xFFF87171)
+                    }
                 }
             } else UtdColors.Gold
 
             val pillColor = when {
+                isSkipped -> Color(0xFFFCD34D)
                 isFinished -> if (spoiled) UtdColors.Gold else matchOutcomeColor
                 isExplicitLive || isPastKickoffUnsynced -> Color(0xFFFCA5A5)
                 else -> UtdColors.Gold
@@ -301,6 +322,19 @@ fun HomeScreen(
                                     color = UtdColors.Gold,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold
+                                )
+                            } else if (isSkipped) {
+                                Text(
+                                    if (statusUpper == "POSTP") "POSTP" else "CANC",
+                                    color = Color(0xFFFCD34D),
+                                    fontSize = 24.sp,
+                                    fontWeight = FontWeight.Black,
+                                    fontFamily = FontFamily.Monospace
+                                )
+                                Text(
+                                    "New time syncs automatically",
+                                    color = UtdColors.TextMuted,
+                                    fontSize = 10.5.sp
                                 )
                             } else if (isPastKickoffUnsynced) {
                                 Text(
@@ -651,7 +685,8 @@ private fun OverviewSection(match: MatchDetail, onOpenFixtures: () -> Unit) {
             MatchInfoRow("Attendance", match.attendance.ifBlank { "TBC" })
             MatchInfoRow("Referee", match.referee.ifBlank { "TBC" })
             match.ht?.let { MatchInfoRow("Half-Time", it) }
-            MatchInfoRow("Kickoff", "${match.dateIST} · ${match.timeIST} (${match.localTime})")
+            val localSuffix = if (match.localTime.isNotBlank() && !match.localTime.equals("IST", ignoreCase = true)) " (${match.localTime})" else ""
+            MatchInfoRow("Kickoff", "${match.dateIST} · ${match.timeIST}$localSuffix")
             MatchInfoRow("Kit", match.kit)
             Spacer(Modifier.height(6.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {

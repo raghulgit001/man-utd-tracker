@@ -45,15 +45,17 @@ object ClubRepository {
         val history = LiveMatchClient.loadCachedHistory(appContext)
         val overlay = LiveMatchClient.loadCachedOverlay(appContext)
         val standings = LiveMatchClient.loadCachedStandings(appContext)
-        return LiveMatchClient.applyStandings(
-            LiveMatchClient.applyOverlay(
-                LiveMatchClient.applyHistory(
-                    LiveMatchClient.applySchedule(base, schedule),
-                    history
+        return LiveMatchClient.ensureMatchDetails(
+            LiveMatchClient.applyStandings(
+                LiveMatchClient.applyOverlay(
+                    LiveMatchClient.applyHistory(
+                        LiveMatchClient.applySchedule(base, schedule),
+                        history
+                    ),
+                    overlay
                 ),
-                overlay
-            ),
-            standings
+                standings
+            )
         )
     }
 

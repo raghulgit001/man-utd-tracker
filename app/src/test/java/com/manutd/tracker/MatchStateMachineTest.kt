@@ -288,4 +288,73 @@ class MatchStateMachineTest {
         assertEquals(movedKo, reschedFeed.fixtures.first { it.id == "bha-mun" }.kickoffMillis)
         assertEquals("6:00 PM IST", reschedFeed.fixtures.first { it.id == "bha-mun" }.timeIST)
     }
+
+    @Test
+    fun rolloverNeverFallsBackToSunderlandAndTeamIdsMatchExactly() {
+        val rawFixtures = listOf(
+            sampleFixtures()[0].copy(
+                status = "FT", hs = 2, `as` = 0, res = "W",
+                finishedAtMillis = sunKo + 120L * 60_000L, detailId = "mun-sun"
+            ),
+            sampleFixtures()[1].copy(
+                status = "NS", kickoffMillis = MatchStateMachine.parseUtcIso("2027-01-02T12:30:00Z")!!,
+                timeIST = "6:00 PM IST", detailId = null
+            )
+        )
+        val sunOnlyFeed = BarcelonaFeed(
+            version = "2026-12-28", season = "2026–27", coach = "Mauricio Pochettino", streakText = "4W 5D 9L",
+            leaguePos = 15, leaguePts = 17, leagueGap = "+4 vs 18th", leagueForm = listOf("W", "L", "L", "W", "W"),
+            uclPos = 20, uclPts = 8, broadcastIndia = emptyMap(), availability = emptyList(),
+            matches = emptyMap(), fixtures = rawFixtures, leagueTable = emptyList(), uclTable = emptyList(),
+            squad = emptyList(), leaders = emptyList(), yearStats = emptyList()
+        )
+        val ensured = com.manutd.tracker.data.LiveMatchClient.ensureMatchDetails(sunOnlyFeed)
+        val after24h = MatchStateMachine.parseUtcIso("2027-01-01T00:46:00Z")!!
+        val picked = MatchStateMachine.resolveActiveMatchId(
+            ensured.fixtures, after24h, ensured.matches.keys, "mun-sun"
+        )
+        assertEquals("bha-mun", picked)
+        assertEquals("bha-mun", ensured.fixtures.first { it.id == "bha-mun" }.detailId)
+        assertEquals("6:00 PM IST", ensured.matches["bha-mun"]!!.timeIST)
+
+        // Exact ESPN team ID matching prevents Manchester City goals from being tagged as Manchester United ("home")
+        val derbyJson = """
+            {
+              "header": {
+                "competitions": [{
+                  "date": "2027-01-10T16:30Z",
+                  "status": {"period": 2, "displayClock": "70'", "type": {"name": "STATUS_SECOND_HALF", "completed": false, "shortDetail": "70'"}},
+                  "competitors": [
+                    {"homeAway": "home", "score": "1", "team": {"id": "360", "displayName": "Manchester United"}},
+                    {"homeAway": "away", "score": "1", "team": {"id": "382", "displayName": "Manchester City"}}
+                  ]
+                }]
+              },
+              "keyEvents": [
+                {
+                  "type": {"type": "goal"},
+                  "clock": {"displayValue": "55'"},
+                  "team": {"id": "382", "displayName": "Manchester City"},
+                  "participants": [{"athlete": {"displayName": "Erling Haaland"}}]
+                },
+                {
+                  "type": {"type": "substitution"},
+                  "clock": {"displayValue": "65'"},
+                  "team": {"id": "360", "displayName": "Manchester United"},
+                  "participants": [
+                    {"athlete": {"displayName": "Mason Mount"}},
+                    {"athlete": {"displayName": "Bruno Fernandes"}}
+                  ]
+                }
+              ]
+            }
+        """.trimIndent()
+        val parsed = com.manutd.tracker.data.LiveMatchClient.parseSummaryJson(
+            "999", "eng.1", "Premier League", derbyJson, MatchStateMachine.parseUtcIso("2027-01-10T17:45:00Z")!!
+        )!!
+        assertEquals("away", parsed.events[0].team)
+        assertEquals("home", parsed.events[1].team)
+        assertEquals("Mason Mount IN", parsed.events[1].player)
+        assertEquals("Bruno Fernandes OUT", parsed.events[1].detail)
+    }
 }

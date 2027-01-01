@@ -174,7 +174,7 @@ private fun ManUtdApp(
                 initialFeed.fixtures,
                 System.currentTimeMillis(),
                 initialFeed.matches.keys,
-                initialFeed.matches.keys.firstOrNull() ?: "mun-sun"
+                initialFeed.fixtures.firstOrNull()?.id ?: initialFeed.matches.keys.firstOrNull() ?: ""
             )
         )
     }

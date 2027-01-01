@@ -50,15 +50,13 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Man Utd FC v1.6.0 (Latest Build)
+          name: Man Utd FC v1.6.1 (Latest Build)
           make_latest: "true"
           body: |
-            ## Man Utd FC v1.6.0 — End-to-End Automation, 24h Rollover Fix & Match Alerts
-            - **Fixed 24h Rollover Forever**: Clamps `finishedAt` to the real match end (`FT`: +120m, `AET`: +165m, `PEN_FT`: +180m) so a late sync or app update never restarts the 24-hour result hold — rolls over straight to Brighton immediately on install
-            - **Full-Season Auto Fixture Sync**: Live ESPN schedule overlay keeps rescheduled kickoffs (e.g. Brighton vs Man Utd updated to **6:00 PM IST**), scores, `POSTP`/`CANC`/`ABD` statuses, and shootouts automatically up to date (zero app updates needed)
-            - **Multi-Match History Cache**: Rolling over to the next match never wipes previous results like Sunderland 2–0 in the Fixtures tab
-            - **Shootouts, Extra Time & Postponements**: Proper `penH–penA pen` display, knockout `WIN` resolution (never `DRAW`), and `AET`/`PEN_FT`/`POSTP`/`CANC` handling in Fixtures
-            - **Label & Data Fixes**: Fixed `"SUPERFA CUP"` → **`"EFL CUP"`** and removed hardcoded `" lead"` suffix on league gap
-            - **All 3 Widgets Auto-Refresh + 1-Tap Crest Refresh**: `4×2`, `4×1`, and `2×2` all refresh live data, standings, and schedule — tap the top-right crest to sync anytime
-            - **App Polish**: `onResume` auto-refresh, top-bar **↻ Refresh** button, **Offline** & **Demo mode active** banners (with 1-tap Reset to Live), and opt-in **Match-Event Alerts** (Kickoff, Goals, Red Cards, HT/FT) in Widget Lab
+            ## Man Utd FC v1.6.1 — Fixed Stale Sunderland Sync, Widget Deep Links & Derby Event Matching
+            - **Never Stuck on Sunderland**: `refreshFromEspn` now syncs the schedule first and automatically falls back to the next upcoming ESPN match (**Brighton vs Man Utd · 6:00 PM IST**) when today's `/scoreboard` has no club match — archiving Sunderland 2–0 safely into history
+            - **Every Fixture & Widget Opens the Right Match**: Added `ensureMatchDetails` so upcoming/rescheduled matches like `bha-mun` always have a Match Center entry, and fixed all 3 widgets (`4×2`, `4×1`, `2×2`) so tapping Brighton never falls back to `mun-sun`
+            - **Exact Team ID Event Matching**: `keyEvents` now match by ESPN `team.id` (so Man City vs Man Utd goals/cards/subs are never misattributed) and substitutions format cleanly as `IN` / `OUT`
+            - **UI Polish**: Dynamic quick-switcher `NEXT ·` badge (no hardcoded `"NEXT · Sunderland"`), `POSTP`/`CANC` hero display, shootout `WIN`/`LOSS` pill colors, and all Fixtures rows tappable to open Match Center
+            - **Includes all v1.6.0 fixes**: 24h rollover clamping, full-season schedule sync, multi-match history, `EFL CUP` fix, 1-tap crest refresh, and opt-in match alerts
           files: man-utd-tracker.apk

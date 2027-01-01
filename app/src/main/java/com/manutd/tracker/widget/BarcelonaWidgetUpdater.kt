@@ -341,7 +341,7 @@ object BarcelonaWidgetUpdater {
         )
         views.setImageViewBitmap(R.id.iv_widget_bg, bg)
 
-        val targetId = state?.fixture?.detailId ?: "mun-sun"
+        val targetId = state?.fixture?.id ?: state?.fixture?.detailId ?: ""
         bindTapIntent(context, views, 1000 + appWidgetId, targetId)
         bindTier1Strip(
             context = context,
@@ -514,7 +514,7 @@ object BarcelonaWidgetUpdater {
         )
         views.setImageViewBitmap(R.id.iv_widget_bg, bg)
 
-        val targetId = state?.fixture?.detailId ?: "mun-sun"
+        val targetId = state?.fixture?.id ?: state?.fixture?.detailId ?: ""
         bindTapIntent(context, views, 2000 + appWidgetId, targetId)
 
         // Slim bottom strip: Rank + Form | Optional Transfer Window pill | Tier 1 Journalist link -> News tab
@@ -625,7 +625,7 @@ object BarcelonaWidgetUpdater {
         )
         views.setImageViewBitmap(R.id.iv_widget_bg, bg)
 
-        val targetId = state?.fixture?.detailId ?: "mun-sun"
+        val targetId = state?.fixture?.id ?: state?.fixture?.detailId ?: ""
         bindTapIntent(context, views, 3000 + appWidgetId, targetId)
         bindTier1Strip(
             context = context,

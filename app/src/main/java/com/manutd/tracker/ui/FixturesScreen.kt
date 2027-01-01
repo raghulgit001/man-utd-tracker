@@ -95,15 +95,20 @@ fun FixturesScreen(
                 Text(month.uppercase(), color = UtdColors.Gold, fontWeight = FontWeight.ExtraBold, fontSize = 11.5.sp, modifier = Modifier.padding(top = 6.dp))
             }
             items(list, key = { it.id }) { f ->
-                val hasFullReport = f.detailId == f.id && feed.matches.containsKey(f.id)
+                val detail = feed.matches[f.id]
+                val hasFullReport = detail != null && (
+                    detail.homeXI.isNotEmpty() || detail.events.isNotEmpty() ||
+                        detail.commentary.isNotEmpty() || detail.stats.isNotEmpty()
+                    )
                 val isFin = f.status.uppercase() in com.manutd.tracker.data.MatchStateMachine.FINISHED_CODES
                 FixtureRowCard(
                     f = f,
                     hasFullReport = hasFullReport,
                     spoilersHidden = spoilersHidden,
                     onClick = {
-                        if (hasFullReport) onOpenMatch(f.id)
+                        if (hasFullReport || f.status.uppercase() == "NS" || f.status.uppercase() in com.manutd.tracker.data.MatchStateMachine.LIVE_CODES) onOpenMatch(f.id)
                         else if (isFin) summaryFixture = f
+                        else onOpenMatch(f.id)
                     },
                     onAddCalendar = {
                         runCatching {
@@ -202,7 +207,7 @@ private fun FixtureRowCard(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(enabled = hasFullReport || isFinished || isLive) { onClick() },
+            .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         color = UtdColors.Card,
         border = BorderStroke(

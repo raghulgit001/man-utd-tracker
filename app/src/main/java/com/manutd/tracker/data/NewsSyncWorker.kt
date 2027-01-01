@@ -75,7 +75,7 @@ class NewsSyncWorker(
         val title = if (topBreaking.journalist.isNotBlank()) {
             "Tier 1 · ${topBreaking.journalist}"
         } else {
-            "Man Utd FC · Tier 1 Update"
+            "Red Devils · Tier 1 Update"
         }
         val notif = NotificationCompat.Builder(ctx, CHANNEL_ID)
             .setSmallIcon(R.drawable.crest_man_utd)

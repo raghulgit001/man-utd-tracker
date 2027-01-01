@@ -50,11 +50,12 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Man Utd FC v1.6.1 (Latest Build)
+          name: Red Devils v1.6.2 (Latest Build)
           make_latest: "true"
           body: |
-            ## Man Utd FC v1.6.1 — Fixed Stale Sunderland Sync, Widget Deep Links & Derby Event Matching
-            - **Never Stuck on Sunderland**: `refreshFromEspn` now syncs the schedule first and automatically falls back to the next upcoming ESPN match (**Brighton vs Man Utd · 6:00 PM IST**) when today's `/scoreboard` has no club match — archiving Sunderland 2–0 safely into history
+            ## Red Devils v1.6.2 — Renamed to Red Devils + All v1.6.1 Sunderland Sync Fixes
+            - **New App & Widget Name**: Renamed from *Man Utd FC* to **Red Devils** (launcher icon, top bar, widget picker labels, and Tier 1 notifications). Same package ID so it updates cleanly over your existing install.
+            - **Never Stuck on Sunderland**: `refreshFromEspn` syncs the schedule first and automatically falls back to the next upcoming ESPN match (**Brighton vs Man Utd · 6:00 PM IST**) when today's `/scoreboard` has no club match — archiving Sunderland 2–0 safely into history
             - **Every Fixture & Widget Opens the Right Match**: Added `ensureMatchDetails` so upcoming/rescheduled matches like `bha-mun` always have a Match Center entry, and fixed all 3 widgets (`4×2`, `4×1`, `2×2`) so tapping Brighton never falls back to `mun-sun`
             - **Exact Team ID Event Matching**: `keyEvents` now match by ESPN `team.id` (so Man City vs Man Utd goals/cards/subs are never misattributed) and substitutions format cleanly as `IN` / `OUT`
             - **UI Polish**: Dynamic quick-switcher `NEXT ·` badge (no hardcoded `"NEXT · Sunderland"`), `POSTP`/`CANC` hero display, shootout `WIN`/`LOSS` pill colors, and all Fixtures rows tappable to open Match Center

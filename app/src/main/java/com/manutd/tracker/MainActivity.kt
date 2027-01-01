@@ -95,7 +95,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.fillMaxSize().background(UtdColors.Bg),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("Unable to load Man Utd FC data.", color = UtdColors.TextPrimary)
+                        Text("Unable to load Red Devils data.", color = UtdColors.TextPrimary)
                     }
                 } else {
                     ManUtdApp(
@@ -298,7 +298,7 @@ private fun ManUtdApp(
                             Spacer(Modifier.width(10.dp))
                             Column {
                                 Text(
-                                    text = "Man Utd FC",
+                                    text = "Red Devils",
                                     color = UtdColors.TextPrimary,
                                     fontWeight = FontWeight.Black,
                                     fontSize = 17.sp

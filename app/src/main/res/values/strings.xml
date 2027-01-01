@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Man Utd FC</string>
-    <string name="widget_label_card">Man Utd FC · Match Card (4×2)</string>
-    <string name="widget_label_compact">Man Utd FC · Compact Bar (4×1)</string>
-    <string name="widget_label_mini">Man Utd FC · Rank &amp; Form (2×2)</string>
+    <string name="app_name">Red Devils</string>
+    <string name="widget_label_card">Red Devils · Match Card (4×2)</string>
+    <string name="widget_label_compact">Red Devils · Compact Bar (4×1)</string>
+    <string name="widget_label_mini">Red Devils · Rank &amp; Form (2×2)</string>
     <string name="widget_desc_card">Old Trafford glass card · Dual crests, IST countdown, cup status, clickable news &amp; transfer ticker.</string>
     <string name="widget_desc_compact">Slim Old Trafford glass bar · Overlapping crests, IST kickoff, countdown or score.</string>
     <string name="widget_desc_mini">Season Hub tile · Top-right crest, Premier League, dynamic UCL, FA Cup, EFL Cup &amp; clickable news ticker.</string>

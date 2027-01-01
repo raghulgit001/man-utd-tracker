@@ -549,7 +549,7 @@ object BarcelonaWidgetUpdater {
         }
 
         if (state == null) {
-            views.setTextViewText(R.id.tv_compact_title, "MAN UTD FC")
+            views.setTextViewText(R.id.tv_compact_title, "RED DEVILS")
             views.setTextColor(R.id.tv_compact_title, primaryText)
             mgr.updateAppWidget(appWidgetId, views)
             return
